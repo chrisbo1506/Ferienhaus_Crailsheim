@@ -11,7 +11,7 @@
   :root {
     --background: #F8F4E8;
     --foreground: #463A22;
-    --accent: #325670;
+    --accent: var(--navy);
     --accent-light: #5A82A5;
     --accent-dark: #172B40;
     --navy: #203A56;
