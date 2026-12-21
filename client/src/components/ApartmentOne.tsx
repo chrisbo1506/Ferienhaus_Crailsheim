@@ -111,7 +111,7 @@ const ApartmentOne: React.FC = () => {
                   <h5 className="font-semibold text-sm" style={{ color: 'var(--navy)' }}>
                     {language === 'de' ? 'Check-In' : 'Check-In'}
                   </h5>
-                  <p className="text-base" style={{ color: '#333333' }}>
+                  <p className="text-base" style={{ color: 'var(--text-color)' }}>
                     {language === 'de' ? 'ab 15:00 Uhr' : 'from 3:00 PM'}
                   </p>
                 </div>
@@ -119,7 +119,7 @@ const ApartmentOne: React.FC = () => {
                   <h5 className="font-semibold text-sm" style={{ color: 'var(--navy)' }}>
                     {language === 'de' ? 'Check-Out' : 'Check-Out'}
                   </h5>
-                  <p className="text-base" style={{ color: '#333333' }}>
+                  <p className="text-base" style={{ color: 'var(--text-color)' }}>
                     {language === 'de' ? 'bis 11:00 Uhr' : 'until 11:00 AM'}
                   </p>
                 </div>
@@ -225,7 +225,7 @@ const ApartmentOne: React.FC = () => {
             <p className="mb-2">
               {language === 'de' ? 'Die separate Küche mit Essbereich ist funktional eingerichtet und bietet Ihnen genügend Platz für mehrere Personen. Die Ausstattung umfasst:' : 'The separate kitchen with dining area is functionally furnished and offers enough space for several people. The equipment includes:'}
             </p>
-            <ul className="list-disc pl-6 mb-4" style={{ color: '#333333' }}>
+            <ul className="list-disc pl-6 mb-4" style={{ color: 'var(--text-color)' }}>
               <li>{language === 'de' ? 'Kühl-Gefrierkombination' : 'Refrigerator-freezer combination'}</li>
               <li>{language === 'de' ? 'Backofen mit Cerankochfeld' : 'Oven with ceramic cooktop'}</li>
               <li>{language === 'de' ? 'Spülmaschine' : 'Dishwasher'}</li>
@@ -261,7 +261,7 @@ const ApartmentOne: React.FC = () => {
             </h4>
           </div>
           <div className="ml-8">
-            <p className="mb-4" style={{ color: '#333333' }}>
+            <p className="mb-4" style={{ color: 'var(--text-color)' }}>
               {language === 'de' ? 'Im separaten Wohnzimmer befindet sich eine gemütliche Sitzecke mit Relaxfunktion sowie ein Smart-TV. Von hier aus gelangen Sie direkt auf die Terrasse.' : 'The separate living room has a cozy seating area with relaxation function and a smart TV. From here you have direct access to the terrace.'}
             </p>
             <ImageCarousel 
@@ -450,7 +450,7 @@ const ApartmentOne: React.FC = () => {
             
             {/* Seasonal Surcharges */}
             <div className="mt-6 p-4 bg-orange-50 border-l-4 border-orange-400 rounded-r-lg">
-              <h4 className="text-lg font-heading font-medium mb-3" style={{ color: '#D2691E' }}>
+              <h4 className="text-lg font-heading font-medium mb-3" style={{ color: 'var(--ochre)' }}>
                 {language === 'de' ? '🎪 Saisonale Aufpreise' : '🎪 Seasonal Surcharges'}
               </h4>
               <p className="text-sm mb-3" style={{ color: 'var(--navy)' }}>
