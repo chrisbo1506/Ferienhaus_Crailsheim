@@ -101,7 +101,7 @@ const ApartmentTwo: React.FC = () => {
             </h4>
           </div>
           <div className="ml-14">
-            <p className="mb-6 leading-relaxed" style={{ color: '#333333' }}>
+            <p className="mb-6 leading-relaxed" style={{ color: 'var(--text-color)' }}>
               {language === 'de' ? 'Der Zugang zur Wohnung erfolgt über ein digitales Codeschloss – Sie erhalten den Code vor Ihrer Ankunft und können flexibel ein- und auschecken.' : 'Access to the apartment is via a digital code lock - you will receive the code before your arrival and can check in and out flexibly.'}
             </p>
             <ImageCarousel 
@@ -235,7 +235,7 @@ const ApartmentTwo: React.FC = () => {
             </h4>
           </div>
           <div className="ml-8">
-            <p className="mb-4" style={{ color: '#333333' }}>
+            <p className="mb-4" style={{ color: 'var(--text-color)' }}>
               {language === 'de' ? 'Das geräumige Wohnzimmer kombiniert gemütliche Sitzgelegenheiten mit einem praktischen Essbereich. Das Ecksofa mit Schlaffunktion bietet eine zusätzliche Schlafmöglichkeit für eine 4. Person. Der Smart-TV und die direkte Verbindung zur Dachterrasse machen diesen Raum zum Herzstück der Wohnung.' : 'The spacious living room combines comfortable seating with a practical dining area. The corner sofa with sleep function provides an additional sleeping option for a 4th person. The smart TV and direct connection to the roof terrace make this room the heart of the apartment.'}
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
@@ -315,7 +315,7 @@ const ApartmentTwo: React.FC = () => {
             </h4>
           </div>
           <div className="ml-8">
-            <p className="mb-6" style={{ color: '#333333' }}>
+            <p className="mb-6" style={{ color: 'var(--text-color)' }}>
               {language === 'de' ? 'Das Highlight der Wohnung ist die große Dachterrasse mit teilweiser Überdachung. Von hier aus haben Sie einen wunderschönen Ausblick und können sowohl sonnige als auch schattige Plätze genießen.' : 'The highlight of the apartment is the large roof terrace with partial covering. From here you have a beautiful view and can enjoy both sunny and shaded spots.'}
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
@@ -500,7 +500,7 @@ const ApartmentTwo: React.FC = () => {
             
             {/* Seasonal Surcharges */}
             <div className="mt-6 p-4 bg-orange-50 border-l-4 border-orange-400 rounded-r-lg">
-              <h4 className="text-lg font-heading font-medium mb-3" style={{ color: '#D2691E' }}>
+              <h4 className="text-lg font-heading font-medium mb-3" style={{ color: 'var(--ochre)' }}>
                 {language === 'de' ? '🎪 Saisonale Aufpreise' : '🎪 Seasonal Surcharges'}
               </h4>
               <p className="text-sm mb-3" style={{ color: 'var(--navy)' }}>
