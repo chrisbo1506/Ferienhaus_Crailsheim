@@ -14,13 +14,13 @@ const ContactPage: React.FC = () => {
   
   return (
     <div className="pb-16" id="top">
-      <div className="py-16 bg-gradient-to-b from-[#E6DCC6] to-[#F8F4E8]">
+      <div className="py-16 bg-gradient-to-b from-[var(--cream-deep)] to-[var(--cream)]">
         <div className="container mx-auto px-4">
           <div className="text-center">
             <h1 className="gradient-heading text-4xl md:text-5xl font-bold mb-4">
               {language === 'de' ? 'Kontakt & Buchung' : 'Contact & Booking'}
             </h1>
-            <p className="text-xl max-w-3xl mx-auto" style={{ color: '#463A22' }}>
+            <p className="text-xl max-w-3xl mx-auto" style={{ color: 'var(--navy)' }}>
               {language === 'de' 
                 ? 'Senden Sie uns eine Anfrage oder buchen Sie direkt' 
                 : 'Send us an inquiry or book directly'}
