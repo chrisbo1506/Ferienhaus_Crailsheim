@@ -94,16 +94,16 @@ const Header: React.FC = () => {
         scrolled ? 'py-2 shadow-md' : 'py-4'
       }`} 
       style={{ 
-        backgroundColor: '#F8F4E8', 
-        borderBottom: '1px solid #E6DCC6'
+        backgroundColor: 'var(--cream)', 
+        borderBottom: '1px solid var(--cream-deep)'
       }}
     >
       <div className="container mx-auto px-4 flex flex-wrap items-center justify-between">
         <div className="flex items-center">
           <Link to="/" className="flex items-center">
             <span className="text-2xl font-heading font-bold" style={{ 
-              color: '#325670',
-              background: 'linear-gradient(to right, #325670, #5A82A5)',
+              color: 'var(--navy)',
+              background: 'linear-gradient(to right, var(--navy), var(--ochre))',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent'
             }}>
@@ -115,7 +115,7 @@ const Header: React.FC = () => {
         {/* Mobile menu button */}
         <button 
           className="md:hidden p-2 rounded-md"
-          style={{ color: "#4A4A4A" }}
+          style={{ color: "var(--navy)" }}
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label="Toggle menu"
         >
@@ -141,30 +141,30 @@ const Header: React.FC = () => {
                 href="/" 
                 onClick={handleOverviewClick}
                 className="font-medium hover:text-primary transition duration-200 relative py-2 group" 
-                style={{ color: '#463A22' }}
+                style={{ color: 'var(--navy)' }}
               >
                 {language === 'de' ? 'Übersicht' : 'Overview'}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" style={{ backgroundColor: '#325670' }}></span>
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" style={{ backgroundColor: 'var(--navy)' }}></span>
               </a>
             </li>
             <li>
               <Link 
                 to="/wohnung1" 
                 className="font-medium hover:text-primary transition duration-200 relative py-2 group" 
-                style={{ color: '#463A22' }}
+                style={{ color: 'var(--navy)' }}
               >
                 {language === 'de' ? 'Wohnung 1' : 'Apartment 1'}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" style={{ backgroundColor: '#325670' }}></span>
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" style={{ backgroundColor: 'var(--navy)' }}></span>
               </Link>
             </li>
             <li>
               <Link 
                 to="/wohnung2" 
                 className="font-medium hover:text-primary transition duration-200 relative py-2 group" 
-                style={{ color: '#463A22' }}
+                style={{ color: 'var(--navy)' }}
               >
                 {language === 'de' ? 'Wohnung 2' : 'Apartment 2'}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" style={{ backgroundColor: '#325670' }}></span>
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" style={{ backgroundColor: 'var(--navy)' }}></span>
               </Link>
             </li>
             <li>
@@ -172,20 +172,20 @@ const Header: React.FC = () => {
                 href="#location" 
                 onClick={handleLocationClick}
                 className="font-medium hover:text-primary transition duration-200 relative py-2 group" 
-                style={{ color: '#463A22' }}
+                style={{ color: 'var(--navy)' }}
               >
                 {language === 'de' ? 'Lage' : 'Location'}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" style={{ backgroundColor: '#325670' }}></span>
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" style={{ backgroundColor: 'var(--navy)' }}></span>
               </a>
             </li>
             <li>
               <Link 
                 to="/kontakt#top" 
                 className="font-medium hover:text-primary transition duration-200 relative py-2 group" 
-                style={{ color: '#463A22' }}
+                style={{ color: 'var(--navy)' }}
               >
                 {language === 'de' ? 'Kontakt' : 'Contact'}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" style={{ backgroundColor: '#325670' }}></span>
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" style={{ backgroundColor: 'var(--navy)' }}></span>
               </Link>
             </li>
             <li>
@@ -193,8 +193,8 @@ const Header: React.FC = () => {
                 onClick={switchLanguage} 
                 className="flex items-center font-medium transition-colors px-3 py-1 rounded-md border hover:bg-gray-100"
                 style={{ 
-                  borderColor: '#325670',
-                  color: '#325670'
+                  borderColor: 'var(--navy)',
+                  color: 'var(--navy)'
                 }}
                 title={language === 'de' ? 'Zur englischen Version wechseln' : 'Switch to German version'}
               >
@@ -211,7 +211,7 @@ const Header: React.FC = () => {
 
         {/* Mobile navigation */}
         {mobileMenuOpen && (
-          <div className="md:hidden w-full mt-4 bg-white rounded-lg shadow-lg absolute top-full left-0 right-0 border-t p-4" style={{ borderColor: '#E6DCC6' }}>
+          <div className="md:hidden w-full mt-4 bg-white rounded-lg shadow-lg absolute top-full left-0 right-0 border-t p-4" style={{ borderColor: 'var(--cream-deep)' }}>
             <ul className="flex flex-col space-y-3">
               <li>
                 <a 
@@ -221,7 +221,7 @@ const Header: React.FC = () => {
                     setMobileMenuOpen(false);
                   }} 
                   className="block py-2 px-4 font-medium hover:bg-gray-50 rounded-md transition" 
-                  style={{ color: '#463A22' }}
+                  style={{ color: 'var(--navy)' }}
                 >
                   {language === 'de' ? 'Übersicht' : 'Overview'}
                 </a>
@@ -231,7 +231,7 @@ const Header: React.FC = () => {
                   to="/wohnung1" 
                   onClick={() => setMobileMenuOpen(false)} 
                   className="block py-2 px-4 font-medium hover:bg-gray-50 rounded-md transition" 
-                  style={{ color: '#463A22' }}
+                  style={{ color: 'var(--navy)' }}
                 >
                   {language === 'de' ? 'Wohnung 1' : 'Apartment 1'}
                 </Link>
@@ -241,7 +241,7 @@ const Header: React.FC = () => {
                   to="/wohnung2" 
                   onClick={() => setMobileMenuOpen(false)} 
                   className="block py-2 px-4 font-medium hover:bg-gray-50 rounded-md transition" 
-                  style={{ color: '#463A22' }}
+                  style={{ color: 'var(--navy)' }}
                 >
                   {language === 'de' ? 'Wohnung 2' : 'Apartment 2'}
                 </Link>
@@ -254,7 +254,7 @@ const Header: React.FC = () => {
                     setMobileMenuOpen(false);
                   }} 
                   className="block py-2 px-4 font-medium hover:bg-gray-50 rounded-md transition" 
-                  style={{ color: '#463A22' }}
+                  style={{ color: 'var(--navy)' }}
                 >
                   {language === 'de' ? 'Lage' : 'Location'}
                 </a>
@@ -264,19 +264,19 @@ const Header: React.FC = () => {
                   to="/kontakt#top" 
                   onClick={() => setMobileMenuOpen(false)} 
                   className="block py-2 px-4 font-medium hover:bg-gray-50 rounded-md transition" 
-                  style={{ color: '#463A22' }}
+                  style={{ color: 'var(--navy)' }}
                 >
                   {language === 'de' ? 'Kontakt' : 'Contact'}
                 </Link>
               </li>
-              <li className="pt-2 border-t" style={{ borderColor: '#E6DCC6' }}>
+              <li className="pt-2 border-t" style={{ borderColor: 'var(--cream-deep)' }}>
                 <button 
                   onClick={() => {
                     switchLanguage();
                     setMobileMenuOpen(false);
                   }} 
                   className="flex items-center py-2 px-4 font-medium w-full text-left rounded-md hover:bg-gray-50 transition"
-                  style={{ color: "#4A4A4A" }}
+                  style={{ color: "var(--navy)" }}
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2">
                     <circle cx="12" cy="12" r="10"/>

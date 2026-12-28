@@ -413,7 +413,7 @@ const Contact: React.FC = () => {
               <button 
                 type="submit" 
                 disabled={isSubmitting}
-                style={{ backgroundColor: '#325670' }}
+                style={{ backgroundColor: 'var(--navy)' }}
                 className="text-white px-6 py-3 rounded-md hover:opacity-90 transition duration-200 disabled:opacity-70 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? t('sending') + '...' : t('send')}

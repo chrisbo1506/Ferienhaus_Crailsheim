@@ -6,7 +6,7 @@ const Footer: React.FC = () => {
   const { t, language } = useLanguage();
 
   return (
-    <footer style={{ backgroundColor: '#325670' }} className="text-white py-8">
+    <footer style={{ backgroundColor: 'var(--navy)' }} className="text-white py-8">
       <div className="container mx-auto px-4">
         <div className="flex flex-col md:flex-row justify-between">
           <div className="mb-6 md:mb-0">
