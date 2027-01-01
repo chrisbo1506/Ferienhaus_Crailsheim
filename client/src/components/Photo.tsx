@@ -24,7 +24,7 @@ const Photo: React.FC<PhotoProps> = ({ id, alt, sizes, className, style, eager }
       height={height}
       alt={alt}
       loading={eager ? 'eager' : 'lazy'}
-      decoding="async"
+      decoding={eager ? 'sync' : 'async'}
       className={className}
       style={style}
     />
