@@ -162,8 +162,8 @@ const ApartmentTwo: React.FC = () => {
           >
             <p>
               {de
-                ? 'Das Badezimmer ist mit einer Badewanne und einer Dusche ausgestattet. Zusätzlich stehen eine Waschmaschine und ein Trockner zur Verfügung – besonders praktisch für Langzeitgäste. Das WC befindet sich in einem separaten Raum.'
-                : 'The bathroom is equipped with a bathtub and a shower. Additionally, a washing machine and dryer are available - especially practical for long-term guests. The toilet is located in a separate room.'}
+                ? 'Das Badezimmer ist mit Dusche, Waschbecken und Spiegelschrank ausgestattet. Zusätzlich stehen eine Waschmaschine und ein Trockner zur Verfügung – besonders praktisch für Langzeitgäste. Das WC befindet sich in einem separaten Raum.'
+                : 'The bathroom is equipped with a shower, a washbasin and a mirror cabinet. Additionally, a washing machine and dryer are available - especially practical for long-term guests. The toilet is located in a separate room.'}
             </p>
           </Room>
         </div>
