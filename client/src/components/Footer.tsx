@@ -29,7 +29,7 @@ const Footer: React.FC = () => {
               fewo.rossfeld@gmail.com
             </a>
           </p>
-          <DirectContact className="mt-4" />
+          <DirectContact compact className="mt-2" />
         </div>
         <div>
           <h2 className="mb-2 text-xl">{t('legal')}</h2>

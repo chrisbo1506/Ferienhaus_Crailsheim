@@ -27,7 +27,7 @@ const ContactPage: React.FC = () => {
             {de ? 'Senden Sie uns eine Anfrage oder buchen Sie direkt' : 'Send us an inquiry or book directly'}
           </p>
           <div data-hero-rest="">
-            <DirectContact onDark className="mt-6" />
+            <DirectContact className="mt-6" />
           </div>
         </div>
       </div>

@@ -30,24 +30,26 @@ export const ApartmentHead: React.FC<ApartmentHeadProps> = ({ title, text, facts
 
   return (
     <>
-      <div ref={ref} className="stage flex min-h-[calc(94svh-var(--head))] flex-col rounded-t-[24px] lg:-mt-[var(--head)] lg:rounded-none lg:min-h-[max(94svh,640px)] lg:justify-end">
-        <div className="relative min-h-[200px] flex-1 overflow-hidden lg:absolute lg:inset-0">
+      <div ref={ref} className="stage flex flex-col rounded-t-[24px] lg:-mt-[var(--head)] lg:rounded-none lg:min-h-[max(94svh,640px)] lg:justify-end">
+        {/* Am Handy und iPad ist das ganze Foto zu sehen, die Überschrift beginnt darunter */}
+        <div className="relative aspect-[3/2] w-full overflow-hidden landscape:max-h-[75svh] lg:absolute lg:inset-0 lg:aspect-auto lg:!max-h-none">
         <div data-hero-depth="" className="absolute inset-0">
           <div data-hero-photo="" className="h-full w-full">
             <Photo
               id={photo}
               alt={photoAlt}
               sizes="max(100vw, 142svh)"
-              className="h-full w-full object-cover"
-              style={{ objectPosition: photoPosition }}
+              className="h-full w-full object-cover object-[position:var(--pos)] landscape:object-[50%_85%] lg:object-[position:var(--pos)]"
+              style={{ '--pos': photoPosition } as React.CSSProperties}
               eager
             />
           </div>
         </div>
-        <div className="stage-shade" />
+        <div className="stage-shade hidden lg:block" />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[14%] bg-[linear-gradient(to_top,var(--leaf),transparent)] lg:hidden" />
         </div>
-        <div className="wrap relative -mt-10 pb-7 md:pb-10 lg:mt-0">
-          <h1 className="text-[clamp(3.4rem,1rem+10.5vw,11rem)] leading-[0.95] tracking-[-0.025em]">
+        <div className="wrap relative pb-7 pt-1.5 md:pb-10 md:pt-4 lg:pt-0">
+          <h1 className="text-[clamp(min(3.4rem,14vw),1rem+10.5vw,11rem)] leading-[0.95] tracking-[-0.025em]">
             <Words text={title} />
           </h1>
           <div className="mt-4 flex flex-col gap-6 lg:mt-8 lg:flex-row lg:items-end lg:justify-between">
