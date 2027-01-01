@@ -1,49 +1,45 @@
 import React from 'react';
 import { Link } from 'wouter';
+import Photo from '@/components/Photo';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const Hero: React.FC = () => {
   const { t, language } = useLanguage();
-  const isGerman = language === 'de';
+  const de = language === 'de';
 
   return (
-    <section id="uebersicht" className="relative overflow-hidden bg-[var(--cream)]">
-      <div className="absolute inset-y-0 right-0 hidden w-[42%] bg-[var(--cream-deep)] lg:block" />
-      <div className="container relative mx-auto grid min-h-[620px] items-center gap-10 px-5 py-12 md:px-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14 lg:py-20">
-        <div className="relative z-10 order-2 max-w-xl lg:order-1">
-          <p className="eyebrow mb-5">{isGerman ? 'Ankommen. Wohlfühlen. Zuhause sein.' : 'Arrive. Unwind. Feel at home.'}</p>
-          <h1 className="mb-6 text-4xl font-semibold leading-[1.12] text-[var(--navy)] md:text-5xl lg:text-6xl">
-            {t('welcome')}
-          </h1>
-          <p className="mb-8 max-w-lg text-lg leading-8 text-[#625F59]">
-            {t('welcomeText')}
+    <section id="uebersicht" className="bg-leaf text-white lg:grid lg:min-h-[min(calc(100svh-4rem),760px)] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+      <div className="relative h-[46svh] min-h-[300px] lg:order-2 lg:h-auto">
+        <Photo
+          id="haus-aussen"
+          alt={
+            de
+              ? 'Außenansicht des Ferienhauses in Crailsheim-Roßfeld mit Eingang und Sitzplatz'
+              : 'Exterior view of the holiday home in Crailsheim-Rossfeld with entrance and seating'
+          }
+          sizes="(min-width: 1024px) 55vw, 100vw"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_70%]"
+          eager
+        />
+      </div>
+
+      <div className="flex items-center px-5 py-10 md:px-8 lg:py-14 lg:pl-[max(2rem,calc((100vw-1240px)/2+2rem))] lg:pr-10">
+        <div className="max-w-[34rem]">
+          <p className="mb-4 font-medium text-sun">
+            {de ? 'Ankommen. Wohlfühlen. Zuhause sein.' : 'Arrive. Unwind. Feel at home.'}
           </p>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <Link to="/wohnung1" className="inline-flex items-center justify-center rounded-sm bg-[var(--navy)] px-6 py-3.5 font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[var(--navy-deep)]">
+          <h1 className="lg:text-[clamp(2.1rem,3.1vw,2.9rem)]">{t('welcome')}</h1>
+          <p className="mt-5 text-lg text-white/90">{t('welcomeText')}</p>
+          <div className="mt-8 grid grid-cols-2 gap-3">
+            <Link href="/kontakt" className="btn btn-sun col-span-2">
+              {t('sendInquiry')}
+            </Link>
+            <Link href="/wohnung1" className="btn btn-line !px-3">
               {t('discoverApartment1')}
             </Link>
-            <Link to="/wohnung2" className="inline-flex items-center justify-center rounded-sm border border-[var(--navy)]/30 bg-transparent px-6 py-3.5 font-semibold text-[var(--navy)] transition hover:border-[var(--ochre)] hover:bg-white">
-              {isGerman ? 'Wohnung 2 entdecken' : 'Discover Apartment 2'}
+            <Link href="/wohnung2" className="btn btn-line !px-3">
+              {de ? 'Wohnung 2 entdecken' : 'Discover Apartment 2'}
             </Link>
-          </div>
-          <Link to="/kontakt#top" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[var(--ochre-dark)] transition hover:gap-3">
-            {t('sendInquiry')} <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-
-        <div className="relative order-1 lg:order-2">
-          <div className="absolute -bottom-5 -left-5 h-2/3 w-2/3 border-b-2 border-l-2 border-[var(--ochre)]/70" />
-          <div className="relative overflow-hidden rounded-sm shadow-[0_28px_70px_rgba(23,43,64,0.20)]">
-            <img
-              src="/img/Eingangsbereich_Haus.JPG"
-              alt={isGerman ? 'Außenansicht des Ferienhauses in Crailsheim-Roßfeld' : 'Exterior view of the holiday home in Crailsheim-Rossfeld'}
-              className="h-[340px] w-full object-cover sm:h-[440px] lg:h-[540px]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[rgba(23,43,64,0.28)] to-transparent" />
-          </div>
-          <div className="absolute -bottom-7 right-5 hidden max-w-[230px] border-l-4 border-[var(--ochre)] bg-white px-5 py-4 shadow-xl sm:block">
-            <p className="mb-1 font-heading text-xl text-[var(--navy)]">{isGerman ? 'Willkommen' : 'Welcome'}</p>
-            <p className="mb-0 text-sm text-[#716D66]">{isGerman ? 'Ihre Auszeit in Crailsheim' : 'Your getaway in Crailsheim'}</p>
           </div>
         </div>
       </div>

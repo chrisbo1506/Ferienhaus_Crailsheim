@@ -11,6 +11,10 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       colors: {
+        leaf: { DEFAULT: "var(--leaf)", soft: "var(--leaf-soft)" },
+        sun: { DEFAULT: "var(--sun)", deep: "var(--sun-deep)" },
+        sage: { DEFAULT: "var(--sage)", deep: "var(--sage-deep)" },
+        ink: { DEFAULT: "var(--ink)", soft: "var(--ink-soft)" },
         background: "var(--background)",
         foreground: "var(--foreground)",
         card: {

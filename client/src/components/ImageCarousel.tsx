@@ -1,116 +1,86 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import Photo from '@/components/Photo';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { useRail } from '@/hooks/use-rail';
+import { photos, PhotoId } from '@/lib/photos';
+
+export interface RoomImage {
+  src: PhotoId;
+  alt: string;
+}
 
 interface ImageCarouselProps {
-  images: Array<{
-    src: string;
-    alt: string;
-  }>;
-  onImageClick: (src: string, alt: string) => void;
+  images: RoomImage[];
+  onImageClick: (src: PhotoId, alt: string) => void;
   className?: string;
 }
 
-const ImageCarousel: React.FC<ImageCarouselProps> = ({ 
-  images, 
-  onImageClick, 
-  className = ""
-}) => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  const goToPrevious = () => {
-    setCurrentIndex((prevIndex) => 
-      prevIndex === 0 ? images.length - 1 : prevIndex - 1
-    );
-  };
-
-  const goToNext = () => {
-    setCurrentIndex((prevIndex) => 
-      prevIndex === images.length - 1 ? 0 : prevIndex + 1
-    );
-  };
+const ImageCarousel: React.FC<ImageCarouselProps> = ({ images, onImageClick, className = '' }) => {
+  const { language } = useLanguage();
+  const de = language === 'de';
+  const { ref, index, goTo, onScroll } = useRail(images.length);
 
   if (images.length === 0) return null;
 
-  const currentImage = images[currentIndex];
-
   return (
-    <div className={`relative ${className}`}>
-      {/* Hauptbild */}
-      <div className="relative group">
-        <div 
-          className="rounded-xl overflow-hidden shadow-xl cursor-pointer transform transition-transform duration-300 hover:shadow-2xl" 
-          style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '400px' }}
-          onClick={() => onImageClick(currentImage.src, currentImage.alt)}
-        >
-          <img
-            src={currentImage.src}
-            alt={currentImage.alt}
-            style={{ 
-              maxWidth: '100%', 
-              maxHeight: '100%',
-              width: 'auto',
-              height: 'auto',
-              objectFit: 'contain'
-            }}
-          />
-        </div>
-
-        {/* Navigation Buttons - nur anzeigen wenn mehr als ein Bild */}
-        {images.length > 1 && (
-          <>
-            {/* Vorheriges Bild Button */}
+    <div className={className}>
+      <div ref={ref} onScroll={onScroll} className="rail -mx-5 scroll-px-5 gap-3 px-5 md:mx-0 md:scroll-px-0 md:rounded-xl md:px-0">
+        {images.map((image) => {
+          const [width, height] = photos[image.src];
+          return (
             <button
-              onClick={goToPrevious}
-              className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-90 hover:bg-opacity-100 rounded-full p-2 shadow-lg transition-all duration-200 opacity-0 group-hover:opacity-100"
-              style={{ color: '#325670' }}
+              type="button"
+              key={image.src}
+              onClick={() => onImageClick(image.src, image.alt)}
+              className="h-[300px] max-w-[84vw] shrink-0 cursor-zoom-in overflow-hidden rounded-xl bg-sage md:h-[440px] md:max-w-full"
+              style={{ aspectRatio: `${width} / ${height}` }}
+              aria-label={`${image.alt}, ${de ? 'vergrößern' : 'enlarge'}`}
             >
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="15,18 9,12 15,6"></polyline>
-              </svg>
+              <Photo id={image.src} alt="" sizes="(min-width: 768px) 660px, 84vw" className="h-full w-full object-cover" />
             </button>
-
-            {/* Nächstes Bild Button */}
-            <button
-              onClick={goToNext}
-              className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-90 hover:bg-opacity-100 rounded-full p-2 shadow-lg transition-all duration-200 opacity-0 group-hover:opacity-100"
-              style={{ color: '#325670' }}
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="9,18 15,12 9,6"></polyline>
-              </svg>
-            </button>
-          </>
-        )}
+          );
+        })}
       </div>
 
-      {/* Mini-Vorschaubilder - nur anzeigen wenn mehr als ein Bild */}
       {images.length > 1 && (
-        <div className="mt-4">
-          {/* Bildnummer Anzeige */}
-          <div className="text-center mb-3">
-            <span className="text-sm text-gray-600 font-medium">
-              {currentIndex + 1} / {images.length}
-            </span>
-          </div>
-          
-          {/* Mini-Vorschaubilder */}
-          <div className="flex justify-center items-center space-x-3 overflow-x-auto pb-2">
-            {images.map((image, index) => (
+        <div className="mt-3 flex items-center gap-3">
+          <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto p-1">
+            {images.map((image, i) => (
               <button
-                key={index}
-                onClick={() => setCurrentIndex(index)}
-                className={`flex-shrink-0 rounded-lg overflow-hidden transition-all duration-200 hover:scale-105 ${
-                  index === currentIndex 
-                    ? 'ring-3 ring-[#325670] ring-opacity-70 shadow-lg scale-105' 
-                    : 'ring-1 ring-gray-200 hover:ring-gray-300 hover:shadow-md'
+                type="button"
+                key={image.src}
+                onClick={() => goTo(i)}
+                aria-label={de ? `Gehe zu Bild ${i + 1}` : `Go to image ${i + 1}`}
+                aria-current={i === index}
+                className={`h-12 w-12 shrink-0 overflow-hidden rounded-md transition-shadow ${
+                  i === index ? 'shadow-[0_0_0_3px_var(--sun)]' : ''
                 }`}
               >
-                <img
-                  src={image.src}
-                  alt={image.alt}
-                  className="w-16 h-16 object-cover"
-                />
+                <Photo id={image.src} alt="" sizes="48px" className="h-full w-full object-cover" />
               </button>
             ))}
+          </div>
+          <span className="shrink-0 text-sm tabular-nums text-ink-soft">
+            {index + 1} / {images.length}
+          </span>
+          <div className="flex shrink-0 gap-2">
+            <button
+              type="button"
+              onClick={() => goTo(index - 1)}
+              className="round-btn bg-sage text-leaf hover:bg-sage-deep"
+              aria-label={de ? 'Vorheriges Bild' : 'Previous image'}
+            >
+              <ChevronLeft size={22} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => goTo(index + 1)}
+              className="round-btn bg-sage text-leaf hover:bg-sage-deep"
+              aria-label={de ? 'Nächstes Bild' : 'Next image'}
+            >
+              <ChevronRight size={22} aria-hidden="true" />
+            </button>
           </div>
         </div>
       )}

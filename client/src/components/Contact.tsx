@@ -1,4 +1,5 @@
 import React, { useState, useRef, FormEvent } from 'react';
+import Photo from '@/components/Photo';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
@@ -255,14 +256,21 @@ const Contact: React.FC = () => {
   };
 
   return (
-    <section id="kontakt" className="bg-white py-12">
-      <div id="top" className="container mx-auto px-4">
-        <h2 className="text-3xl font-heading font-bold text-center text-primary mb-8">{t('contactBooking')}</h2>
-        
-        <div className="max-w-3xl mx-auto bg-gray-50 rounded-lg shadow-md p-6">
-          <p className="mb-6">{t('contactText')}</p>
-          
-          <form ref={formRef} onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <section id="kontakt" className="bg-white">
+      <div className="wrap band grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
+        <div>
+          <h2>{t('contactBooking')}</h2>
+          <p className="mt-4 text-lg text-ink-soft">{t('contactText')}</p>
+          <Photo
+            id="w2-eingang"
+            alt=""
+            sizes="400px"
+            className="mt-8 hidden aspect-[4/5] w-full rounded-xl object-cover lg:block"
+          />
+        </div>
+
+        <div>
+          <form ref={formRef} onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-6">
             {/* Verstecktes Feld für Formspree, das die Ziel-E-Mail-Adresse festlegt */}
             <input type="hidden" name="_replyto" value="fewo.rossfeld@gmail.com" />
             
@@ -270,13 +278,13 @@ const Contact: React.FC = () => {
             <input type="hidden" name="_subject" value="Neue Anfrage vom Ferienhaus Crailsheim-Roßfeld" />
             
             <div className="md:col-span-2">
-              <label htmlFor="apartment" className="block mb-2 font-medium">{t('apartmentSelect')}</label>
+              <label htmlFor="apartment" className="mb-2 block font-semibold">{t('apartmentSelect')}</label>
               <select 
                 id="apartment" 
                 name="apartment" 
                 value={formData.apartment}
                 onChange={handleChange}
-                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                className="field"
               >
                 <option value="wohnung1">{t('apartment1')}</option>
                 <option value="wohnung2">{t('apartment2')} ({t('comingSoon')})</option>
@@ -284,7 +292,7 @@ const Contact: React.FC = () => {
             </div>
             
             <div>
-              <label htmlFor="name" className="block mb-2 font-medium">
+              <label htmlFor="name" className="mb-2 block font-semibold">
                 {t('name')}{t('required')}
               </label>
               <input 
@@ -294,13 +302,13 @@ const Contact: React.FC = () => {
                 value={formData.name}
                 onChange={handleChange}
                 required 
-                className={`w-full px-4 py-2 border ${formErrors.name ? 'border-red-500' : 'border-gray-300'} rounded-md focus:outline-none focus:ring-2 focus:ring-primary`}
+                className={`field ${formErrors.name ? 'field-error' : ''}`}
               />
-              {formErrors.name && <p className="text-red-500 text-sm mt-1">{formErrors.name}</p>}
+              {formErrors.name && <p className="mt-1.5 text-base text-[#b3261e]">{formErrors.name}</p>}
             </div>
             
             <div>
-              <label htmlFor="email" className="block mb-2 font-medium">
+              <label htmlFor="email" className="mb-2 block font-semibold">
                 {t('email')}{t('required')}
               </label>
               <input 
@@ -310,25 +318,25 @@ const Contact: React.FC = () => {
                 value={formData.email}
                 onChange={handleChange}
                 required 
-                className={`w-full px-4 py-2 border ${formErrors.email ? 'border-red-500' : 'border-gray-300'} rounded-md focus:outline-none focus:ring-2 focus:ring-primary`}
+                className={`field ${formErrors.email ? 'field-error' : ''}`}
               />
-              {formErrors.email && <p className="text-red-500 text-sm mt-1">{formErrors.email}</p>}
+              {formErrors.email && <p className="mt-1.5 text-base text-[#b3261e]">{formErrors.email}</p>}
             </div>
             
             <div>
-              <label htmlFor="phone" className="block mb-2 font-medium">{t('phone')} ({t('optional')})</label>
+              <label htmlFor="phone" className="mb-2 block font-semibold">{t('phone')} ({t('optional')})</label>
               <input 
                 type="tel" 
                 id="phone" 
                 name="phone" 
                 value={formData.phone}
                 onChange={handleChange}
-                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                className="field"
               />
             </div>
             
             <div>
-              <label htmlFor="persons" className="block mb-2 font-medium">
+              <label htmlFor="persons" className="mb-2 block font-semibold">
                 {t('numPersons')}{t('required')}
               </label>
               <input 
@@ -340,14 +348,14 @@ const Contact: React.FC = () => {
                 value={formData.persons}
                 onChange={handleChange}
                 required 
-                className={`w-full px-4 py-2 border ${formErrors.persons ? 'border-red-500' : 'border-gray-300'} rounded-md focus:outline-none focus:ring-2 focus:ring-primary`}
+                className={`field ${formErrors.persons ? 'field-error' : ''}`}
               />
-              <p className="text-sm text-gray-600 mt-1">{t('maxPersons')}</p>
-              {formErrors.persons && <p className="text-red-500 text-sm mt-1">{formErrors.persons}</p>}
+              <p className="mt-1.5 text-base text-ink-soft">{t('maxPersons')}</p>
+              {formErrors.persons && <p className="mt-1.5 text-base text-[#b3261e]">{formErrors.persons}</p>}
             </div>
             
             <div>
-              <label htmlFor="arrival" className="block mb-2 font-medium">
+              <label htmlFor="arrival" className="mb-2 block font-semibold">
                 {t('arrivalDate')}{t('required')}
               </label>
               <input 
@@ -357,13 +365,13 @@ const Contact: React.FC = () => {
                 value={formData.arrival}
                 onChange={handleChange}
                 required 
-                className={`w-full px-4 py-2 border ${formErrors.arrival ? 'border-red-500' : 'border-gray-300'} rounded-md focus:outline-none focus:ring-2 focus:ring-primary`}
+                className={`field ${formErrors.arrival ? 'field-error' : ''}`}
               />
-              {formErrors.arrival && <p className="text-red-500 text-sm mt-1">{formErrors.arrival}</p>}
+              {formErrors.arrival && <p className="mt-1.5 text-base text-[#b3261e]">{formErrors.arrival}</p>}
             </div>
             
             <div>
-              <label htmlFor="departure" className="block mb-2 font-medium">
+              <label htmlFor="departure" className="mb-2 block font-semibold">
                 {t('departureDate')}{t('required')}
               </label>
               <input 
@@ -373,26 +381,26 @@ const Contact: React.FC = () => {
                 value={formData.departure}
                 onChange={handleChange}
                 required 
-                className={`w-full px-4 py-2 border ${formErrors.departure ? 'border-red-500' : 'border-gray-300'} rounded-md focus:outline-none focus:ring-2 focus:ring-primary`}
+                className={`field ${formErrors.departure ? 'field-error' : ''}`}
               />
-              <p className="text-sm text-gray-600 mt-1">{t('minNights')}</p>
-              {formErrors.departure && <p className="text-red-500 text-sm mt-1">{formErrors.departure}</p>}
+              <p className="mt-1.5 text-base text-ink-soft">{t('minNights')}</p>
+              {formErrors.departure && <p className="mt-1.5 text-base text-[#b3261e]">{formErrors.departure}</p>}
             </div>
             
             <div className="md:col-span-2">
-              <label htmlFor="message" className="block mb-2 font-medium">{t('message')}</label>
+              <label htmlFor="message" className="mb-2 block font-semibold">{t('message')}</label>
               <textarea 
                 id="message" 
                 name="message" 
                 rows={4} 
                 value={formData.message}
                 onChange={handleChange}
-                className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                className="field"
               />
             </div>
             
             <div className="md:col-span-2">
-              <div className="flex items-start mb-4">
+              <div className="flex items-start gap-3">
                 <input 
                   type="checkbox" 
                   id="privacy" 
@@ -400,21 +408,20 @@ const Contact: React.FC = () => {
                   checked={formData.privacy}
                   onChange={handleChange}
                   required 
-                  className="mt-1 mr-2"
+                  className="mt-1 h-5 w-5 shrink-0 accent-[var(--leaf)]"
                 />
-                <label htmlFor="privacy" className="text-sm">
+                <label htmlFor="privacy">
                   {t('privacy')}{t('required')}
                 </label>
               </div>
-              {formErrors.privacy && <p className="text-red-500 text-sm mt-1">{formErrors.privacy}</p>}
+              {formErrors.privacy && <p className="mt-1.5 text-base text-[#b3261e]">{formErrors.privacy}</p>}
             </div>
             
             <div className="md:col-span-2">
               <button 
                 type="submit" 
                 disabled={isSubmitting}
-                style={{ backgroundColor: 'var(--navy)' }}
-                className="text-white px-6 py-3 rounded-md hover:opacity-90 transition duration-200 disabled:opacity-70 disabled:cursor-not-allowed"
+                className="btn btn-leaf w-full disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:px-10"
               >
                 {isSubmitting ? t('sending') + '...' : t('send')}
               </button>

@@ -6,26 +6,20 @@ import { useLanguage } from '@/contexts/LanguageContext';
 const ContactPage: React.FC = () => {
   const { language } = useLanguage();
   const [location] = useLocation();
-  
+  const de = language === 'de';
+
   useEffect(() => {
-    // Scroll to top when component mounts or location changes
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [location]);
-  
+
   return (
-    <div className="pb-16" id="top">
-      <div className="py-16 bg-gradient-to-b from-[var(--cream-deep)] to-[var(--cream)]">
-        <div className="container mx-auto px-4">
-          <div className="text-center">
-            <h1 className="gradient-heading text-4xl md:text-5xl font-bold mb-4">
-              {language === 'de' ? 'Kontakt & Buchung' : 'Contact & Booking'}
-            </h1>
-            <p className="text-xl max-w-3xl mx-auto" style={{ color: 'var(--navy)' }}>
-              {language === 'de' 
-                ? 'Senden Sie uns eine Anfrage oder buchen Sie direkt' 
-                : 'Send us an inquiry or book directly'}
-            </p>
-          </div>
+    <div id="top">
+      <div className="bg-leaf text-white">
+        <div className="wrap py-12 md:py-16">
+          <h1>{de ? 'Kontakt & Buchung' : 'Contact & Booking'}</h1>
+          <p className="mt-3 text-lg text-white/90">
+            {de ? 'Senden Sie uns eine Anfrage oder buchen Sie direkt' : 'Send us an inquiry or book directly'}
+          </p>
         </div>
       </div>
       <Contact />

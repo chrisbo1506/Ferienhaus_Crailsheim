@@ -1,196 +1,116 @@
 import React from 'react';
+import { Link } from 'wouter';
+import { Bus, Dumbbell, Ticket, ShoppingBasket, UtensilsCrossed, LucideIcon } from 'lucide-react';
+import AvailabilityCalendar from '@/components/AvailabilityCalendar';
+import Embed from '@/components/Embed';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const Location: React.FC = () => {
   const { t, language } = useLanguage();
+  const de = language === 'de';
+
+  const groups: { icon: LucideIcon; title: string; places: [name: string, distance?: string][] }[] = [
+    {
+      icon: ShoppingBasket,
+      title: t('shopping'),
+      places: [['Aldi Süd', '0,8 km'], ['Kaufland', '0,6 km'], ['Bäckerei Hessenauer', '0,25 km'], [t('moreShops')]],
+    },
+    {
+      icon: Ticket,
+      title: t('leisure'),
+      places: [
+        ['Saunalandschaft Parc Vital', '2,1 km'],
+        ['Freibad Crailsheim', '2,1 km'],
+        [t('cinemaCity'), '3,3 km'],
+        [t('beatBowl'), '6,6 km'],
+      ],
+    },
+    {
+      icon: UtensilsCrossed,
+      title: t('gastronomy'),
+      places: [[t('localRestaurants')], [t('pizzeria')], [t('sushiRestaurant')], [t('kebabHouse')], ["McDonald's"], ['Subway']],
+    },
+    { icon: Dumbbell, title: t('sports'), places: [[t('fitnessStudio1'), '0,8 km'], ['Bel Vital', '0,4 km']] },
+    {
+      icon: Bus,
+      title: t('publicTransport'),
+      places: [
+        [t('busStop'), '100 m'],
+        [
+          de ? 'Bahnhof Crailsheim' : 'Crailsheim train station',
+          de ? 'unter 10 Min. mit dem Bus' : 'less than 10 min by bus',
+        ],
+      ],
+    },
+  ];
 
   return (
-    <section className="py-16" id="location" style={{ backgroundColor: '#F8F4E8' }}>
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-heading font-bold mb-3" style={{ color: "#4A4A4A" }}>{t('locationEnvironment')}</h2>
-          <div className="w-20 h-1 bg-primary mx-auto rounded-full mb-4"></div>
-          <p className="text-lg max-w-2xl mx-auto" style={{ color: '#463A22' }}>
-            {t('perfectLocation')}
-          </p>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-10">
-          <div>
-            <div className="bg-white p-6 rounded-lg shadow-lg" style={{ border: '1px solid #E6DCC6' }}>
-              <h3 className="text-xl font-heading font-semibold mb-4" style={{ color: "#4A4A4A" }}>{t('address')}</h3>
-              <p className="mb-5 text-lg">Im Schanzbuck 48<br />74564 Crailsheim-Roßfeld</p>
-              
-              <div className="rounded-lg overflow-hidden mb-3 shadow-md" style={{ background: '#f0f0f0', minHeight: '250px' }}>
-                {language === 'de' ? (
-                  <iframe 
-                    width="100%" 
-                    height="250"
-                    frameBorder="0" 
-                    scrolling="no" 
-                    marginHeight={0} 
-                    marginWidth={0} 
-                    src="https://maps.google.com/maps?width=100%25&amp;height=250&amp;hl=de&amp;q=Im+Schanzbuck+48,+74564+Crailsheim&amp;t=&amp;z=13&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
-                    title="Location Map"
-                    className="border-0"
-                    style={{ display: 'block' }}
-                  />
-                ) : (
-                  <iframe 
-                    width="100%" 
-                    height="250"
-                    frameBorder="0" 
-                    scrolling="no" 
-                    marginHeight={0} 
-                    marginWidth={0} 
-                    src="https://maps.google.com/maps?width=100%25&amp;height=250&amp;hl=en&amp;q=Im+Schanzbuck+48,+74564+Crailsheim&amp;t=&amp;z=13&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
-                    title="Location Map"
-                    className="border-0"
-                    style={{ display: 'block' }}
-                  />
-                )}
-              </div>
-              <p className="text-sm italic text-gray-600">{t('clickMap')}</p>
+    <>
+      <section className="bg-sage" id="location">
+        <div className="wrap band">
+          <div className="grid gap-4 lg:grid-cols-2 lg:gap-16">
+            <h2>{t('locationEnvironment')}</h2>
+            <p className="text-lg">{t('perfectLocation')}</p>
+          </div>
+
+          <div className="mt-10 overflow-hidden rounded-xl bg-white lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+            <div className="p-6 md:p-8">
+              <h3>{t('address')}</h3>
+              <p className="mt-3 text-lg">
+                Im Schanzbuck 48
+                <br />
+                74564 Crailsheim-Roßfeld
+              </p>
+              <p className="mt-4 text-base text-ink-soft">{t('clickMap')}</p>
             </div>
-          </div>
-          
-          <div>
-            <div className="bg-white p-6 rounded-lg shadow-lg h-full" style={{ border: '1px solid #E6DCC6' }}>
-              <h3 className="text-xl font-heading font-semibold mb-5" style={{ color: "#4A4A4A" }}>{t('nearby')}</h3>
-              
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div>
-                  <h4 className="font-heading font-semibold flex items-center mb-3" style={{ color: "#4A4A4A" }}>
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M3 3h2l.5 3"/>
-                      <path d="M7 13h10l4-9H5.5M7 13 5.5 6M7 13l-2.3 4.5"/>
-                      <circle cx="8.5" cy="19.5" r="1.5"/>
-                      <circle cx="16.5" cy="19.5" r="1.5"/>
-                    </svg>
-                    {t('shopping')}
-                  </h4>
-                  <ul className="space-y-2 pl-7 list-disc">
-                    <li>Aldi Süd (0,8 km)</li>
-                    <li>Kaufland (0,6 km)</li>
-                    <li>Bäckerei Hessenauer (0,25 km)</li>
-                    <li>{t('moreShops')}</li>
-                  </ul>
-                </div>
-                
-                <div>
-                  <h4 className="font-heading font-semibold flex items-center mb-3" style={{ color: "#4A4A4A" }}>
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/>
-                      <line x1="6" x2="18" y1="17" y2="17"/>
-                    </svg>
-                    {t('gastronomy')}
-                  </h4>
-                  <ul className="space-y-2 pl-7 list-disc">
-                    <li>{t('localRestaurants')}</li>
-                    <li>{t('pizzeria')}</li>
-                    <li>{t('sushiRestaurant')}</li>
-                    <li>{t('kebabHouse')}</li>
-                    <li>McDonald's</li>
-                    <li>Subway</li>
-                  </ul>
-                </div>
-                
-                <div>
-                  <h4 className="font-heading font-semibold flex items-center mb-3" style={{ color: "#4A4A4A" }}>
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="m2 16 6-6M2 10l10 10M12 20l4-4M10 4l4 4 4-4"/>
-                    </svg>
-                    {t('leisure')}
-                  </h4>
-                  <ul className="space-y-2 pl-7 list-disc">
-                    <li>Saunalandschaft Parc Vital (2,1 km)</li>
-                    <li>Freibad Crailsheim (2,1 km)</li>
-                    <li>{t('cinemaCity')} (3,3 km)</li>
-                    <li>{t('beatBowl')} (6,6 km)</li>
-                  </ul>
-                </div>
-                
-                <div>
-                  <h4 className="font-heading font-semibold flex items-center mb-3" style={{ color: "#4A4A4A" }}>
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M6.5 6.5h11"></path>
-                      <path d="M20 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"></path>
-                      <path d="M4 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"></path>
-                      <path d="M16 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"></path>
-                      <path d="M8 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"></path>
-                      <path d="M12 12v4"></path>
-                      <path d="M12 12h4"></path>
-                    </svg>
-                    {t('sports')}
-                  </h4>
-                  <ul className="space-y-2 pl-7 list-disc">
-                    <li>{t('fitnessStudio1')} (0,8 km)</li>
-                    <li>Bel Vital (0,4 km)</li>
-                  </ul>
-                </div>
-                
-                <div>
-                  <h4 className="font-heading font-semibold flex items-center mb-3" style={{ color: "#4A4A4A" }}>
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M8 17h8"></path>
-                      <path d="M8 7h8"></path>
-                      <path d="M3 9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v0a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v0Z"></path>
-                      <path d="M3 17a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v0a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v0Z"></path>
-                    </svg>
-                    {t('publicTransport')}
-                  </h4>
-                  <ul className="space-y-2 pl-7 list-disc">
-                    <li>{t('busStop')} (100 m)</li>
-                    <li>{language === 'de' ? 'Bahnhof Crailsheim (unter 10 Min. mit dem Bus)' : 'Crailsheim train station (less than 10 min by bus)'}</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <div className="text-center bg-white p-6 rounded-lg shadow-md max-w-4xl mx-auto mb-12" style={{ border: '1px solid #E6DCC6' }}>
-          <p className="text-lg" style={{ color: '#463A22' }}>
-            {t('locationDescription')}
-          </p>
-        </div>
-        
-        {/* Verfügbarkeitskalender / Availability Calendar */}
-        <div id="availability" className="pt-8">
-          <div className="text-center mb-10">
-            <h3 className="text-2xl font-heading font-bold mb-3" style={{ color: "#4A4A4A" }}>
-              {language === 'de' ? 'Verfügbarkeit prüfen' : 'Check Availability'}
-            </h3>
-            <div className="w-20 h-1 bg-primary mx-auto rounded-full mb-4"></div>
-            <p className="text-lg max-w-2xl mx-auto" style={{ color: '#463A22' }}>
-              {language === 'de' ? 'Überprüfen Sie hier die Verfügbarkeit unserer Ferienwohnung' : 'Check the availability of our vacation apartment here'}
-            </p>
-          </div>
-          
-          <div className="bg-white rounded-lg shadow-md overflow-hidden max-w-4xl mx-auto" style={{ border: '1px solid #E6DCC6' }}>
-            <iframe 
-              src="https://calendar.google.com/calendar/embed?src=fewo.rossfeld%40gmail.com&ctz=Europe%2FBerlin" 
-              style={{ border: 0 }} 
-              width="100%" 
-              height="500" 
-              frameBorder="0" 
-              scrolling="no"
-              title="Availability Calendar"
+            <Embed
+              src={`https://maps.google.com/maps?width=100%25&height=250&hl=${language}&q=Im+Schanzbuck+48,+74564+Crailsheim&t=&z=13&ie=UTF8&iwloc=B&output=embed`}
+              title="Location Map"
+              className="h-[300px] lg:h-[380px]"
             />
           </div>
-          
-          <div className="text-center mt-6">
-            <a href="/kontakt#top" className="inline-block px-6 py-3 rounded-md transition-all duration-300 hover:shadow-lg" style={{ 
-              backgroundColor: '#325670', 
-              color: 'white',
-              boxShadow: '0 4px 14px 0 rgba(50, 86, 112, 0.25)'
-            }}>
-              {language === 'de' ? 'Jetzt anfragen & buchen' : 'Inquire & Book Now'}
-            </a>
+
+          <h3 className="mt-14">{t('nearby')}</h3>
+          <div className="mt-6 gap-x-12 md:columns-2 lg:columns-3">
+            {groups.map(({ icon: Icon, title, places }) => (
+              <div key={title} className="mb-9 break-inside-avoid">
+                <h4 className="flex items-center gap-2.5 border-b-2 border-leaf pb-2.5 font-bold">
+                  <Icon size={20} aria-hidden="true" />
+                  {title}
+                </h4>
+                <ul>
+                  {places.map(([name, distance]) => (
+                    <li key={name} className="flex justify-between gap-4 border-b border-sage-deep py-2">
+                      <span>{name}</span>
+                      {distance && <span className="text-right text-ink-soft">{distance}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
+
+          <p className="mt-4 max-w-[46rem] text-lg">{t('locationDescription')}</p>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section id="availability" className="band bg-white">
+        <div className="wrap">
+          <div className="mb-8 grid gap-4 lg:grid-cols-2 lg:gap-16">
+            <h2>{de ? 'Verfügbarkeit prüfen' : 'Check Availability'}</h2>
+            <p className="text-lg text-ink-soft">
+              {de
+                ? 'Überprüfen Sie hier die Verfügbarkeit unserer Ferienwohnung'
+                : 'Check the availability of our vacation apartment here'}
+            </p>
+          </div>
+          <AvailabilityCalendar />
+          <Link href="/kontakt" className="btn btn-leaf mt-6">
+            {de ? 'Jetzt anfragen & buchen' : 'Inquire & Book Now'}
+          </Link>
+        </div>
+      </section>
+    </>
   );
 };
 
