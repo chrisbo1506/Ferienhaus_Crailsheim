@@ -88,7 +88,7 @@ const ApartmentTwo: React.FC = () => {
         {/* Zwei individuell gestaltete Schlafzimmer */}
         <div id="bedrooms" className="mb-8 pt-20 -mt-20">
           <div className="flex items-center mb-5">
-            <div className="bg-[var(--navy)] bg-opacity-10 p-3 rounded-full mr-4">
+            <div className="bg-[rgba(32,58,86,0.1)] p-3 rounded-full mr-4">
               <svg xmlns="http://www.w3.org/2000/svg" className="w-7 h-7" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--navy)" }}>
                 <path d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16"></path>
                 <path d="M1 21h22"></path>
@@ -115,7 +115,7 @@ const ApartmentTwo: React.FC = () => {
         {/* Zwei individuell gestaltete Schlafzimmer */}
         <div id="bedrooms" className="mb-8 pt-20 -mt-20">
           <div className="flex items-center mb-5">
-            <div className="bg-[var(--navy)] bg-opacity-10 p-3 rounded-full mr-4">
+            <div className="bg-[rgba(32,58,86,0.1)] p-3 rounded-full mr-4">
               <svg xmlns="http://www.w3.org/2000/svg" className="w-7 h-7" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--navy)" }}>
                 <path d="M2 9V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" />
                 <path d="M2 13v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z" />
@@ -155,7 +155,7 @@ const ApartmentTwo: React.FC = () => {
               />
             </div>
             
-            <div className="mt-8 mb-4 bg-gray-50 p-6 rounded-lg shadow-sm">
+            <div className="mt-8 mb-4 bg-[var(--cream)] p-6 rounded-lg shadow-sm">
               <h5 className="text-lg font-semibold mb-3" style={{ color: "var(--text-muted)" }}>
                 {language === 'de' ? 'Standardausstattung aller Schlafzimmer' : 'Standard features of all bedrooms'}
               </h5>
@@ -169,7 +169,7 @@ const ApartmentTwo: React.FC = () => {
         {/* Küche & Essbereich */}
         <div id="kitchen" className="mb-8 pt-20 -mt-20">
           <div className="flex items-center mb-5">
-            <div className="bg-[var(--navy)] bg-opacity-10 p-3 rounded-full mr-4">
+            <div className="bg-[rgba(32,58,86,0.1)] p-3 rounded-full mr-4">
               <svg xmlns="http://www.w3.org/2000/svg" className="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--navy)" }}>
                 <path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z" />
                 <path d="M6 17h12" />
@@ -222,7 +222,7 @@ const ApartmentTwo: React.FC = () => {
         {/* Wohnzimmer mit Esstisch */}
         <div id="livingroom" className="mb-8 pt-20 -mt-20">
           <div className="flex items-center mb-5">
-            <div className="bg-[var(--navy)] bg-opacity-10 p-3 rounded-full mr-4">
+            <div className="bg-[rgba(32,58,86,0.1)] p-3 rounded-full mr-4">
               <svg xmlns="http://www.w3.org/2000/svg" className="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--navy)" }}>
                 <path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3" />
                 <path d="M3 11v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H7v-2a2 2 0 0 0-4 0Z" />
@@ -270,7 +270,7 @@ const ApartmentTwo: React.FC = () => {
         {/* Badezimmer & separates WC */}
         <div id="bathroom" className="mb-8 pt-20 -mt-20">
           <div className="flex items-center mb-5">
-            <div className="bg-[var(--navy)] bg-opacity-10 p-3 rounded-full mr-4">
+            <div className="bg-[rgba(32,58,86,0.1)] p-3 rounded-full mr-4">
               <svg xmlns="http://www.w3.org/2000/svg" className="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--navy)" }}>
                 <path d="m4 4 2.5 2.5" />
                 <path d="M13.5 6.5a4.95 4.95 0 0 0-7 7" />
@@ -303,7 +303,7 @@ const ApartmentTwo: React.FC = () => {
         {/* Dachterrasse */}
         <div id="roofterrace" className="mb-8 pt-20 -mt-20">
           <div className="flex items-center mb-5">
-            <div className="bg-[var(--navy)] bg-opacity-10 p-3 rounded-full mr-4">
+            <div className="bg-[rgba(32,58,86,0.1)] p-3 rounded-full mr-4">
               <svg xmlns="http://www.w3.org/2000/svg" className="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--navy)" }}>
                 <path d="M12 2L2 7l10 5 10-5-10-5z" />
                 <path d="M2 17l10 5 10-5" />
@@ -353,7 +353,7 @@ const ApartmentTwo: React.FC = () => {
         {/* Internet & Unterhaltung und weitere Ausstattung */}
         <div className="mb-8">
           <div className="flex items-center mb-5">
-            <div className="bg-[var(--navy)] bg-opacity-10 p-3 rounded-full mr-4">
+            <div className="bg-[rgba(32,58,86,0.1)] p-3 rounded-full mr-4">
               <svg xmlns="http://www.w3.org/2000/svg" className="w-7 h-7" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--navy)" }}>
                 <path d="M5 12.55a11 11 0 0 1 14.08 0" />
                 <path d="M1.42 9a16 16 0 0 1 21.16 0" />
@@ -372,7 +372,7 @@ const ApartmentTwo: React.FC = () => {
           </div>
           
           <div className="flex items-center mb-5">
-            <div className="bg-[var(--navy)] bg-opacity-10 p-3 rounded-full mr-4">
+            <div className="bg-[rgba(32,58,86,0.1)] p-3 rounded-full mr-4">
               <svg xmlns="http://www.w3.org/2000/svg" className="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--navy)" }}>
                 <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" />
                 <circle cx="7" cy="17" r="2" />
@@ -393,7 +393,7 @@ const ApartmentTwo: React.FC = () => {
           </div>
           
           <div className="flex items-center mb-5">
-            <div className="bg-[var(--navy)] bg-opacity-10 p-3 rounded-full mr-4">
+            <div className="bg-[rgba(32,58,86,0.1)] p-3 rounded-full mr-4">
               <svg xmlns="http://www.w3.org/2000/svg" className="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--navy)" }}>
                 <path d="M12 12H3a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h13" />
                 <path d="M18 8c0-2.5-2-2.5-2-5" />
@@ -414,7 +414,7 @@ const ApartmentTwo: React.FC = () => {
           </div>
         </div>
         
-        <div className="bg-gray-50 rounded-lg p-6 shadow-md mb-8">
+        <div className="bg-[var(--cream)] rounded-lg p-6 shadow-md mb-8">
           <h4 className="text-xl font-semibold mb-4 text-center" style={{ color: 'var(--navy)' }}>
             {language === 'de' ? 'Komplette Ausstattung – Alles, was Sie brauchen' : 'Complete equipment - Everything you need'}
           </h4>
@@ -457,7 +457,7 @@ const ApartmentTwo: React.FC = () => {
         <div id="prices" className="mb-10 pt-20 -mt-20">
           <h3 className="text-2xl font-heading font-semibold mb-6">{t('pricing')}</h3>
           
-          <div className="bg-gray-50 rounded-lg p-6 shadow-md">
+          <div className="bg-[var(--cream)] rounded-lg p-6 shadow-md">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <h4 className="text-xl font-heading font-medium mb-4">{t('basePrice')}</h4>
@@ -499,7 +499,7 @@ const ApartmentTwo: React.FC = () => {
             </div>
             
             {/* Seasonal Surcharges */}
-            <div className="mt-6 p-4 bg-orange-50 border-l-4 border-orange-400 rounded-r-lg">
+            <div className="mt-6 p-4 bg-[var(--surface)] border-l-4 border-[color:var(--ochre)] rounded-r-lg">
               <h4 className="text-lg font-heading font-medium mb-3" style={{ color: 'var(--ochre)' }}>
                 {language === 'de' ? '🎪 Saisonale Aufpreise' : '🎪 Seasonal Surcharges'}
               </h4>

@@ -9,10 +9,10 @@
   }
 
   :root {
-    --background: #F8F4E8;
-    --foreground: #463A22;
+    --background: #F7F3EA;
+    --foreground: #2D2A24;
     --accent: var(--navy);
-    --accent-light: #5A82A5;
+    --accent-light: var(--ochre-dark);
     --accent-dark: #172B40;
     --navy: #203A56;
     --navy-deep: #172B40;
@@ -23,7 +23,7 @@
     --surface: #FFFEFB;
     --text-muted: #716D66;
     --text-color: #2D2A24;
-    --border-color: #E6DCC6;
+    --border-color: #EEE7D9;
     --font-body: 'Raleway', sans-serif;
     --font-heading: 'Playfair Display', serif;
     --shadow-soft: 0 18px 50px rgba(32, 58, 86, 0.10);
@@ -112,13 +112,13 @@
     font-family: var(--font-body);
     font-weight: 500;
     border-radius: 0.375rem;
-    box-shadow: 0 4px 6px rgba(50, 86, 112, 0.1);
+    box-shadow: 0 4px 6px rgba(32, 58, 86, 0.1);
   }
 
   .btn-primary:hover {
     background-color: var(--navy-deep);
     transform: translateY(-2px);
-    box-shadow: 0 6px 8px rgba(50, 86, 112, 0.15);
+    box-shadow: 0 6px 8px rgba(32, 58, 86, 0.15);
   }
 
   .btn-secondary {
@@ -132,7 +132,7 @@
   }
 
   .btn-secondary:hover {
-    background-color: rgba(50, 86, 112, 0.1);
+    background-color: rgba(32, 58, 86, 0.1);
     transform: translateY(-2px);
   }
 
@@ -162,6 +162,7 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     display: inline-block;
+    padding-bottom: 0.15em;
   }
 
   .section-container {

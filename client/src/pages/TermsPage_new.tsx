@@ -6,7 +6,7 @@ const TermsPage: React.FC = () => {
   
   return (
     <section className="py-12 px-4 md:px-8 max-w-5xl mx-auto">
-      <h1 className="text-3xl font-bold mb-8 text-center" style={{ color: '#325670' }}>
+      <h1 className="text-3xl font-bold mb-8 text-center" style={{ color: 'var(--navy)' }}>
         {language === 'de' ? 'Allgemeine Geschäftsbedingungen' : 'Terms and Conditions'}
       </h1>
       

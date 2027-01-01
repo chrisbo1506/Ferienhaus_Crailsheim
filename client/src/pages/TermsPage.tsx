@@ -5,29 +5,29 @@ const TermsPage: React.FC = () => {
   const { language } = useLanguage();
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: '#F8F4E8' }}>
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--cream)' }}>
       <main className="flex-grow container mx-auto px-4 py-8">
         <div className="max-w-4xl mx-auto bg-white rounded-lg shadow-md p-6 md:p-8">
-          <h1 className="text-3xl md:text-4xl font-heading font-bold mb-6" style={{ color: '#325670' }}>
+          <h1 className="text-3xl md:text-4xl font-heading font-bold mb-6" style={{ color: 'var(--navy)' }}>
             {language === 'de' ? 'Allgemeine Geschäftsbedingungen' : 'Terms and Conditions'}
           </h1>
           
           {language === 'de' ? (
             // Deutsche Version
-            <div className="space-y-6 text-gray-700">
+            <div className="space-y-6 text-[var(--text-color)]">
               <p className="font-semibold">
                 Stand: April 2025
               </p>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>1. Geltungsbereich</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>1. Geltungsbereich</h2>
                 <p className="mb-3">
                   Diese Allgemeinen Geschäftsbedingungen gelten für Verträge über die mietweise Überlassung von Ferienwohnungen im Ferienhaus Crailsheim-Roßfeld, Im Schanzbuck 48, 74564 Crailsheim-Roßfeld.
                 </p>
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>2. Vertragsabschluss</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>2. Vertragsabschluss</h2>
                 <p className="mb-3">
                   Diese Unterkunft wird von einem privaten Vermieter verwaltet (einer Partei, die nicht im Rahmen ihrer gewerblichen, geschäftlichen oder beruflichen Tätigkeit handelt). Das EU-Verbraucherrecht, einschließlich Widerrufsrecht, gilt nicht für die Buchung der Unterkunft, sie wird aber von den nachfolgend festgelegten Stornierungsbedingungen abgedeckt.
                 </p>
@@ -43,7 +43,7 @@ const TermsPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>3. Preise und Zahlungen</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>3. Preise und Zahlungen</h2>
                 <p className="mb-3">
                   3.1 Die ausgewiesenen Preise sind Endpreise und beinhalten die gesetzliche Mehrwertsteuer sowie alle Nebenkosten, soweit nicht anders angegeben.
                 </p>
@@ -62,7 +62,7 @@ const TermsPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>4. An- und Abreise</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>4. An- und Abreise</h2>
                 <p className="mb-3">
                   4.1 Die Anreise erfolgt am Anreisetag ab 15:00 Uhr. Die Abreise hat am Abreisetag bis 11:00 Uhr zu erfolgen.
                 </p>
@@ -75,7 +75,7 @@ const TermsPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>5. Mietdauer und Nutzung</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>5. Mietdauer und Nutzung</h2>
                 <p className="mb-3">
                   5.1 Die Mindestmietdauer beträgt 2 Übernachtungen, sofern nicht anders vereinbart.
                 </p>
@@ -88,7 +88,7 @@ const TermsPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>6. Rücktritt und Stornierung</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>6. Rücktritt und Stornierung</h2>
                 <p className="mb-3">
                   6.1 Sie können jederzeit vor Mietbeginn vom Mietvertrag zurücktreten. Der Rücktritt muss schriftlich erklärt werden. Maßgeblich ist der Eingang der Rücktrittserklärung beim Vermieter.
                 </p>
@@ -114,7 +114,7 @@ const TermsPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>7. Pflichten des Mieters</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>7. Pflichten des Mieters</h2>
                 <p className="mb-3">
                   7.1 Die Ferienwohnung darf nur mit der im Vertrag angegebenen Personenzahl belegt werden. Die maximale Belegung beträgt 6 Personen.
                 </p>
@@ -142,7 +142,7 @@ const TermsPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>8. Haftung</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>8. Haftung</h2>
                 <p className="mb-3">
                   8.1 Der Vermieter haftet für die Richtigkeit der Beschreibung des Mietobjektes und die ordnungsgemäße Erbringung der vertraglich vereinbarten Leistungen.
                 </p>
@@ -167,14 +167,14 @@ const TermsPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>9. Datenschutz</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>9. Datenschutz</h2>
                 <p className="mb-3">
                   Die vom Mieter angegebenen personenbezogenen Daten werden ausschließlich zur Abwicklung des Mietverhältnisses gespeichert und verwendet. Sie werden nicht an Dritte weitergegeben, sofern dies nicht zur Vertragserfüllung notwendig ist oder gesetzliche Verpflichtungen bestehen.
                 </p>
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>10. Schlussbestimmungen</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>10. Schlussbestimmungen</h2>
                 <p className="mb-3">
                   10.1 Änderungen und Ergänzungen des Vertrages bedürfen der Schriftform.
                 </p>
@@ -189,20 +189,20 @@ const TermsPage: React.FC = () => {
             </div>
           ) : (
             // Englische Version
-            <div className="space-y-6 text-gray-700">
+            <div className="space-y-6 text-[var(--text-color)]">
               <p className="font-semibold">
                 Last updated: April 2025
               </p>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>1. Scope</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>1. Scope</h2>
                 <p className="mb-3">
                   These General Terms and Conditions apply to contracts for the rental of vacation apartments in Ferienhaus Crailsheim-Roßfeld, Im Schanzbuck 48, 74564 Crailsheim-Roßfeld.
                 </p>
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>2. Conclusion of Contract</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>2. Conclusion of Contract</h2>
                 <p className="mb-3">
                   2.1 With your booking inquiry, you bindingly offer the conclusion of a rental contract.
                 </p>
@@ -215,7 +215,7 @@ const TermsPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>3. Prices and Payments</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>3. Prices and Payments</h2>
                 <p className="mb-3">
                   3.1 The prices shown are final prices and include statutory VAT and all additional costs, unless otherwise stated.
                 </p>
@@ -234,7 +234,7 @@ const TermsPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>4. Arrival and Departure</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>4. Arrival and Departure</h2>
                 <p className="mb-3">
                   4.1 Arrival is on the arrival day between 3:00 PM and 8:00 PM. Departure must be on the departure day by 11:00 AM.
                 </p>
@@ -247,7 +247,7 @@ const TermsPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>5. Rental Duration</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>5. Rental Duration</h2>
                 <p className="mb-3">
                   5.1 The minimum rental duration is 2 nights, unless otherwise agreed.
                 </p>
@@ -257,7 +257,7 @@ const TermsPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>6. Cancellation and Withdrawal</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>6. Cancellation and Withdrawal</h2>
                 <p className="mb-3">
                   6.1 You may withdraw from the contract at any time before the start of the rental period. The withdrawal must be declared in writing. The receipt of the withdrawal declaration by the landlord is decisive.
                 </p>
@@ -286,7 +286,7 @@ const TermsPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>7. Obligations of the Tenant</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>7. Obligations of the Tenant</h2>
                 <p className="mb-3">
                   7.1 The vacation apartment may only be occupied with the number of persons specified in the contract. The maximum occupancy is 6 persons.
                 </p>
@@ -314,7 +314,7 @@ const TermsPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>8. Liability</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>8. Liability</h2>
                 <p className="mb-3">
                   8.1 The landlord is liable for the accuracy of the description of the rental property and the proper provision of the contractually agreed services.
                 </p>
@@ -339,14 +339,14 @@ const TermsPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>9. Data Protection</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>9. Data Protection</h2>
                 <p className="mb-3">
                   The personal data provided by the tenant is stored and used exclusively for the processing of the rental relationship. It will not be passed on to third parties unless this is necessary for the fulfillment of the contract or legal obligations exist.
                 </p>
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>10. Final Provisions</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>10. Final Provisions</h2>
                 <p className="mb-3">
                   10.1 Changes and additions to the contract must be made in writing.
                 </p>
