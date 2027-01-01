@@ -64,7 +64,7 @@ const TermsPage: React.FC = () => {
             
             <h2 className="text-xl font-semibold mt-6 mb-4">7. Pflichten des Mieters</h2>
             <ol className="list-decimal pl-6 space-y-2">
-              <li>Die Ferienwohnung darf nur mit der im Vertrag angegebenen Personenzahl belegt werden. Die maximale Belegung beträgt 6 Personen.</li>
+              <li>Die Ferienwohnung darf nur mit der im Vertrag angegebenen Personenzahl belegt werden. Die maximale Belegung beträgt 6 Personen in Wohnung 1 und 4 Personen in Wohnung 2.</li>
               <li>Der Hauptmieter erklärt sich einverstanden, mit der Buchung der Unterkunft eine Kopie seines Personalausweises an den Vermieter zu übermitteln. Bei Anmietung durch Firmen entfällt diese Verpflichtung.</li>
               <li>Der Mieter verpflichtet sich, die Wohnung und das Inventar pfleglich zu behandeln.</li>
               <li>Das Rauchen ist im gesamten Gebäude nicht gestattet. Rauchen ist ausschließlich im Außenbereich erlaubt. Ein Aschenbecher steht auf dem Bistrotisch vor dem Eingang bereit.</li>
@@ -149,7 +149,7 @@ const TermsPage: React.FC = () => {
             
             <h2 className="text-xl font-semibold mt-6 mb-4">7. Tenant's Obligations</h2>
             <ol className="list-decimal pl-6 space-y-2">
-              <li>The holiday apartment may only be occupied by the number of persons specified in the contract. The maximum occupancy is 6 persons.</li>
+              <li>The holiday apartment may only be occupied by the number of persons specified in the contract. The maximum occupancy is 6 persons in Apartment 1 and 4 persons in Apartment 2.</li>
               <li>The main tenant agrees to provide a copy of their ID card to the landlord with the booking of the accommodation. This obligation does not apply when rented by companies.</li>
               <li>The tenant undertakes to treat the apartment and the inventory with care.</li>
               <li>Smoking is not permitted in the entire building. Smoking is only allowed in the outdoor area. An ashtray is available on the bistro table in front of the entrance.</li>

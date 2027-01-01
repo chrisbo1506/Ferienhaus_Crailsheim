@@ -51,6 +51,10 @@ const Hero: React.FC = () => {
       </div>
 
       <div data-copy="" className="wrap relative pb-8 md:pb-12">
+        <p data-rest="" className="mb-4 inline-flex items-baseline gap-2.5 rounded-full bg-leaf px-4 py-1.5 font-semibold md:mb-6 md:px-5 md:py-2 md:text-lg">
+          <span className="whitespace-nowrap font-['Young_Serif',serif] text-xl font-normal text-sun md:text-2xl">{de ? '10 % Rabatt' : '10% off'}</span>
+          {de ? 'ab 4 Wochen' : 'from 4 weeks'}
+        </p>
         <h1 className="text-[min(8.5vw,3.75rem)] lg:text-[min(4.9vw,4.7rem)] leading-[1.04] tracking-[-0.015em]">
           <Words text={t('welcome')} />
         </h1>

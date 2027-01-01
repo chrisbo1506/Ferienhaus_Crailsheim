@@ -222,7 +222,6 @@ export const Extras: React.FC<ExtrasProps> = ({ internet, outdoor, smoking, ward
 export const Booking: React.FC<{ rows: [label: string, value: string][] }> = ({ rows }) => {
   const { t, language } = useLanguage();
   const de = language === 'de';
-  const surcharge = `(+€25${de ? '/Nacht' : '/night'})`;
 
   return (
     <>
@@ -248,34 +247,16 @@ export const Booking: React.FC<{ rows: [label: string, value: string][] }> = ({ 
               ))}
             </ul>
 
-            <div className="mt-10 grid gap-10 md:grid-cols-2">
-              <div>
-                <h3>{t('discounts')}</h3>
-                <p className="mt-3 flex justify-between gap-4 rounded-xl bg-sage px-4 text-leaf py-3">
-                  <span>{t('fourWeeks')}</span>
-                  <span className="font-bold">10% {t('discount')}</span>
-                </p>
-                <p className="mt-4 text-base text-ink-soft">{t('note')}</p>
-              </div>
-              <div>
-                <h3>{de ? 'Saisonale Aufpreise' : 'Seasonal Surcharges'}</h3>
-                <p className="mt-3 text-base">
-                  {de
-                    ? 'Zu bestimmten Saisonzeiten berechnen wir einen Aufpreis von 25€ pro Nacht (nur auf den Grundpreis):'
-                    : 'During certain seasonal periods, we charge a surcharge of €25 per night (only on the base price):'}
-                </p>
-                <dl className="mt-3 space-y-2.5">
-                  <div>
-                    <dt className="font-semibold">{de ? 'Volksfest:' : 'Folk Festival:'}</dt>
-                    <dd>17.09. bis 24.09. {surcharge}</dd>
-                  </div>
-                  <div>
-                    <dt className="font-semibold">{de ? 'Weihnachten & Silvester:' : 'Christmas & New Year:'}</dt>
-                    <dd>23.12. bis 02.01. {surcharge}</dd>
-                  </div>
-                </dl>
-              </div>
-            </div>
+            <p className="mt-10 flex items-center gap-5 rounded-[20px] bg-sun px-6 py-5 text-ink md:gap-7 md:px-8">
+              <span className="whitespace-nowrap font-['Young_Serif',serif] text-[clamp(2.75rem,2rem+2.4vw,4.25rem)] leading-none text-leaf">
+                {de ? '10 %' : '10%'}
+              </span>
+              <span className="leading-snug">
+                <span className="block text-xl font-bold first-letter:uppercase">{t('discount')}</span>
+                <span className="text-lg">{t('fourWeeks')}</span>
+              </span>
+            </p>
+            <p className="mt-5 text-base text-ink-soft">{t('note')}</p>
           </div>
         </div>
       </section>

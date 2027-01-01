@@ -116,7 +116,7 @@ const TermsPage: React.FC = () => {
               <section>
                 <h2 className="text-xl font-semibold mb-3">7. Pflichten des Mieters</h2>
                 <p className="mb-3">
-                  7.1 Die Ferienwohnung darf nur mit der im Vertrag angegebenen Personenzahl belegt werden. Die maximale Belegung beträgt 6 Personen.
+                  7.1 Die Ferienwohnung darf nur mit der im Vertrag angegebenen Personenzahl belegt werden. Die maximale Belegung beträgt 6 Personen in Wohnung 1 und 4 Personen in Wohnung 2.
                 </p>
                 <p className="mb-3">
                   7.2 Der Hauptmieter erklärt sich einverstanden, mit der Buchung der Unterkunft eine Kopie seines Personalausweises an den Vermieter zu übermitteln. Bei Anmietung durch Firmen entfällt diese Verpflichtung.
@@ -288,7 +288,7 @@ const TermsPage: React.FC = () => {
               <section>
                 <h2 className="text-xl font-semibold mb-3">7. Obligations of the Tenant</h2>
                 <p className="mb-3">
-                  7.1 The vacation apartment may only be occupied with the number of persons specified in the contract. The maximum occupancy is 6 persons.
+                  7.1 The vacation apartment may only be occupied with the number of persons specified in the contract. The maximum occupancy is 6 persons in Apartment 1 and 4 persons in Apartment 2.
                 </p>
                 <p className="mb-3">
                   7.2 The main tenant agrees to provide a copy of their ID card to the landlord when booking the accommodation. This obligation does not apply when rented by companies.

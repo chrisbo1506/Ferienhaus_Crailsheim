@@ -32,6 +32,10 @@ const Contact: React.FC = () => {
     privacy: false,
   });
 
+  // Wohnung 1 ist für höchstens 6 Personen, Wohnung 2 für höchstens 4
+  const maxPersons = formData.apartment === 'wohnung2' ? 4 : 6;
+  const withMax = (text: string) => text.replace('{max}', String(maxPersons));
+
   const [formErrors, setFormErrors] = useState<Partial<Record<keyof FormData, string>>>({});
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
@@ -50,32 +54,27 @@ const Contact: React.FC = () => {
     }
   };
 
-  const validateForm = (): boolean => {
+  /** Prüft die Eingaben und gibt die gefundenen Fehler zurück */
+  const validateForm = () => {
     const errors: Partial<Record<keyof FormData, string>> = {};
-    let isValid = true;
 
     // Validate required fields
     if (!formData.name) {
       errors.name = 'Name is required';
-      isValid = false;
     }
 
     if (!formData.email) {
       errors.email = 'Email is required';
-      isValid = false;
     } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
       errors.email = 'Email is invalid';
-      isValid = false;
     }
 
-    if (!formData.persons || formData.persons < 1 || formData.persons > 6) {
-      errors.persons = t('personRange');
-      isValid = false;
+    if (!formData.persons || formData.persons < 1 || formData.persons > maxPersons) {
+      errors.persons = withMax(t('personRange'));
     }
 
     if (!formData.arrival) {
       errors.arrival = 'Arrival date is required';
-      isValid = false;
     } else {
       // Überprüfe, ob das Anreisedatum in der Vergangenheit liegt
       const today = new Date();
@@ -86,13 +85,11 @@ const Contact: React.FC = () => {
 
       if (arrivalDate < today) {
         errors.arrival = t('pastDateSelected');
-        isValid = false;
       }
     }
 
     if (!formData.departure) {
       errors.departure = 'Departure date is required';
-      isValid = false;
     }
 
     // Validate dates
@@ -102,7 +99,6 @@ const Contact: React.FC = () => {
 
       if (departureDate <= arrivalDate) {
         errors.departure = t('dateAfterArrival');
-        isValid = false;
       }
 
       // Validate minimum stay (2 nights)
@@ -111,7 +107,6 @@ const Contact: React.FC = () => {
 
       if (diffDays < 2) {
         errors.departure = t('minStayRequired');
-        isValid = false;
       }
 
       // Überprüfe, ob das Abreisedatum in der Vergangenheit liegt
@@ -122,17 +117,15 @@ const Contact: React.FC = () => {
 
       if (departureDate < today) {
         errors.departure = t('pastDateSelected');
-        isValid = false;
       }
     }
 
     if (!formData.privacy) {
       errors.privacy = 'Privacy policy must be accepted';
-      isValid = false;
     }
 
     setFormErrors(errors);
-    return isValid;
+    return errors;
   };
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -145,7 +138,9 @@ const Contact: React.FC = () => {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
-    if (validateForm()) {
+    const errors = validateForm();
+
+    if (Object.keys(errors).length === 0) {
       setIsSubmitting(true);
 
       try {
@@ -244,7 +239,7 @@ const Contact: React.FC = () => {
       }
     } else {
       // Zeige den ersten Fehler an
-      const firstError = Object.values(formErrors)[0];
+      const firstError = Object.values(errors)[0];
       toast({
         title: t('validationError'),
         description: firstError,
@@ -346,13 +341,13 @@ const Contact: React.FC = () => {
                   id="persons"
                   name="persons"
                   min="1"
-                  max="6"
+                  max={maxPersons}
                   value={formData.persons}
                   onChange={handleChange}
                   required
                   className={`field ${formErrors.persons ? 'field-error' : ''}`}
                 />
-                <p className="mt-1.5 text-base text-ink-soft">{t('maxPersons')}</p>
+                <p className="mt-1.5 text-base text-ink-soft">{withMax(t('maxPersons'))}</p>
                 {formErrors.persons && <p className="mt-1.5 text-base text-[#b3261e]">{formErrors.persons}</p>}
               </div>
 

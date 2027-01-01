@@ -109,11 +109,10 @@ const ApartmentTwo: React.FC = () => {
             <TickList
               title={de ? 'Geschirr & Zubehör' : 'Dishes & accessories'}
               items={[
-                de ? 'Komplettes Geschirr für 6 Personen' : 'Complete tableware for 6 people',
+                de ? 'Ausreichend Geschirr' : 'Plenty of tableware',
                 de ? 'Töpfe, Pfannen und Kochutensilien' : 'Pots, pans and cooking utensils',
                 de ? 'Gläser, Tassen und Besteck' : 'Glasses, cups and cutlery',
-                de ? 'Schneidebretter und Messer' : 'Cutting boards and knives',
-                de ? 'Küchenwaage und Messbecher' : 'Kitchen scale and measuring cups',
+                de ? 'Messbecher' : 'Measuring cups',
                 de ? 'Gewürze und Grundausstattung' : 'Spices and basic supplies',
               ]}
             />
@@ -131,8 +130,8 @@ const ApartmentTwo: React.FC = () => {
           >
             <p>
               {de
-                ? 'Das geräumige Wohnzimmer kombiniert gemütliche Sitzgelegenheiten mit einem praktischen Essbereich. Das Ecksofa mit Schlaffunktion bietet eine zusätzliche Schlafmöglichkeit für eine 4. Person. Der Smart-TV und die direkte Verbindung zur Dachterrasse machen diesen Raum zum Herzstück der Wohnung.'
-                : 'The spacious living room combines comfortable seating with a practical dining area. The corner sofa with sleep function provides an additional sleeping option for a 4th person. The smart TV and direct connection to the roof terrace make this room the heart of the apartment.'}
+                ? 'Das geräumige Wohnzimmer vereint gemütliche Sitzgelegenheiten mit einem praktischen Essbereich. Das Ecksofa mit Schlaffunktion bietet eine zusätzliche Schlafmöglichkeit. Der Smart-TV und der direkte Zugang zur Dachterrasse machen diesen Raum zum Herzstück der Wohnung.'
+                : 'The spacious living room combines comfortable seating with a practical dining area. The corner sofa with sleep function provides an additional sleeping option. The smart TV and direct access to the roof terrace make this room the heart of the apartment.'}
             </p>
             <TickList
               title={de ? 'Sitzbereich' : 'Seating area'}
@@ -226,7 +225,7 @@ const ApartmentTwo: React.FC = () => {
       <Booking
         rows={[
           [de ? '3. Person' : '3rd person', `+€30${t('perNight')}`],
-          [de ? '4. Person (Schlafsofa)' : '4th person (sofa bed)', `+€30${t('perNight')}`],
+          [de ? '4. Person' : '4th person', `+€30${t('perNight')}`],
           [t('maxOccupancy'), `4 ${t('people')}`],
           [t('minStay'), `2 ${t('nights')}`],
         ]}

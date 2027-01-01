@@ -4,6 +4,7 @@ import Photo from '@/components/Photo';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useRail } from '@/hooks/use-rail';
 import { photos, PhotoId } from '@/lib/photos';
+import { previews } from '@/lib/previews';
 
 export interface RoomImage {
   src: PhotoId;
@@ -22,8 +23,8 @@ interface GalleryProps {
 }
 
 /**
- * Zeigt immer genau ein Foto, und zwar ganz. Passt sein Format nicht zum Rahmen, füllt das
- * weichgezeichnete Foto selbst den Rand, damit nichts abgeschnitten wird.
+ * Zeigt immer genau ein Foto, und zwar ganz. Passt sein Format nicht zum Rahmen, füllt eine
+ * weichgezeichnete Vorschau den Rand, damit nichts abgeschnitten wird.
  */
 const Gallery: React.FC<GalleryProps> = ({ images, onImageClick, ratio, sizes, corners = 'rounded-[20px]' }) => {
   const { language } = useLanguage();
@@ -59,11 +60,10 @@ const Gallery: React.FC<GalleryProps> = ({ images, onImageClick, ratio, sizes, c
           {images.map((image) => {
             const picture = (
               <>
-                <Photo
-                  id={image.src}
-                  alt=""
-                  sizes="160px"
-                  className="absolute inset-0 h-full w-full scale-125 object-cover opacity-60 blur-2xl"
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-cover bg-center opacity-60"
+                  style={{ backgroundImage: `url(${previews[image.src]})` }}
                 />
                 <Photo
                   id={image.src}
