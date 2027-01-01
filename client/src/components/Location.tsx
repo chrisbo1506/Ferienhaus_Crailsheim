@@ -68,7 +68,7 @@ const Location: React.FC = () => {
             <div className="lg:sticky lg:top-28 lg:self-start">
               <Title
                 text={t('locationEnvironment')}
-                className="text-leaf"
+                className="display text-leaf"
               />
               <p className="mt-6 max-w-[34rem] text-lg md:text-xl">{t('perfectLocation')}</p>
               <p className="mt-5 max-w-[34rem]">{t('locationDescription')}</p>

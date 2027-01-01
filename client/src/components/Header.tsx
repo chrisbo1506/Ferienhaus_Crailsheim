@@ -7,6 +7,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 const Header: React.FC = () => {
   const { switchLanguage, language, t } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [location, navigate] = useLocation();
   const de = language === 'de';
 
@@ -36,6 +37,13 @@ const Header: React.FC = () => {
   };
 
   useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false);
     document.addEventListener('keydown', onKey);
@@ -51,8 +59,9 @@ const Header: React.FC = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-sage-deep bg-white">
-      <div className="wrap flex h-[calc(var(--head)-1px)] items-center justify-between gap-4">
+    <header className="sticky top-0 z-50">
+      <div className={`bar ${scrolled || menuOpen ? 'bar-docked' : ''}`} />
+      <div className="wrap flex h-[var(--head)] items-center pt-2 justify-between gap-4">
         <Link href="/" onClick={handleOverviewClick} className="shrink-0">
           <Logo wide className="h-10 w-auto lg:h-12" />
         </Link>
@@ -64,7 +73,7 @@ const Header: React.FC = () => {
               href={item.href}
               onClick={item.onClick}
               aria-current={item.active ? 'page' : undefined}
-              className={`relative whitespace-nowrap px-3 py-2.5 font-medium text-leaf after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:rounded-full after:bg-moss after:transition-transform after:duration-200 hover:after:scale-x-100 xl:px-4 ${
+              className={`relative whitespace-nowrap px-3 py-2.5 font-medium text-leaf after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:rounded-full after:bg-sun-deep after:transition-transform after:duration-200 hover:after:scale-x-100 xl:px-4 ${
                 item.active ? 'after:scale-x-100' : 'after:scale-x-0'
               }`}
             >

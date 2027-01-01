@@ -166,7 +166,7 @@ const ApartmentTwo: React.FC = () => {
             images={views(['w2-dachterrasse-2', 'w2-dachterrasse-1'], 'Dachterrasse', 'Roof Terrace')}
             onImageClick={openImage}
           >
-            <Title text={de ? 'Große Dachterrasse mit Überdachung' : 'Large covered roof terrace'} className="text-leaf" />
+            <Title text={de ? 'Große Dachterrasse mit Überdachung' : 'Large covered roof terrace'} className="text-sun" />
             <p>
               {de
                 ? 'Das Highlight der Wohnung ist die große Dachterrasse mit teilweiser Überdachung. Von hier aus haben Sie einen wunderschönen Ausblick und können sowohl sonnige als auch schattige Plätze genießen.'

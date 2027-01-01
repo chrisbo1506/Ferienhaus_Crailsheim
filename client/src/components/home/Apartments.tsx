@@ -23,7 +23,25 @@ const Apartments: React.FC = () => {
   const ref = useMotion<HTMLElement>(
     (root, desktop) => {
       reveal(root, desktop);
+      root.querySelectorAll('[data-plate]').forEach((plate) => {
+        gsap.from(plate, {
+          rotation: -14,
+          yPercent: 24,
+          autoAlpha: 0,
+          duration: 0.9,
+          ease: 'back.out(1.4)',
+          scrollTrigger: { trigger: plate, start: 'top 90%', once: true },
+        });
+      });
       if (!desktop) return;
+      // Bild gleitet vom Rand herein, während das Kapitel hochfährt
+      root.querySelectorAll('[data-media]').forEach((media, i) => {
+        gsap.from(media, {
+          xPercent: i ? -14 : 14,
+          ease: 'none',
+          scrollTrigger: { trigger: media.closest('article'), start: 'top bottom', end: 'top 20%', scrub: 0.4 },
+        });
+      });
       const [first, second] = Array.from(root.querySelectorAll('article'));
       gsap.to(first.querySelector('[data-inner]'), {
         scale: 0.94,
@@ -72,12 +90,9 @@ const Apartments: React.FC = () => {
 
   return (
     <section ref={ref} id="apartments" className="bg-white">
-      <div className="wrap grid gap-6 pb-14 pt-20 md:pb-20 md:pt-28 lg:grid-cols-12 lg:items-end">
-        <Title
-          text={de ? 'Unsere Ferienwohnungen' : 'Our Apartments'}
-          className="text-[clamp(2.15rem,1rem+4.4vw,5rem)] leading-[1.03] text-leaf lg:col-span-8"
-        />
-        <p className="text-lg text-ink-soft lg:col-span-4 lg:pb-2">
+      <div className="wrap grid gap-6 pb-14 pt-24 md:pb-20 md:pt-36 lg:grid-cols-12 lg:items-end">
+        <Title text={de ? 'Unsere Ferienwohnungen' : 'Our Apartments'} className="display text-leaf lg:col-span-8" />
+        <p className="text-lg text-ink-soft lg:col-span-4 lg:pb-3 lg:text-xl">
           {de
             ? 'Komfortable, vollständig eingerichtete Wohnungen für Ihren Aufenthalt in Crailsheim'
             : 'Comfortable, fully furnished apartments for your stay in Crailsheim'}
@@ -90,27 +105,39 @@ const Apartments: React.FC = () => {
           return (
             <article
               key={apartment.href}
-              className={`stack grid items-center overflow-hidden rounded-t-[32px] lg:rounded-t-[48px] ${
-                second ? 'bg-wheat' : 'bg-sage'
+              className={`stack grid items-center overflow-hidden rounded-t-[32px] lg:rounded-t-[56px] ${
+                second ? 'bg-sun' : 'bg-sage'
               }`}
             >
-              <div data-inner="" className="wrap grid grid-cols-1 gap-7 py-5 pb-12 md:py-10 lg:grid-cols-12 lg:items-center lg:gap-14">
-                <div className={`-mx-1 md:mx-0 lg:col-span-7 ${second ? '' : 'lg:order-2'}`}>
-                  <Gallery images={apartment.images} ratio={4 / 3} sizes="(min-width: 1024px) 760px, 94vw" />
+              <div data-inner="" className="grid w-full grid-cols-1 lg:grid-cols-12 lg:items-center lg:py-8">
+                <div data-media="" className={`lg:col-span-7 ${second ? '' : 'lg:order-2'}`}>
+                  <Gallery
+                    images={apartment.images}
+                    ratio={3 / 2}
+                    sizes="(min-width: 1024px) 60vw, 100vw"
+                    corners={second ? 'lg:rounded-r-[32px]' : 'lg:rounded-l-[32px]'}
+                  />
                 </div>
-                <div className="relative lg:col-span-5">
+                <div
+                  className={`relative px-5 pb-14 pt-8 md:px-8 lg:col-span-5 lg:py-0 ${
+                    second
+                      ? 'lg:pl-14 lg:pr-[max(2rem,calc((100vw-1360px)/2+2rem))]'
+                      : 'lg:pl-[max(2rem,calc((100vw-1360px)/2+2rem))] lg:pr-14'
+                  }`}
+                >
                   <span
                     aria-hidden="true"
-                    className="plate absolute right-0 top-0 h-12 w-10 text-[1.9rem] lg:static lg:mb-7 lg:h-[clamp(5.5rem,100svh-36rem,11rem)] lg:w-auto lg:aspect-[4/5] lg:rounded-xl lg:text-[clamp(3.6rem,(100svh-36rem)*.66,7.25rem)]"
+                    data-plate=""
+                    className="plate absolute right-5 top-8 h-14 w-11 text-[2.1rem] md:right-8 lg:static lg:mb-7 lg:h-[clamp(6rem,100svh-35rem,15rem)] lg:w-auto lg:aspect-[4/5] lg:rounded-2xl lg:text-[clamp(4rem,(100svh-35rem)*.68,10rem)]"
                   >
                     {apartment.number}
                   </span>
-                  <Title as="h3" text={apartment.title} className="text-[clamp(2.4rem,1.4rem+2.8vw,4rem)] leading-[1.15] text-leaf" />
+                  <Title as="h3" text={apartment.title} className="text-[clamp(2.5rem,0.9rem+3.2vw,4.5rem)] leading-[1.1] text-leaf" />
                   <p className="mt-4 max-w-[30rem] text-lg">{apartment.text}</p>
-                  <ul className={`mt-5 border-b ${second ? 'border-ink/20 [&>li]:border-ink/20' : 'border-sage-deep [&>li]:border-sage-deep'}`}>
+                  <ul className={`mt-5 border-b ${second ? 'border-ink/25 [&>li]:border-ink/25' : 'border-sage-deep [&>li]:border-sage-deep'}`}>
                     {apartment.features.map((feature) => (
                       <li key={feature} className="flex items-center gap-3 border-t py-2.5 font-medium">
-                        <Check size={19} strokeWidth={2.5} className="shrink-0 text-moss" aria-hidden="true" />
+                        <Check size={19} strokeWidth={2.5} className="shrink-0 text-leaf" aria-hidden="true" />
                         {feature}
                       </li>
                     ))}

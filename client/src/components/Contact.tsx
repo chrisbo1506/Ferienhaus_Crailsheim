@@ -254,7 +254,7 @@ const Contact: React.FC = () => {
   };
 
   return (
-    <section id="kontakt" className="bg-white">
+    <section id="kontakt" className="relative">
       <div className="wrap pb-16 md:pb-28">
         <div className="card relative -mt-24 grid gap-10 p-6 md:-mt-28 md:p-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
           <div>

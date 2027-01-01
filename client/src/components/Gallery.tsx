@@ -17,13 +17,15 @@ interface GalleryProps {
   /** Festes Seitenverhältnis. Ohne Angabe richtet es sich nach den Fotos. */
   ratio?: number;
   sizes: string;
+  /** Ecken des Rahmens, falls er bis an den Bildschirmrand läuft */
+  corners?: string;
 }
 
 /**
  * Zeigt immer genau ein Foto, und zwar ganz. Passt sein Format nicht zum Rahmen, füllt das
  * weichgezeichnete Foto selbst den Rand, damit nichts abgeschnitten wird.
  */
-const Gallery: React.FC<GalleryProps> = ({ images, onImageClick, ratio, sizes }) => {
+const Gallery: React.FC<GalleryProps> = ({ images, onImageClick, ratio, sizes, corners = 'rounded-[20px]' }) => {
   const { language } = useLanguage();
   const de = language === 'de';
   const { ref, index, goTo, onScroll } = useRail(images.length);
@@ -47,7 +49,7 @@ const Gallery: React.FC<GalleryProps> = ({ images, onImageClick, ratio, sizes })
 
   return (
     <div className="min-w-0">
-      <div className="relative overflow-hidden rounded-[20px] bg-sage">
+      <div className={`relative overflow-hidden bg-sage ${corners}`}>
         <div
           ref={ref}
           onScroll={onScroll}
@@ -108,7 +110,7 @@ const Gallery: React.FC<GalleryProps> = ({ images, onImageClick, ratio, sizes })
                       aria-label={de ? `Gehe zu Bild ${i + 1}` : `Go to image ${i + 1}`}
                       aria-current={i === index}
                     >
-                      <span className={`h-2.5 w-2.5 rounded-full transition-colors ${i === index ? 'bg-white' : 'bg-white/40'}`} />
+                      <span className={`h-2.5 w-2.5 rounded-full transition-colors ${i === index ? 'bg-sun' : 'bg-white/45'}`} />
                     </button>
                   ))}
                 </div>
@@ -129,7 +131,7 @@ const Gallery: React.FC<GalleryProps> = ({ images, onImageClick, ratio, sizes })
               aria-label={de ? `Gehe zu Bild ${i + 1}` : `Go to image ${i + 1}`}
               aria-current={i === index}
               className={`h-14 w-14 shrink-0 overflow-hidden rounded-xl transition-[box-shadow,opacity] md:h-16 md:w-16 ${
-                i === index ? 'shadow-[0_0_0_3px_var(--leaf)]' : 'opacity-65 hover:opacity-100'
+                i === index ? 'shadow-[0_0_0_3px_var(--sun-deep)]' : 'opacity-65 hover:opacity-100'
               }`}
             >
               <Photo id={image.src} alt="" sizes="64px" className="h-full w-full object-cover" />

@@ -14,8 +14,23 @@ const x = (i: number) => (i % 2 ? 62 : 18);
 /** Der Weg vom Haus zu den Zielen der Umgebung. Die Straße füllt sich beim Scrollen. */
 const Route: React.FC<{ stops: Stop[] }> = ({ stops }) => {
   const ref = useMotion<HTMLDivElement>((root) => {
+    const road = root.querySelector<SVGPathElement>('[data-road]')!;
+    const sun = root.querySelector('[data-sun]');
+    const length = road.getTotalLength();
     const trigger = { trigger: root, start: 'top 70%', end: 'bottom 65%', scrub: true };
-    gsap.fromTo(root.querySelector('[data-road]'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: trigger });
+    gsap.fromTo(
+      road,
+      { strokeDashoffset: 1 },
+      {
+        strokeDashoffset: 0,
+        ease: 'none',
+        scrollTrigger: trigger,
+        onUpdate() {
+          const { x: cx, y: cy } = road.getPointAtLength(length * this.progress());
+          gsap.set(sun, { attr: { cx, cy }, autoAlpha: 1 });
+        },
+      },
+    );
     root.querySelectorAll('[data-stop]').forEach((stop) => {
       gsap.from(stop, {
         opacity: 0.35,
@@ -44,8 +59,10 @@ const Route: React.FC<{ stops: Stop[] }> = ({ stops }) => {
         <path data-road="" d={d} stroke="var(--leaf)" strokeWidth="14" pathLength={1} strokeDasharray="1 1" />
         <path d={d} stroke="#fff" strokeWidth="1.5" strokeDasharray="7 9" />
         {points.map(([cx, cy]) => (
-          <circle key={cy} cx={cx} cy={cy} r="11" fill="var(--sun)" stroke="var(--leaf)" strokeWidth="4" />
+          <circle key={cy} cx={cx} cy={cy} r="11" fill="#fff" stroke="var(--leaf)" strokeWidth="4" />
         ))}
+        {/* Die Sonne zeigt, wie weit der Weg schon ist */}
+        <circle data-sun="" cx="40" cy="40" r="17" fill="var(--sun)" stroke="var(--leaf)" strokeWidth="4" className="invisible" />
       </svg>
       <span className="absolute left-0 top-0 grid h-14 w-20 place-items-center rounded-2xl bg-leaf text-white" aria-hidden="true">
         <House size={30} />

@@ -4,6 +4,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Nach dem Laden der Schriften verschieben sich Zeilen, deshalb die Auslöser neu vermessen
+document.fonts?.ready.then(() => ScrollTrigger.refresh());
+
 export { gsap };
 
 type Build = (root: HTMLElement, desktop: boolean) => void;
@@ -42,6 +45,21 @@ export const reveal: Build = (root) => {
     });
   });
 
+  // Bilder öffnen sich wie ein Fenster, dasselbe Motiv wie beim Titelbild und der Terrasse
+  root.querySelectorAll<HTMLElement>('[data-open]').forEach((frame) => {
+    gsap.fromTo(
+      frame,
+      { clipPath: 'inset(16% 14% 16% 14% round 20px)' },
+      {
+        clipPath: 'inset(0% 0% 0% 0% round 20px)',
+        duration: 1.2,
+        ease: 'power4.out',
+        clearProps: 'clipPath',
+        scrollTrigger: { trigger: frame, start: 'top 82%', once: true },
+      },
+    );
+  });
+
   // Das Bild ist höher als sein Rahmen und gleitet beim Scrollen darin
   root.querySelectorAll<HTMLElement>('[data-drift]').forEach((img) => {
     gsap.fromTo(
@@ -69,4 +87,8 @@ export const heroMotion: Build = (root) => {
     stagger: 0.08,
     delay: 0.35,
   });
+  const depth = root.querySelector('[data-hero-depth]');
+  if (depth) {
+    gsap.to(depth, { yPercent: 12, ease: 'none', scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: true } });
+  }
 };

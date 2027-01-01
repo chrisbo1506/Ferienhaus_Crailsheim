@@ -16,7 +16,7 @@ const TerraceScene: React.FC = () => {
     });
     tl.fromTo(
       root.querySelector('[data-window]'),
-      { clipPath: desktop ? 'inset(16% 32% 30% 32% round 24px)' : 'inset(18% 16% 40% 16% round 24px)' },
+      { clipPath: desktop ? 'inset(16% 32% 30% 32% round 28px)' : 'inset(18% 16% 40% 16% round 28px)' },
       { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 0.68 },
       0,
     )
@@ -40,7 +40,7 @@ const TerraceScene: React.FC = () => {
           <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(14_20_16/0.88),rgb(14_20_16/0.35)_45%,transparent_70%)]" />
         </div>
         <div className="wrap relative pb-10 md:pb-14">
-          <h2 className="max-w-[16ch] text-[clamp(2.15rem,1rem+4.2vw,5rem)] leading-[1.04]">
+          <h2 className="max-w-[16ch] display">
             {de ? 'Große Dachterrasse mit Überdachung' : 'Large covered roof terrace'}
           </h2>
           <div data-after="" className="mt-6 flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">

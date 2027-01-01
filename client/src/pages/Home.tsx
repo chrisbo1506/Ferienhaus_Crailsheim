@@ -26,8 +26,10 @@ const Home: React.FC = () => {
 
   return (
     <>
-      <Hero />
-      <Welcome />
+      <div className="relative -mt-[var(--head)]">
+        <Hero />
+        <Welcome />
+      </div>
       <Apartments />
       <TerraceScene />
       <Location />

@@ -17,8 +17,8 @@ const ContactPage: React.FC = () => {
 
   return (
     <div id="top">
-      <div ref={ref} className="bg-leaf text-white">
-        <div className="wrap pb-36 pt-12 md:pb-44 md:pt-20">
+      <div ref={ref} className="-mt-[var(--head)] bg-leaf text-white">
+        <div className="wrap pb-36 pt-[calc(var(--head)+3rem)] md:pb-44 md:pt-[calc(var(--head)+5rem)]">
           <h1 className="text-[clamp(2.5rem,1.6rem+3.4vw,5rem)] leading-none text-white">
             <Words text={de ? 'Kontakt & Buchung' : 'Contact & Booking'} />
           </h1>

@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'wouter';
-import { Check } from 'lucide-react';
 import AvailabilityCalendar from '@/components/AvailabilityCalendar';
 import Gallery, { RoomImage } from '@/components/Gallery';
 import Photo from '@/components/Photo';
@@ -31,45 +30,45 @@ export const ApartmentHead: React.FC<ApartmentHeadProps> = ({ title, text, facts
 
   return (
     <>
-      <div ref={ref} className="bg-leaf text-white">
-        <div className="wrap grid items-center gap-9 py-8 md:py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14 lg:py-16">
-          <div>
-            <h1 className="text-[clamp(3rem,1.2rem+3.6vw,5rem)] leading-none">
-              <Words text={title} />
-            </h1>
-            <p data-hero-rest="" className="mt-5 max-w-[32rem] text-lg md:text-xl">
+      <div ref={ref} className="stage -mt-[var(--head)] flex h-[94svh] min-h-[640px] flex-col justify-end">
+        <div data-hero-depth="" className="absolute inset-x-0 top-0 h-[62%] lg:h-full">
+          <div data-hero-photo="" className="h-full w-full">
+            <Photo
+              id={photo}
+              alt={photoAlt}
+              sizes="max(100vw, 142svh)"
+              className="h-full w-full object-cover"
+              style={{ objectPosition: photoPosition }}
+              eager
+            />
+          </div>
+        </div>
+        <div className="stage-shade" />
+        <div className="wrap relative pb-8 md:pb-10">
+          <h1 className="text-[clamp(3.4rem,1rem+10.5vw,11rem)] leading-[0.95] tracking-[-0.025em]">
+            <Words text={title} />
+          </h1>
+          <div className="mt-4 flex flex-col gap-6 lg:mt-8 lg:flex-row lg:items-end lg:justify-between">
+            <p data-hero-rest="" className="max-w-[40rem] text-lg md:text-xl">
               {text}
             </p>
-            <ul data-hero-rest="" className="mt-6 flex flex-wrap gap-2.5">
-              {facts.map((fact) => (
-                <li key={fact} className="flex items-center gap-2 rounded-xl bg-white/10 px-3.5 py-2 text-base font-medium">
-                  <Check size={17} strokeWidth={2.75} className="text-sun" aria-hidden="true" />
-                  {fact}
-                </li>
-              ))}
-            </ul>
-            <div data-hero-rest="" className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <Link href="/kontakt" className="btn btn-sun">
+            <div data-hero-rest="" className="flex shrink-0 items-center gap-4 sm:gap-6">
+              <Link href="/kontakt" className="btn btn-sun min-h-[56px] whitespace-nowrap px-5 text-lg sm:px-8">
                 {t('sendInquiry')}
               </Link>
-              <span>
-                <span className="font-['Young_Serif',serif] text-4xl">€98</span> /{' '}
-                {de ? 'Nacht' : 'night'}
+              <span className="whitespace-nowrap">
+                <span className="font-['Young_Serif',serif] text-3xl text-sun sm:text-4xl">€98</span> / {de ? 'Nacht' : 'night'}
               </span>
             </div>
           </div>
-          <div className="aspect-[4/3] overflow-hidden rounded-[24px] lg:aspect-[7/6] lg:max-h-[68svh] lg:w-full">
-            <div data-hero-photo="" className="h-full w-full">
-              <Photo
-                id={photo}
-                alt={photoAlt}
-                sizes="(min-width: 1024px) 760px, 100vw"
-                className="h-full w-full object-cover"
-                style={{ objectPosition: photoPosition }}
-                eager
-              />
-            </div>
-          </div>
+          <ul
+            data-hero-rest=""
+            className="mt-6 flex flex-wrap gap-x-6 gap-y-1 border-t border-white/40 pt-4 font-medium md:gap-x-10 md:text-lg"
+          >
+            {facts.map((fact) => (
+              <li key={fact}>{fact}</li>
+            ))}
+          </ul>
         </div>
       </div>
 
@@ -287,7 +286,7 @@ export const Booking: React.FC<{ rows: [label: string, value: string][] }> = ({ 
       </section>
 
       <section className="wrap pb-16 md:pb-24">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-[24px] bg-wheat p-7 text-ink md:p-10 md:flex-row md:items-center">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-[24px] bg-sun p-7 text-ink md:p-10 md:flex-row md:items-center">
           <p className="text-lg">
             {de ? 'Adresse: Im Schanzbuck 48, 74564 Crailsheim-Roßfeld' : 'Address: Im Schanzbuck 48, 74564 Crailsheim-Roßfeld'}
           </p>
