@@ -2,10 +2,9 @@ import React from 'react';
 import { FaGoogle } from 'react-icons/fa';
 import { useLanguage } from '@/contexts/LanguageContext';
 
-// Teilen-Link zum Google-Eintrag, von Christian geschickt
+// Teilen-Links von Christian: Google-Eintrag ansehen und Bewertung schreiben
 const googleProfileUrl = 'https://share.google/moO4FD5dD1mhAgDfO';
-// Vorläufig derselbe Link. Der Link zum Verfassen (https://g.page/r/…/review) kommt hierher, sobald er da ist.
-const googleReviewUrl = googleProfileUrl;
+const googleReviewUrl = 'https://share.google/LakKE61G39hDxfFwo';
 
 const Reviews: React.FC = () => {
   const { language } = useLanguage();
