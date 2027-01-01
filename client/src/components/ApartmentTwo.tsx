@@ -178,8 +178,8 @@ const ApartmentTwo: React.FC = () => {
             <Title text={de ? 'Große Dachterrasse mit Überdachung' : 'Large covered roof terrace'} className="text-sun" />
             <p>
               {de
-                ? 'Das Highlight der Wohnung ist die große Dachterrasse mit teilweiser Überdachung. Von hier aus haben Sie einen wunderschönen Ausblick und können sowohl sonnige als auch schattige Plätze genießen.'
-                : 'The highlight of the apartment is the large roof terrace with partial covering. From here you have a beautiful view and can enjoy both sunny and shaded spots.'}
+                ? 'Das Highlight der Wohnung ist die große Dachterrasse mit teilweiser Überdachung. Von hier aus genießen Sie einen wunderschönen Ausblick und können sowohl sonnige als auch schattige Plätze nutzen – ideal zum Entspannen und Verweilen.'
+                : 'The highlight of the apartment is the large roof terrace with partial covering. From here you can enjoy a beautiful view and use both sunny and shaded spots – ideal for relaxing and lingering.'}
             </p>
             <TickList
               title={de ? 'Ausstattung' : 'Features'}
@@ -187,7 +187,8 @@ const ApartmentTwo: React.FC = () => {
                 de ? 'Große überdachte Fläche' : 'Large covered area',
                 de ? 'Gemütliche Sitzgruppe' : 'Comfortable seating group',
                 de ? 'Sonnenschirm für zusätzlichen Schatten' : 'Parasol for additional shade',
-                de ? 'Wetterfeste Gartenmöbel' : 'Weather-resistant garden furniture',
+                de ? 'Outdoorteppich' : 'Outdoor rug',
+                de ? 'Bequemer Liegestuhl' : 'Comfortable deck chair',
               ]}
             />
             <TickList
@@ -196,7 +197,8 @@ const ApartmentTwo: React.FC = () => {
                 de ? 'Entspannung bei jedem Wetter' : 'Relaxation in any weather',
                 de ? 'Mahlzeiten im Freien' : 'Outdoor dining',
                 de ? 'Arbeitsplatz mit Aussicht' : 'Workspace with a view',
-                de ? 'Perfekt für Abendsonne' : 'Perfect for evening sun',
+                de ? 'Sonnenbaden und Relaxen' : 'Sunbathing and relaxing',
+                de ? 'Perfekt, um die Abendsonne zu genießen' : 'Perfect for enjoying the evening sun',
               ]}
             />
           </Room>
