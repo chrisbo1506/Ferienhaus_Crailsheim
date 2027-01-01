@@ -1,17 +1,11 @@
-import React, { useEffect } from 'react';
-import { useLocation } from 'wouter';
+import React from 'react';
 import ApartmentOne from '@/components/ApartmentOne';
 import { ApartmentHead } from '@/components/apartment/parts';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const ApartmentOnePage: React.FC = () => {
   const { language } = useLanguage();
-  const [location] = useLocation();
   const de = language === 'de';
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [location]);
 
   return (
     <>

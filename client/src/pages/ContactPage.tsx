@@ -1,5 +1,4 @@
-import React, { useEffect } from 'react';
-import { useLocation } from 'wouter';
+import React from 'react';
 import Contact from '@/components/Contact';
 import DirectContact from '@/components/DirectContact';
 import Words from '@/components/Words';
@@ -8,13 +7,8 @@ import { heroMotion, useMotion } from '@/lib/motion';
 
 const ContactPage: React.FC = () => {
   const { language } = useLanguage();
-  const [location] = useLocation();
   const de = language === 'de';
   const ref = useMotion<HTMLDivElement>(heroMotion);
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [location]);
 
   return (
     <div id="top">

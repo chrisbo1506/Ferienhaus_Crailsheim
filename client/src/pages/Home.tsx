@@ -13,10 +13,7 @@ const Home: React.FC = () => {
     sessionStorage.removeItem('scrollToLocation');
     const id = toLocation ? 'location' : window.location.hash.slice(1);
 
-    if (!id) {
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      return;
-    }
+    if (!id) return;
     // Etwas Zeit geben, damit die Seite vollständig aufgebaut ist
     const timer = setTimeout(() => {
       document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });

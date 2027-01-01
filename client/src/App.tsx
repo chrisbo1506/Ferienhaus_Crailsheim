@@ -5,6 +5,7 @@ import Home from "@/pages/Home";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { LanguageProvider } from "@/contexts/LanguageContext";
+import { usePageScroll } from "@/hooks/use-page-scroll";
 
 // Import der Seiten-Komponenten
 import ApartmentOnePage from "./pages/ApartmentOnePage";
@@ -15,6 +16,8 @@ import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import ImprintPage from "./pages/ImprintPage";
 
 function Router() {
+  usePageScroll();
+
   return (
     <Switch>
       <Route path="/" component={Home} />
