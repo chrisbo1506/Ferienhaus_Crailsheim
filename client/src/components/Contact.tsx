@@ -1,6 +1,7 @@
 import React, { useState, useRef, FormEvent } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
+import { suggestMessage } from '@/lib/inquiry';
 import { apiRequest } from '@/lib/queryClient';
 
 interface FormData {
@@ -16,11 +17,12 @@ interface FormData {
 }
 
 const Contact: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const de = language === 'de';
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
 
-  const [formData, setFormData] = useState<FormData>({
+  const [fields, setFormData] = useState<FormData>({
     apartment: 'wohnung1',
     name: '',
     email: '',
@@ -32,14 +34,19 @@ const Contact: React.FC = () => {
     privacy: false,
   });
 
+  // Solange der Gast das Nachrichtenfeld nicht selbst ändert, steht dort ein Vorschlag aus seinen Angaben
+  const [ownMessage, setOwnMessage] = useState(false);
+
   // Wohnung 1 ist für höchstens 6 Personen, Wohnung 2 für höchstens 4
-  const maxPersons = formData.apartment === 'wohnung2' ? 4 : 6;
+  const maxPersons = fields.apartment === 'wohnung2' ? 4 : 6;
   const withMax = (text: string) => text.replace('{max}', String(maxPersons));
+  const formData = ownMessage ? fields : { ...fields, message: suggestMessage(fields, maxPersons, de) };
 
   const [formErrors, setFormErrors] = useState<Partial<Record<keyof FormData, string>>>({});
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value, type } = e.target;
+    if (name === 'message') setOwnMessage(true);
 
     if (type === 'checkbox') {
       setFormData({
@@ -181,6 +188,7 @@ const Contact: React.FC = () => {
                 message: '',
                 privacy: false,
               });
+              setOwnMessage(false);
             }
           } else {
             // Formspree hat einen Fehler zurückgegeben
@@ -217,6 +225,7 @@ const Contact: React.FC = () => {
                 message: '',
                 privacy: false,
               });
+              setOwnMessage(false);
             }
           } else {
             // Server hat einen Fehler zurückgegeben
@@ -391,11 +400,23 @@ const Contact: React.FC = () => {
                 <textarea
                   id="message"
                   name="message"
-                  rows={4}
+                  rows={formData.message ? 10 : 4}
+                  aria-describedby="message-hint"
                   value={formData.message}
                   onChange={handleChange}
-                  className="field"
+                  className={`field ${formData.message ? 'min-h-[23rem] md:min-h-0' : ''}`}
                 />
+                {!ownMessage && (
+                  <p id="message-hint" className="mt-1.5 text-base text-ink-soft">
+                    {formData.message
+                      ? de
+                        ? 'Ein Vorschlag aus Ihren Angaben. Sie können den Text frei ändern.'
+                        : 'A suggestion based on your details. Feel free to change the text.'
+                      : de
+                        ? 'Sobald Anreise, Abreise und Personenzahl feststehen, erscheint hier ein Textvorschlag.'
+                        : 'Once arrival, departure and number of persons are set, a suggested text appears here.'}
+                  </p>
+                )}
               </div>
 
               <div className="md:col-span-2">
