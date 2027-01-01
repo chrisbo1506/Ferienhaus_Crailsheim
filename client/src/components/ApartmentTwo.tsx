@@ -17,8 +17,8 @@ const ApartmentTwo: React.FC = () => {
   const openImage = (src: PhotoId, alt: string) => setSelected({ src, alt });
   const closeImage = useCallback(() => setSelected(null), []);
 
-  const views = (ids: PhotoId[], nameDe: string, nameEn: string): RoomImage[] =>
-    ids.map((src, i) => ({ src, alt: de ? `${nameDe} Ansicht ${i + 1}` : `${nameEn} View ${i + 1}` }));
+  const views = (ids: PhotoId[], nameDe: string, nameEn: string, first = 1): RoomImage[] =>
+    ids.map((src, i) => ({ src, alt: de ? `${nameDe} Ansicht ${i + first}` : `${nameEn} View ${i + first}` }));
 
   return (
     <div ref={ref} id="wohnung2">
@@ -66,7 +66,13 @@ const ApartmentTwo: React.FC = () => {
             </Room>
             <Room
               title={de ? 'Kleines Schlafzimmer (Einzelzimmer)' : 'Small Bedroom (Single Room)'}
-              images={[{ src: 'w2-kleines-zimmer', alt: de ? 'Kleines Schlafzimmer' : 'Small Bedroom' }]}
+              images={[
+                { src: 'w2-kleines-zimmer-2', alt: de ? 'Einzelbett im kleinen Schlafzimmer' : 'Single bed in the small bedroom' },
+                {
+                  src: 'w2-kleines-zimmer',
+                  alt: de ? 'Schreibtisch und Schrank im kleinen Schlafzimmer' : 'Desk and wardrobe in the small bedroom',
+                },
+              ]}
               onImageClick={openImage}
             >
               <p>
@@ -116,7 +122,11 @@ const ApartmentTwo: React.FC = () => {
           <Room
             id="livingroom"
             title={de ? 'Wohn- und Essbereich mit Schlafsofa' : 'Living and dining area with sofa bed'}
-            images={views(['w2-wohnzimmer-1', 'w2-wohnzimmer-2', 'w2-wohnzimmer-3', 'w2-wohnzimmer-4'], 'Wohnzimmer', 'Living Room')}
+            images={[
+              ...views(['w2-wohnzimmer-1'], 'Wohnzimmer', 'Living Room'),
+              { src: 'w2-schlafsofa', alt: de ? 'Ausgeklapptes Schlafsofa mit Bettwäsche' : 'Sofa bed folded out with bed linen' },
+              ...views(['w2-wohnzimmer-2', 'w2-wohnzimmer-3', 'w2-wohnzimmer-4'], 'Wohnzimmer', 'Living Room', 2),
+            ]}
             onImageClick={openImage}
           >
             <p>

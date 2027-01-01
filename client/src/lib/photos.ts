@@ -37,6 +37,8 @@ export const photos = {
   'w1-braunes-zimmer-2': [1200, 1600],
   'w1-braunes-zimmer-3': [1600, 1067],
   'w2-kleines-zimmer': [1067, 1600],
+  'w2-kleines-zimmer-2': [1600, 900],
+  'w2-schlafsofa': [1600, 996],
   'w1-schwarzes-zimmer-1': [1600, 1067],
   'w1-schwarzes-zimmer-2': [1067, 1600],
   'w1-weisses-zimmer-1': [1067, 1600],
