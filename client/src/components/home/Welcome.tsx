@@ -45,7 +45,7 @@ const Welcome: React.FC = () => {
   );
 
   return (
-    <section ref={ref} className="relative z-10 overflow-hidden rounded-t-[32px] bg-leaf text-white lg:rounded-t-[56px]">
+    <section ref={ref} className="relative z-10 overflow-hidden bg-leaf text-white lg:rounded-t-[56px]">
       <div className="wrap grid grid-cols-12 gap-x-4 gap-y-12 pb-16 pt-20 md:gap-x-8 lg:pb-24 lg:pt-36">
         <div className="col-span-12 lg:col-span-8">
           <p className="sr-only">{text}</p>

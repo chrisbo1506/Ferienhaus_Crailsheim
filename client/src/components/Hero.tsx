@@ -5,7 +5,10 @@ import Words from '@/components/Words';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { gsap, useMotion } from '@/lib/motion';
 
-/** Titelbild: öffnet sich wie ein Fenster und bleibt stehen, während der nächste Abschnitt darüberfährt */
+/**
+ * Titelbild: öffnet sich wie ein Fenster. Am Computer bleibt das Foto stehen, während Text und nächster Abschnitt
+ * darüberfahren. Am Handy scrollt alles normal, das Foto nur etwas langsamer.
+ */
 const Hero: React.FC = () => {
   const { t, language } = useLanguage();
   const de = language === 'de';
@@ -23,14 +26,17 @@ const Hero: React.FC = () => {
       .from(root.querySelectorAll('h1 .word > span'), { yPercent: 115, duration: 1, stagger: { each: 0.07, ease: 'power1.out' } }, 0.55)
       .from(root.querySelectorAll('[data-rest]'), { autoAlpha: 0, y: 16, duration: 0.6, stagger: 0.1 }, 0.95);
 
-    gsap
-      .timeline({ defaults: { ease: 'none' }, scrollTrigger: { start: 0, end: () => window.innerHeight, scrub: true } })
-      .to(root.querySelector('[data-depth]'), { scale: 1.1, yPercent: -4 }, 0)
-      .to(root.querySelector('[data-copy]'), { yPercent: -28, autoAlpha: 0.2 }, 0);
+    const scroll = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { start: 0, end: () => window.innerHeight, scrub: true, invalidateOnRefresh: true },
+    });
+    scroll.to(root.querySelector('[data-depth]'), desktop ? { scale: 1.1, yPercent: -4 } : { yPercent: 14 }, 0);
+    // Der Text zieht mit dem nächsten Abschnitt nach oben, sonst würde dieser die Knöpfe verdecken
+    if (desktop) scroll.to(root.querySelector('[data-copy]'), { y: () => -window.innerHeight }, 0);
   });
 
   return (
-    <section ref={ref} id="uebersicht" className="stage flex min-h-[calc(100svh-var(--head))] flex-col rounded-t-[24px] lg:min-h-[max(100svh,620px)] lg:justify-end lg:rounded-none [@media(min-height:590px)]:!sticky [@media(min-height:590px)]:top-[var(--head)] lg:!top-0">
+    <section ref={ref} id="uebersicht" className="stage flex min-h-[calc(100svh-var(--head))] flex-col rounded-t-[24px] lg:min-h-[max(100svh,620px)] lg:justify-end lg:rounded-none lg:!sticky lg:top-0">
       {/* Am Handy steht das Foto zwischen Kopfzeile und Text und bekommt den Platz, den beide übrig lassen. So bleibt das Haus samt Dach frei. */}
       <div data-window="" className="relative min-h-[200px] flex-1 landscape:min-h-[300px] lg:!min-h-0 overflow-hidden lg:absolute lg:inset-0">
         <div data-depth="" className="absolute inset-0">

@@ -233,23 +233,23 @@
 
   /* Kopfzeile: am Computer schwebt sie oben auf der Seite und legt sich beim Scrollen an den Rand an */
   .bar {
-    @apply absolute inset-0 -z-10 border-b bg-white;
-    border-color: transparent;
-  }
-
-  .bar-docked {
-    border-color: var(--sage-deep);
+    @apply absolute inset-0 -z-10 bg-white;
   }
 
   @media (min-width: 1024px) {
+    .bar {
+      border-bottom: 1px solid transparent;
+      transition: inset 320ms var(--ease-out), border-radius 320ms var(--ease-out);
+    }
+
+    .bar-docked {
+      border-color: var(--sage-deep);
+    }
+
     .bar:not(.bar-docked) {
       inset: 8px max(8px, calc((100% - 1392px) / 2)) 0;
       border-radius: 18px;
       box-shadow: 0 2px 6px rgb(22 36 28 / 0.06), 0 14px 34px -14px rgb(22 36 28 / 0.3);
-    }
-
-    .bar {
-      transition: inset 320ms var(--ease-out), border-radius 320ms var(--ease-out);
     }
   }
 
