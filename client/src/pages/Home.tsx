@@ -4,6 +4,7 @@ import Location from '@/components/Location';
 import Reviews from '@/components/Reviews';
 import Apartments from '@/components/home/Apartments';
 import Invitation from '@/components/home/Invitation';
+import Welcome from '@/components/home/Welcome';
 import TerraceScene from '@/components/home/TerraceScene';
 
 const Home: React.FC = () => {
@@ -26,6 +27,7 @@ const Home: React.FC = () => {
   return (
     <>
       <Hero />
+      <Welcome />
       <Apartments />
       <TerraceScene />
       <Location />

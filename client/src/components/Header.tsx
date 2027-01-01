@@ -51,10 +51,10 @@ const Header: React.FC = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-mist-deep bg-white">
+    <header className="sticky top-0 z-50 border-b border-sage-deep bg-white">
       <div className="wrap flex h-[calc(var(--head)-1px)] items-center justify-between gap-4">
         <Link href="/" onClick={handleOverviewClick} className="shrink-0">
-          <Logo wide className="h-[52px] w-auto lg:h-[66px]" />
+          <Logo wide className="h-10 w-auto lg:h-12" />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label={de ? 'Hauptnavigation' : 'Main navigation'}>
@@ -64,7 +64,7 @@ const Header: React.FC = () => {
               href={item.href}
               onClick={item.onClick}
               aria-current={item.active ? 'page' : undefined}
-              className={`relative whitespace-nowrap px-3 py-2.5 font-medium text-navy after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:rounded-full after:bg-brick after:transition-transform after:duration-200 hover:after:scale-x-100 xl:px-4 ${
+              className={`relative whitespace-nowrap px-3 py-2.5 font-medium text-leaf after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:rounded-full after:bg-moss after:transition-transform after:duration-200 hover:after:scale-x-100 xl:px-4 ${
                 item.active ? 'after:scale-x-100' : 'after:scale-x-0'
               }`}
             >
@@ -74,20 +74,20 @@ const Header: React.FC = () => {
           <button
             type="button"
             onClick={switchLanguage}
-            className="ml-1 flex min-h-[44px] items-center gap-2 rounded-xl px-3 font-semibold text-navy transition-colors hover:bg-mist"
+            className="ml-1 flex min-h-[44px] items-center gap-2 rounded-xl px-3 font-semibold text-leaf transition-colors hover:bg-sage"
             title={de ? 'Zur englischen Version wechseln' : 'Switch to German version'}
           >
             {de ? 'EN' : 'DE'}
             <Globe size={17} aria-hidden="true" />
           </button>
-          <Link href="/kontakt" className="btn btn-brick ml-2 !hidden whitespace-nowrap xl:!inline-flex !px-5">
+          <Link href="/kontakt" className="btn btn-leaf ml-2 !hidden whitespace-nowrap xl:!inline-flex !px-5">
             {t('sendInquiry')}
           </Link>
         </nav>
 
         <button
           type="button"
-          className="round-btn -mr-2 text-navy lg:hidden"
+          className="round-btn -mr-2 text-leaf lg:hidden"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
@@ -100,7 +100,7 @@ const Header: React.FC = () => {
       {menuOpen && (
         <nav
           id="mobile-menu"
-          className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--head))] overflow-y-auto bg-navy text-white animate-in fade-in slide-in-from-top-2 duration-200 lg:hidden"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--head))] overflow-y-auto bg-leaf text-white animate-in fade-in slide-in-from-top-2 duration-200 lg:hidden"
           aria-label={de ? 'Hauptnavigation' : 'Main navigation'}
         >
           <ul className="wrap py-3">

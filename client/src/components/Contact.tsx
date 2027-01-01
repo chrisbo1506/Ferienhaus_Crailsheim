@@ -258,7 +258,7 @@ const Contact: React.FC = () => {
       <div className="wrap pb-16 md:pb-28">
         <div className="card relative -mt-24 grid gap-10 p-6 md:-mt-28 md:p-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
           <div>
-            <h2 className="text-navy text-[clamp(1.7rem,1rem+2vw,2.75rem)]">{t('contactBooking')}</h2>
+            <h2 className="text-leaf text-[clamp(1.7rem,1rem+2vw,2.75rem)]">{t('contactBooking')}</h2>
             <p className="mt-4 text-lg text-ink-soft">{t('contactText')}</p>
           </div>
 
@@ -414,7 +414,7 @@ const Contact: React.FC = () => {
                     checked={formData.privacy}
                     onChange={handleChange}
                     required
-                    className="mt-1 h-5 w-5 shrink-0 accent-[var(--navy)]"
+                    className="mt-1 h-5 w-5 shrink-0 accent-[var(--leaf)]"
                   />
                   <label htmlFor="privacy">
                     {t('privacy')}
@@ -428,7 +428,7 @@ const Contact: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="btn btn-navy w-full disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:px-10"
+                  className="btn btn-leaf w-full disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:px-10"
                 >
                   {isSubmitting ? t('sending') + '...' : t('send')}
                 </button>

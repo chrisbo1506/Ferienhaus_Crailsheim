@@ -31,10 +31,10 @@ export const ApartmentHead: React.FC<ApartmentHeadProps> = ({ title, text, facts
 
   return (
     <>
-      <div ref={ref} className="bg-[linear-gradient(100deg,#f4f8fa,var(--mist)_60%,#d3e1ea)]">
+      <div ref={ref} className="bg-leaf text-white">
         <div className="wrap grid items-center gap-9 py-8 md:py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14 lg:py-16">
           <div>
-            <h1 className="text-[clamp(3rem,1.9rem+4.4vw,6rem)] leading-none text-navy">
+            <h1 className="text-[clamp(3rem,1.2rem+3.6vw,5rem)] leading-none">
               <Words text={title} />
             </h1>
             <p data-hero-rest="" className="mt-5 max-w-[32rem] text-lg md:text-xl">
@@ -42,18 +42,18 @@ export const ApartmentHead: React.FC<ApartmentHeadProps> = ({ title, text, facts
             </p>
             <ul data-hero-rest="" className="mt-6 flex flex-wrap gap-2.5">
               {facts.map((fact) => (
-                <li key={fact} className="flex items-center gap-2 rounded-xl bg-white px-3.5 py-2 text-base font-medium text-navy">
-                  <Check size={17} strokeWidth={2.75} className="text-brick" aria-hidden="true" />
+                <li key={fact} className="flex items-center gap-2 rounded-xl bg-white/10 px-3.5 py-2 text-base font-medium">
+                  <Check size={17} strokeWidth={2.75} className="text-sun" aria-hidden="true" />
                   {fact}
                 </li>
               ))}
             </ul>
             <div data-hero-rest="" className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <Link href="/kontakt" className="btn btn-brick">
+              <Link href="/kontakt" className="btn btn-sun">
                 {t('sendInquiry')}
               </Link>
               <span>
-                <span className="font-['Source_Serif_4_Variable',serif] text-4xl font-semibold text-navy">€98</span> /{' '}
+                <span className="font-['Young_Serif',serif] text-4xl">€98</span> /{' '}
                 {de ? 'Nacht' : 'night'}
               </span>
             </div>
@@ -73,16 +73,16 @@ export const ApartmentHead: React.FC<ApartmentHeadProps> = ({ title, text, facts
         </div>
       </div>
 
-      <nav className="subnav sticky top-[var(--head)] z-40 border-b border-mist-deep bg-white" aria-label={de ? 'Abschnitte' : 'Sections'}>
+      <nav className="subnav sticky top-[var(--head)] z-40 border-b border-sage-deep bg-white" aria-label={de ? 'Abschnitte' : 'Sections'}>
         <div className="wrap flex gap-1.5 overflow-x-auto py-1.5 [scrollbar-width:none]">
-          <a href="#prices" className={`${chip} bg-navy text-white hover:bg-navy-soft lg:order-2 lg:ml-auto`}>
+          <a href="#prices" className={`${chip} bg-leaf text-white hover:bg-leaf-soft lg:order-2 lg:ml-auto`}>
             {de ? 'Preise' : 'Prices'}
           </a>
-          <a href="#availability" className={`${chip} bg-navy text-white hover:bg-navy-soft lg:order-2`}>
+          <a href="#availability" className={`${chip} bg-leaf text-white hover:bg-leaf-soft lg:order-2`}>
             {de ? 'Verfügbarkeit' : 'Availability'}
           </a>
           {rooms.map(([id, label]) => (
-            <a key={id} href={`#${id}`} className={`${chip} text-ink hover:bg-mist`}>
+            <a key={id} href={`#${id}`} className={`${chip} text-ink hover:bg-sage`}>
               {label}
             </a>
           ))}
@@ -124,7 +124,7 @@ export const BedroomStandard: React.FC = () => {
   const { language } = useLanguage();
   const de = language === 'de';
   return (
-    <div className="grid gap-3 rounded-[24px] bg-mist p-6 md:p-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-14">
+    <div className="grid gap-3 rounded-[24px] bg-sage p-6 md:p-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-14">
       <h3>{de ? 'Standardausstattung aller Schlafzimmer' : 'Standard features of all bedrooms'}</h3>
       <p>
         {de
@@ -149,7 +149,7 @@ export const Extras: React.FC<ExtrasProps> = ({ internet, outdoor, smoking, ward
   const de = language === 'de';
 
   return (
-    <section className="band bg-mist">
+    <section className="band bg-sage">
       <div className="wrap">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-14">
           <div className="space-y-4">
@@ -176,7 +176,7 @@ export const Extras: React.FC<ExtrasProps> = ({ internet, outdoor, smoking, ward
           </div>
         </div>
 
-        <div className="mt-14 grid gap-8 border-t border-mist-deep pt-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-14">
+        <div className="mt-14 grid gap-8 border-t border-sage-deep pt-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-14">
           <div className="space-y-4">
             <h2>{de ? 'Komplette Ausstattung – Alles, was Sie brauchen' : 'Complete equipment - Everything you need'}</h2>
             <p>
@@ -229,11 +229,11 @@ export const Booking: React.FC<{ rows: [label: string, value: string][] }> = ({ 
     <>
       <section id="prices" className="band bg-white">
         <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-14">
-          <div className="self-start rounded-[24px] bg-navy p-7 text-white md:p-9">
+          <div className="self-start rounded-[24px] bg-leaf p-7 text-white md:p-9">
             <Title text={t('pricing')} />
             <p className="mt-6 font-medium">{t('basePrice')}</p>
             <p>
-              <span className="font-['Source_Serif_4_Variable',serif] text-[clamp(4.5rem,3.5rem+3vw,7rem)] font-semibold leading-none">€98</span>
+              <span className="font-['Young_Serif',serif] text-[clamp(4.5rem,3.5rem+3vw,7rem)] leading-none">€98</span>
               <span className="text-lg">{t('perNight')}</span>
             </p>
             <p>{t('twoPeople')}</p>
@@ -252,7 +252,7 @@ export const Booking: React.FC<{ rows: [label: string, value: string][] }> = ({ 
             <div className="mt-10 grid gap-10 md:grid-cols-2">
               <div>
                 <h3>{t('discounts')}</h3>
-                <p className="mt-3 flex justify-between gap-4 rounded-xl bg-mist px-4 text-navy py-3">
+                <p className="mt-3 flex justify-between gap-4 rounded-xl bg-sage px-4 text-leaf py-3">
                   <span>{t('fourWeeks')}</span>
                   <span className="font-bold">10% {t('discount')}</span>
                 </p>
@@ -287,11 +287,11 @@ export const Booking: React.FC<{ rows: [label: string, value: string][] }> = ({ 
       </section>
 
       <section className="wrap pb-16 md:pb-24">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-[24px] bg-brick p-7 text-white md:p-10 md:flex-row md:items-center">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-[24px] bg-wheat p-7 text-ink md:p-10 md:flex-row md:items-center">
           <p className="text-lg">
             {de ? 'Adresse: Im Schanzbuck 48, 74564 Crailsheim-Roßfeld' : 'Address: Im Schanzbuck 48, 74564 Crailsheim-Roßfeld'}
           </p>
-          <Link href="/kontakt" className="btn bg-white text-brick-deep hover:bg-mist">
+          <Link href="/kontakt" className="btn btn-leaf">
             {de
               ? 'Jetzt anfragen & buchen – wir freuen uns auf Ihren Besuch!'
               : 'Inquire & book now - we look forward to your visit!'}

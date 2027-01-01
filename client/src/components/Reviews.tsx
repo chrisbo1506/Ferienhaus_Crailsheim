@@ -12,9 +12,9 @@ const Reviews: React.FC = () => {
   return (
     <section id="reviews" className="bg-white pb-20 md:pb-32">
       <div className="wrap">
-        <div className="grid gap-8 rounded-[28px] bg-mist p-7 md:p-14 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+        <div className="grid gap-8 rounded-[28px] bg-sage p-7 md:p-14 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
           <div>
-            <h2 className="text-navy">{de ? 'Bewertungen' : 'Reviews'}</h2>
+            <h2 className="text-leaf">{de ? 'Bewertungen' : 'Reviews'}</h2>
             <p className="mt-4 text-lg text-ink-soft">
               {de
                 ? 'Was unsere Gäste über ihren Aufenthalt bei uns sagen'
@@ -27,7 +27,7 @@ const Reviews: React.FC = () => {
                 ? 'Bewertungen werden zukünftig hier erscheinen. Momentan ist unsere Ferienunterkunft neu und sammelt erste Gästeerfahrungen.'
                 : 'Reviews will appear here in the future. Currently, our vacation accommodation is new and collecting initial guest experiences.'}
             </p>
-            <a href={googleReviewUrl} target="_blank" rel="noopener noreferrer" className="btn btn-line mt-6 text-navy">
+            <a href={googleReviewUrl} target="_blank" rel="noopener noreferrer" className="btn btn-line mt-6 text-leaf">
               <FaGoogle aria-hidden="true" />
               {de ? 'Bewertung auf Google schreiben' : 'Write a review on Google'}
             </a>

@@ -17,9 +17,9 @@ const ContactPage: React.FC = () => {
 
   return (
     <div id="top">
-      <div ref={ref} className="bg-[linear-gradient(100deg,#f4f8fa,var(--mist)_60%,#d3e1ea)]">
+      <div ref={ref} className="bg-leaf text-white">
         <div className="wrap pb-36 pt-12 md:pb-44 md:pt-20">
-          <h1 className="text-[clamp(2.5rem,1.6rem+3.4vw,5rem)] leading-none text-navy">
+          <h1 className="text-[clamp(2.5rem,1.6rem+3.4vw,5rem)] leading-none text-white">
             <Words text={de ? 'Kontakt & Buchung' : 'Contact & Booking'} />
           </h1>
           <p data-hero-rest="" className="mt-5 text-lg md:text-xl">

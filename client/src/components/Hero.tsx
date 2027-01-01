@@ -11,12 +11,8 @@ const Hero: React.FC = () => {
   const de = language === 'de';
 
   const ref = useMotion<HTMLElement>((root, desktop) => {
-    gsap.from(root.querySelector('[data-house]'), {
-      xPercent: desktop ? 7 : 0,
-      autoAlpha: 0,
-      duration: 1.3,
-      ease: 'power3.out',
-    });
+    gsap.from(root.querySelector('[data-house]'), { scale: 1.08, duration: 1.8, ease: 'power3.out' });
+    gsap.from(root.querySelector('[data-panel]'), { yPercent: desktop ? 30 : 8, duration: 1.1, ease: 'power4.out' });
     gsap.from(root.querySelectorAll('h1 .word > span'), {
       yPercent: 115,
       duration: 0.9,
@@ -34,7 +30,7 @@ const Hero: React.FC = () => {
     });
     if (desktop) {
       gsap.to(root.querySelector('[data-depth]'), {
-        yPercent: 7,
+        yPercent: 9,
         ease: 'none',
         scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: true },
       });
@@ -49,43 +45,46 @@ const Hero: React.FC = () => {
   ];
 
   return (
-    <section ref={ref} id="uebersicht">
-      <div className="relative overflow-hidden bg-[linear-gradient(100deg,#f4f8fa,var(--mist)_55%,#d3e1ea)] lg:flex lg:h-[calc(100svh-var(--head)-2rem)] lg:max-h-[840px] lg:min-h-[620px] lg:items-center">
-        <div data-depth="" className="relative h-[76vw] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_82%,transparent)] lg:overflow-visible lg:[mask-image:none] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto">
-          <div data-house="" className="absolute right-0 top-0 h-full w-[112vw] lg:static lg:h-[112%] lg:w-auto">
-            <Photo
-              id="haus-freigestellt"
-              alt={
-                de
-                  ? 'Ferienhaus in Crailsheim-Roßfeld mit Eingang, Sitzplatz und Hof'
-                  : 'Holiday home in Crailsheim-Rossfeld with entrance, seating and courtyard'
-              }
-              sizes="(min-width: 1024px) 960px, 112vw"
-              className="h-auto w-full lg:h-full lg:w-auto lg:max-w-none"
-              eager
-            />
+    <section ref={ref} id="uebersicht" className="overflow-hidden bg-leaf text-white">
+      <div className="relative lg:h-[calc(100svh-var(--head)-3rem)] lg:max-h-[940px] lg:min-h-[600px]">
+        <div className="h-[88vw] max-h-[52svh] overflow-hidden lg:absolute lg:inset-0 lg:h-auto lg:max-h-none">
+          <div data-depth="" className="h-full w-full">
+            <div data-house="" className="h-full w-full">
+              <Photo
+                id="haus-titel"
+                alt={
+                  de
+                    ? 'Ferienhaus in Crailsheim-Roßfeld mit Garten, Eingang und Sitzplatz'
+                    : 'Holiday home in Crailsheim-Rossfeld with garden, entrance and seating'
+                }
+                sizes="(min-width: 1024px) 100vw, 150vw"
+                className="h-full w-full object-cover object-[88%_0%] lg:object-[50%_12%]"
+                eager
+              />
+            </div>
           </div>
         </div>
 
-        <div className="wrap relative pb-20 pt-3 lg:pb-24 lg:pt-6">
-          <div className="lg:w-[48%] lg:max-w-[38rem]">
-            <p data-hero-rest="" className="mb-3 text-lg font-semibold text-brick">
+        {/* Grüne Fläche wächst aus dem nächsten Abschnitt ins Foto */}
+        <div
+          data-panel=""
+          className="relative -mt-10 rounded-tr-[48px] bg-leaf px-5 pb-10 pt-9 md:px-8 lg:absolute lg:-bottom-px lg:left-0 lg:mt-0 lg:rounded-tr-[72px] lg:pb-8 lg:pl-[max(2rem,calc((100vw-1320px)/2+2rem))] lg:pr-14 lg:pt-10"
+        >
+          <div className="lg:w-[30rem]">
+            <p data-hero-rest="" className="mb-3 text-lg font-medium text-sun">
               {de ? 'Ankommen. Wohlfühlen. Zuhause sein.' : 'Arrive. Unwind. Feel at home.'}
             </p>
-            <h1 className="text-[clamp(2.15rem,1rem+3vw,4rem)] leading-[1.06] text-navy">
+            <h1 className="text-[clamp(2.15rem,1.5rem+1.45vw,2.85rem)] leading-[1.06]">
               <Words text={t('welcome')} />
             </h1>
-            <p data-hero-rest="" className="mt-5 max-w-[33rem] text-lg text-ink">
-              {t('welcomeText')}
-            </p>
-            <div data-hero-rest="" className="mt-7 grid max-w-[30rem] grid-cols-2 gap-3">
-              <Link href="/kontakt" className="btn btn-brick col-span-2">
+            <div data-hero-rest="" className="mt-7 grid grid-cols-2 gap-3">
+              <Link href="/kontakt" className="btn btn-sun col-span-2 min-h-[56px] text-lg">
                 {t('sendInquiry')}
               </Link>
-              <Link href="/wohnung1" className="btn btn-line !px-2 text-navy">
+              <Link href="/wohnung1" className="btn btn-line !px-2">
                 {t('discoverApartment1')}
               </Link>
-              <Link href="/wohnung2" className="btn btn-line !px-2 text-navy">
+              <Link href="/wohnung2" className="btn btn-line !px-2">
                 {de ? 'Wohnung 2 entdecken' : 'Discover Apartment 2'}
               </Link>
             </div>
@@ -93,16 +92,14 @@ const Hero: React.FC = () => {
         </div>
       </div>
 
-      <div className="wrap relative -mt-10 lg:-mt-14">
-        <ul className="card grid grid-cols-1 gap-x-4 gap-y-5 p-6 sm:grid-cols-2 lg:grid-cols-4 lg:p-8">
+      <div className="wrap relative">
+        <ul className="grid grid-cols-1 gap-x-6 gap-y-5 border-t border-white/20 py-8 sm:grid-cols-2 lg:grid-cols-4 lg:py-10">
           {facts.map(([Icon, title, text]) => (
             <li key={title} className="flex items-center gap-4">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-mist text-navy">
-                <Icon size={24} aria-hidden="true" />
-              </span>
+              <Icon size={30} strokeWidth={1.6} className="shrink-0 text-sun" aria-hidden="true" />
               <span className="leading-snug">
-                <span className="block font-bold text-navy">{title}</span>
-                <span className="text-base text-ink-soft">{text}</span>
+                <span className="block font-semibold">{title}</span>
+                <span className="text-base text-white/80">{text}</span>
               </span>
             </li>
           ))}

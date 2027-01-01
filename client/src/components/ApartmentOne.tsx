@@ -31,7 +31,7 @@ const ApartmentOne: React.FC = () => {
           </p>
 
           <div>
-            <Title text={de ? 'Wohnungsausstattung im Detail' : 'Apartment details'} className="mb-10 text-navy" />
+            <Title text={de ? 'Wohnungsausstattung im Detail' : 'Apartment details'} className="mb-10 text-leaf" />
             <Room
               id="checkin"
               title={de ? 'Eigenständiger Zugang & flexibler Check-In' : 'Independent access & flexible check-in'}
@@ -48,7 +48,7 @@ const ApartmentOne: React.FC = () => {
                   ? 'Sowohl die Haustür als auch die Wohnungstür sind mit elektronischen Codeschlössern ausgestattet. Das ermöglicht Ihnen einen einfachen und kontaktlosen Zugang.'
                   : 'Both the front door and the apartment door are equipped with electronic code locks. This allows you easy and contactless access.'}
               </p>
-              <dl className="grid grid-cols-2 gap-6 rounded-xl bg-mist p-5">
+              <dl className="grid grid-cols-2 gap-6 rounded-xl bg-sage p-5">
                 <div>
                   <dt>Check-In</dt>
                   <dd className="text-lg font-bold">{de ? 'ab 15:00 Uhr' : 'from 3:00 PM'}</dd>
@@ -63,7 +63,7 @@ const ApartmentOne: React.FC = () => {
           </div>
 
           <div id="bedrooms" className="space-y-16 md:space-y-24">
-            <Title text={de ? 'Drei individuell gestaltete Schlafzimmer' : 'Three individually designed bedrooms'} className="text-navy" />
+            <Title text={de ? 'Drei individuell gestaltete Schlafzimmer' : 'Three individually designed bedrooms'} className="text-leaf" />
             <Room
               title={de ? 'Braunes Schlafzimmer' : 'Brown Bedroom'}
               images={views(['w1-braunes-zimmer-1', 'w1-braunes-zimmer-2', 'w1-braunes-zimmer-3'], 'Braunes Schlafzimmer', 'Brown Bedroom')}

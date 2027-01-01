@@ -33,7 +33,7 @@ const Gallery: React.FC<GalleryProps> = ({ images, onImageClick, ratio, sizes })
   const mean = Math.exp(
     images.reduce((sum, { src }) => sum + Math.log(photos[src][0] / photos[src][1]), 0) / images.length,
   );
-  const arrow = 'round-btn bg-white text-navy shadow-[0_2px_10px_rgb(11_55_82/0.18)] hover:bg-mist';
+  const arrow = 'round-btn bg-white text-leaf shadow-[0_2px_10px_rgb(35_66_47/0.18)] hover:bg-sage';
   const previous = (
     <button type="button" onClick={() => goTo(index - 1)} className={arrow} aria-label={de ? 'Vorheriges Bild' : 'Previous image'}>
       <ChevronLeft size={22} aria-hidden="true" />
@@ -47,7 +47,7 @@ const Gallery: React.FC<GalleryProps> = ({ images, onImageClick, ratio, sizes })
 
   return (
     <div className="min-w-0">
-      <div className="relative overflow-hidden rounded-[20px] bg-mist">
+      <div className="relative overflow-hidden rounded-[20px] bg-sage">
         <div
           ref={ref}
           onScroll={onScroll}
@@ -92,13 +92,13 @@ const Gallery: React.FC<GalleryProps> = ({ images, onImageClick, ratio, sizes })
 
         {images.length > 1 && (
           <>
-            <span className="absolute right-3 top-3 rounded-full bg-navy px-3 py-1 text-sm font-semibold tabular-nums text-white">
+            <span className="absolute right-3 top-3 rounded-full bg-leaf px-3 py-1 text-sm font-semibold tabular-nums text-white">
               {index + 1} / {images.length}
             </span>
             <div className="pointer-events-none absolute inset-x-3 bottom-3 flex justify-between [&>*]:pointer-events-auto">
               {previous}
               {!onImageClick && (
-                <div className="flex items-center self-center rounded-full bg-navy px-1.5">
+                <div className="flex items-center self-center rounded-full bg-leaf px-1.5">
                   {images.map((image, i) => (
                     <button
                       type="button"
@@ -129,7 +129,7 @@ const Gallery: React.FC<GalleryProps> = ({ images, onImageClick, ratio, sizes })
               aria-label={de ? `Gehe zu Bild ${i + 1}` : `Go to image ${i + 1}`}
               aria-current={i === index}
               className={`h-14 w-14 shrink-0 overflow-hidden rounded-xl transition-[box-shadow,opacity] md:h-16 md:w-16 ${
-                i === index ? 'shadow-[0_0_0_3px_var(--brick)]' : 'opacity-65 hover:opacity-100'
+                i === index ? 'shadow-[0_0_0_3px_var(--leaf)]' : 'opacity-65 hover:opacity-100'
               }`}
             >
               <Photo id={image.src} alt="" sizes="64px" className="h-full w-full object-cover" />

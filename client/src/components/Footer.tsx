@@ -8,10 +8,10 @@ const Footer: React.FC = () => {
   const link = 'inline-block py-1.5 underline-offset-4 hover:underline';
 
   return (
-    <footer className="bg-mist text-navy">
+    <footer className="bg-sage text-leaf">
       <div className="wrap grid gap-10 py-14 md:py-20 md:grid-cols-[2fr_1.5fr_1fr]">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
-          <Logo className="h-44 w-auto self-start" />
+          <Logo className="h-28 w-auto self-start" />
           <div>
             <h2 className="mb-2 text-xl">
               {language === 'de' ? 'Ferienhaus Crailsheim-Roßfeld' : 'Vacation Home Crailsheim-Roßfeld'}
@@ -39,7 +39,7 @@ const Footer: React.FC = () => {
         </div>
       </div>
       <div className="wrap">
-        <p className="border-t border-mist-deep py-5 text-sm text-ink-soft">{t('copyright')}</p>
+        <p className="border-t border-sage-deep py-5 text-sm text-ink-soft">{t('copyright')}</p>
       </div>
     </footer>
   );

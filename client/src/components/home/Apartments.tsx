@@ -7,6 +7,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { gsap, reveal, useMotion } from '@/lib/motion';
 
 interface Apartment {
+  number: number;
   href: string;
   title: string;
   text: string;
@@ -14,6 +15,7 @@ interface Apartment {
   images: RoomImage[];
 }
 
+/** Die beiden Wohnungen als große Kapitel. Am Desktop schiebt sich Wohnung 2 über Wohnung 1. */
 const Apartments: React.FC = () => {
   const { language } = useLanguage();
   const de = language === 'de';
@@ -21,15 +23,13 @@ const Apartments: React.FC = () => {
   const ref = useMotion<HTMLElement>(
     (root, desktop) => {
       reveal(root, desktop);
-      root.querySelectorAll('article').forEach((card, i) => {
-        gsap.from(card, {
-          y: 56,
-          opacity: 0,
-          duration: 0.9,
-          delay: desktop ? i * 0.12 : 0,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: card, start: 'top 90%', once: true },
-        });
+      if (!desktop) return;
+      const [first, second] = Array.from(root.querySelectorAll('article'));
+      gsap.to(first.querySelector('[data-inner]'), {
+        scale: 0.94,
+        opacity: 0.4,
+        ease: 'none',
+        scrollTrigger: { trigger: second, start: 'top bottom', end: 'top 15%', scrub: true },
       });
     },
     [language],
@@ -37,6 +37,7 @@ const Apartments: React.FC = () => {
 
   const apartments: Apartment[] = [
     {
+      number: 1,
       href: '/wohnung1',
       title: de ? 'Wohnung 1' : 'Apartment 1',
       text: de
@@ -52,6 +53,7 @@ const Apartments: React.FC = () => {
       ],
     },
     {
+      number: 2,
       href: '/wohnung2',
       title: de ? 'Wohnung 2' : 'Apartment 2',
       text: de
@@ -69,45 +71,63 @@ const Apartments: React.FC = () => {
   ];
 
   return (
-    <section ref={ref} id="apartments" className="band bg-white">
-      <div className="wrap">
-        <div className="max-w-[44rem]">
-          <Title text={de ? 'Unsere Ferienwohnungen' : 'Our Apartments'} className="text-navy" />
-          <p className="mt-4 text-lg text-ink-soft md:text-xl">
-            {de
-              ? 'Komfortable, vollständig eingerichtete Wohnungen für Ihren Aufenthalt in Crailsheim'
-              : 'Comfortable, fully furnished apartments for your stay in Crailsheim'}
-          </p>
-        </div>
+    <section ref={ref} id="apartments" className="bg-white">
+      <div className="wrap grid gap-6 pb-14 pt-20 md:pb-20 md:pt-28 lg:grid-cols-12 lg:items-end">
+        <Title
+          text={de ? 'Unsere Ferienwohnungen' : 'Our Apartments'}
+          className="text-[clamp(2.15rem,1rem+4.4vw,5rem)] leading-[1.03] text-leaf lg:col-span-8"
+        />
+        <p className="text-lg text-ink-soft lg:col-span-4 lg:pb-2">
+          {de
+            ? 'Komfortable, vollständig eingerichtete Wohnungen für Ihren Aufenthalt in Crailsheim'
+            : 'Comfortable, fully furnished apartments for your stay in Crailsheim'}
+        </p>
+      </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-8 md:mt-14 lg:grid-cols-2">
-          {apartments.map((apartment) => (
-            <article key={apartment.href} className="card flex flex-col p-3 md:p-4">
-              <Gallery images={apartment.images} ratio={4 / 3} sizes="(min-width: 1024px) 600px, 92vw" />
-              <div className="flex flex-1 flex-col p-4 pt-6 md:p-5 md:pt-7">
-                <h3 className="text-[clamp(1.75rem,1.5rem+1vw,2.5rem)] text-navy">{apartment.title}</h3>
-                <p className="mt-3 text-lg">{apartment.text}</p>
-                <ul className="mb-7 mt-5 space-y-2.5">
-                  {apartment.features.map((feature) => (
-                    <li key={feature} className="flex items-center gap-3">
-                      <Check size={20} strokeWidth={2.5} className="shrink-0 text-brick" aria-hidden="true" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-auto flex items-center justify-between gap-3 border-t border-mist-deep pt-5">
-                  <span className="whitespace-nowrap text-ink-soft">
-                    <span className="font-['Source_Serif_4_Variable',serif] text-4xl font-semibold text-navy">€98</span> /{' '}
-                    {de ? 'Nacht' : 'night'}
+      <div>
+        {apartments.map((apartment) => {
+          const second = apartment.number === 2;
+          return (
+            <article
+              key={apartment.href}
+              className={`stack grid items-center overflow-hidden rounded-t-[32px] lg:rounded-t-[48px] ${
+                second ? 'bg-wheat' : 'bg-sage'
+              }`}
+            >
+              <div data-inner="" className="wrap grid grid-cols-1 gap-7 py-5 pb-12 md:py-10 lg:grid-cols-12 lg:items-center lg:gap-14">
+                <div className={`-mx-1 md:mx-0 lg:col-span-7 ${second ? '' : 'lg:order-2'}`}>
+                  <Gallery images={apartment.images} ratio={4 / 3} sizes="(min-width: 1024px) 760px, 94vw" />
+                </div>
+                <div className="relative lg:col-span-5">
+                  <span
+                    aria-hidden="true"
+                    className="plate absolute right-0 top-0 h-12 w-10 text-[1.9rem] lg:static lg:mb-7 lg:h-[clamp(5.5rem,100svh-36rem,11rem)] lg:w-auto lg:aspect-[4/5] lg:rounded-xl lg:text-[clamp(3.6rem,(100svh-36rem)*.66,7.25rem)]"
+                  >
+                    {apartment.number}
                   </span>
-                  <Link href={apartment.href} className="btn btn-navy !px-4 sm:!px-6">
-                    {de ? 'Details ansehen' : 'View Details'}
-                  </Link>
+                  <Title as="h3" text={apartment.title} className="text-[clamp(2.4rem,1.4rem+2.8vw,4rem)] leading-[1.15] text-leaf" />
+                  <p className="mt-4 max-w-[30rem] text-lg">{apartment.text}</p>
+                  <ul className={`mt-5 border-b ${second ? 'border-ink/20 [&>li]:border-ink/20' : 'border-sage-deep [&>li]:border-sage-deep'}`}>
+                    {apartment.features.map((feature) => (
+                      <li key={feature} className="flex items-center gap-3 border-t py-2.5 font-medium">
+                        <Check size={19} strokeWidth={2.5} className="shrink-0 text-moss" aria-hidden="true" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-6 flex items-center justify-between gap-3">
+                    <span className="whitespace-nowrap">
+                      <span className="font-['Young_Serif',serif] text-4xl text-leaf">€98</span> / {de ? 'Nacht' : 'night'}
+                    </span>
+                    <Link href={apartment.href} className="btn btn-leaf !px-4 sm:!px-6">
+                      {de ? 'Details ansehen' : 'View Details'}
+                    </Link>
+                  </div>
                 </div>
               </div>
             </article>
-          ))}
-        </div>
+          );
+        })}
       </div>
     </section>
   );

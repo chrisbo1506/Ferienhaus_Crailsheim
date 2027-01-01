@@ -62,13 +62,13 @@ const Location: React.FC = () => {
 
   return (
     <div ref={ref} className="overflow-x-clip">
-      <section className="bg-mist" id="location">
+      <section className="bg-sage" id="location">
         <div className="wrap pb-12 pt-16 md:pb-16 md:pt-28">
           <div className="grid gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
             <div className="lg:sticky lg:top-28 lg:self-start">
               <Title
                 text={t('locationEnvironment')}
-                className="text-navy"
+                className="text-leaf"
               />
               <p className="mt-6 max-w-[34rem] text-lg md:text-xl">{t('perfectLocation')}</p>
               <p className="mt-5 max-w-[34rem]">{t('locationDescription')}</p>
@@ -112,7 +112,7 @@ const Location: React.FC = () => {
             title="Location Map"
             className="h-[360px] rounded-t-[24px] lg:h-[540px] lg:rounded-[24px]"
           />
-          <div className="rounded-b-[24px] bg-navy p-6 text-white md:p-8 lg:absolute lg:bottom-36 lg:right-16 lg:w-[25rem] lg:rounded-[20px]">
+          <div className="rounded-b-[24px] bg-leaf p-6 text-white md:p-8 lg:absolute lg:bottom-36 lg:right-16 lg:w-[25rem] lg:rounded-[20px]">
             <h3>{t('address')}</h3>
             <p className="mt-3 text-lg">
               Im Schanzbuck 48
@@ -127,13 +127,13 @@ const Location: React.FC = () => {
       <section id="availability" className="band bg-white">
         <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
           <div>
-            <Title text={de ? 'Verfügbarkeit prüfen' : 'Check Availability'} className="text-navy" />
+            <Title text={de ? 'Verfügbarkeit prüfen' : 'Check Availability'} className="text-leaf" />
             <p className="mt-5 text-lg text-ink-soft">
               {de
                 ? 'Überprüfen Sie hier die Verfügbarkeit unserer Ferienwohnung'
                 : 'Check the availability of our vacation apartment here'}
             </p>
-            <Link href="/kontakt" className="btn btn-navy mt-7">
+            <Link href="/kontakt" className="btn btn-leaf mt-7">
               {de ? 'Jetzt anfragen & buchen' : 'Inquire & Book Now'}
             </Link>
           </div>

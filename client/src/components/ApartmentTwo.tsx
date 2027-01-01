@@ -31,7 +31,7 @@ const ApartmentTwo: React.FC = () => {
           </p>
 
           <div>
-            <Title text={de ? 'Wohnungsausstattung im Detail' : 'Apartment details'} className="mb-10 text-navy" />
+            <Title text={de ? 'Wohnungsausstattung im Detail' : 'Apartment details'} className="mb-10 text-leaf" />
             <Room
               id="checkin"
               title={de ? 'Sicherer Eingangsbereich' : 'Secure entrance area'}
@@ -47,7 +47,7 @@ const ApartmentTwo: React.FC = () => {
           </div>
 
           <div id="bedrooms" className="space-y-16 md:space-y-24">
-            <Title text={de ? 'Zwei komfortable Schlafzimmer' : 'Two comfortable bedrooms'} className="text-navy" />
+            <Title text={de ? 'Zwei komfortable Schlafzimmer' : 'Two comfortable bedrooms'} className="text-leaf" />
             <Room
               title={de ? 'Großes Schlafzimmer (Hauptschlafzimmer)' : 'Large Bedroom (Master Bedroom)'}
               images={[
@@ -160,13 +160,13 @@ const ApartmentTwo: React.FC = () => {
         </div>
       </section>
 
-      <section id="roofterrace" className="band bg-navy text-white [&_.text-ink-soft]:text-white">
+      <section id="roofterrace" className="band bg-leaf text-white [&_.text-ink-soft]:text-white">
         <div className="wrap">
           <Room
             images={views(['w2-dachterrasse-2', 'w2-dachterrasse-1'], 'Dachterrasse', 'Roof Terrace')}
             onImageClick={openImage}
           >
-            <Title text={de ? 'Große Dachterrasse mit Überdachung' : 'Large covered roof terrace'} className="text-navy" />
+            <Title text={de ? 'Große Dachterrasse mit Überdachung' : 'Large covered roof terrace'} className="text-leaf" />
             <p>
               {de
                 ? 'Das Highlight der Wohnung ist die große Dachterrasse mit teilweiser Überdachung. Von hier aus haben Sie einen wunderschönen Ausblick und können sowohl sonnige als auch schattige Plätze genießen.'

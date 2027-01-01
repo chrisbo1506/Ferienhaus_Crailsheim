@@ -8,8 +8,8 @@ export const photos = {
   'w2-dachterrasse-1': [1600, 1067],
   'w2-dachterrasse-2': [1600, 1067],
   'w2-eingang': [1067, 1600],
-  // Haus freigestellt, Garten und Hof laufen nach links weich aus (durchsichtiger Hintergrund)
-  'haus-freigestellt': [1600, 1529],
+  // Titelbild von Christian, Nachbarhäuser sind darin schon unscharf
+  'haus-titel': [1490, 1056],
   'haus-eingangsbereich-haus': [1200, 1600],
   'w1-eingangsbereich-wohnung': [1600, 1200],
   'w1-flur': [1245, 1600],

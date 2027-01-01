@@ -13,7 +13,7 @@ const Invitation: React.FC = () => {
   return (
     <section ref={ref} className="bg-white pb-16 md:pb-28">
       <div className="wrap">
-        <div className="overflow-hidden rounded-[28px] bg-brick text-white lg:grid lg:min-h-[560px] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <div className="overflow-hidden rounded-[28px] bg-wheat text-leaf lg:grid lg:min-h-[560px] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <div className="flex flex-col justify-center p-7 py-12 md:p-14">
             <Title
               text={de ? 'Bereit für einen angenehmen Aufenthalt?' : 'Ready for a comfortable stay?'}
@@ -24,7 +24,7 @@ const Invitation: React.FC = () => {
                 ? 'Kontaktieren Sie uns jetzt für eine Anfrage oder Buchung. Wir freuen uns auf Ihren Besuch!'
                 : 'Contact us now for an inquiry or booking. We look forward to your visit!'}
             </p>
-            <Link href="/kontakt" className="btn mt-8 self-start bg-white px-8 text-brick-deep hover:bg-mist">
+            <Link href="/kontakt" className="btn btn-leaf mt-8 self-start px-8">
               {de ? 'Jetzt anfragen' : 'Inquire Now'}
             </Link>
           </div>

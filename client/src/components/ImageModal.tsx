@@ -46,7 +46,7 @@ const ImageModal: React.FC<ImageModalProps> = ({ isOpen, onClose, imageSrc, imag
       <button
         ref={closeButton}
         type="button"
-        className="round-btn absolute right-4 top-4 bg-white text-navy hover:bg-mist"
+        className="round-btn absolute right-4 top-4 bg-white text-leaf hover:bg-sage"
         onClick={onClose}
         aria-label={language === 'de' ? 'Schließen' : 'Close'}
       >
