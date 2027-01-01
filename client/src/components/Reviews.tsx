@@ -3,8 +3,8 @@ import { FaGoogle } from 'react-icons/fa';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 // Teilen-Links von Christian: Google-Eintrag ansehen und Bewertung schreiben
-const googleProfileUrl = 'https://share.google/moO4FD5dD1mhAgDfO';
-const googleReviewUrl = 'https://share.google/LakKE61G39hDxfFwo';
+const googleProfileUrl = 'https://share.google/LakKE61G39hDxfFwo';
+const googleReviewUrl = 'https://share.google/moO4FD5dD1mhAgDfO';
 
 const Reviews: React.FC = () => {
   const { language } = useLanguage();
