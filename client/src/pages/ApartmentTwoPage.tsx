@@ -24,10 +24,10 @@ const ApartmentTwoPage: React.FC = () => {
         }
         facts={[
           de ? '2 Schlafzimmer' : '2 Bedrooms',
+          de ? 'Wohn- und Essbereich mit Schlafsofa' : 'Living and dining area with sofa bed',
           de ? '1 Bad' : '1 Bath',
           de ? '1 Separates WC' : '1 Separate Toilet',
           de ? 'Küche' : 'Kitchen',
-          de ? 'Wohnzimmer mit Essbereich' : 'Living room with dining area',
           de ? 'Große Dachterrasse' : 'Large roof terrace',
         ]}
         photo="w2-dachterrasse-2"

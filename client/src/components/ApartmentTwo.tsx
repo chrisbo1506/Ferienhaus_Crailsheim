@@ -115,7 +115,7 @@ const ApartmentTwo: React.FC = () => {
 
           <Room
             id="livingroom"
-            title={de ? 'Wohnzimmer mit Essbereich' : 'Living room with dining area'}
+            title={de ? 'Wohn- und Essbereich mit Schlafsofa' : 'Living and dining area with sofa bed'}
             images={views(['w2-wohnzimmer-1', 'w2-wohnzimmer-2', 'w2-wohnzimmer-3', 'w2-wohnzimmer-4'], 'Wohnzimmer', 'Living Room')}
             onImageClick={openImage}
           >

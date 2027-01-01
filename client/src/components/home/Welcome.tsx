@@ -11,7 +11,7 @@ const Welcome: React.FC = () => {
   const text = t('welcomeText');
 
   const facts: [LucideIcon, string, string][] = [
-    [BedDouble, de ? '2 Ferienwohnungen' : '2 apartments', de ? 'mit 3 und 4 Zimmern' : 'with 3 and 4 rooms'],
+    [BedDouble, de ? '2 Ferienwohnungen' : '2 apartments', de ? 'mit 2 und 3 Schlafzimmern' : 'with 2 and 3 bedrooms'],
     [Wifi, de ? 'WLAN für Gäste' : 'Guest WiFi', de ? 'drinnen und auf der Terrasse' : 'inside and on the terrace'],
     [CarFront, de ? 'Private Parkplätze' : 'Private parking', de ? 'auf dem Grundstück' : 'on the property'],
     [PlugZap, de ? 'E-Ladestation' : 'EV charging', de ? 'am Haus, auf Anfrage' : 'at the house, on request'],
