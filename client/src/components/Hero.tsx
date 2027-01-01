@@ -22,7 +22,7 @@ const Hero: React.FC = () => {
             <Link to="/wohnung1" className="inline-flex items-center justify-center rounded-sm bg-[var(--navy)] px-6 py-3.5 font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[var(--navy-deep)]">
               {t('discoverApartment1')}
             </Link>
-            <Link to="/wohnung2" className="inline-flex items-center justify-center rounded-sm border border-[var(--navy)]/30 bg-transparent px-6 py-3.5 font-semibold text-[var(--navy)] transition hover:border-[var(--ochre)] hover:bg-white">
+            <Link to="/wohnung2" className="inline-flex items-center justify-center rounded-sm border border-[color:rgba(32,58,86,0.3)] bg-transparent px-6 py-3.5 font-semibold text-[var(--navy)] transition hover:border-[var(--ochre)] hover:bg-white">
               {isGerman ? 'Wohnung 2 entdecken' : 'Discover Apartment 2'}
             </Link>
           </div>
@@ -32,7 +32,7 @@ const Hero: React.FC = () => {
         </div>
 
         <div className="relative order-1 lg:order-2">
-          <div className="absolute -bottom-5 -left-5 h-2/3 w-2/3 border-b-2 border-l-2 border-[var(--ochre)]/70" />
+          <div className="absolute -bottom-5 -left-5 h-2/3 w-2/3 border-b-2 border-l-2 border-[color:rgba(184,138,67,0.7)]" />
           <div className="relative overflow-hidden rounded-sm shadow-[0_28px_70px_rgba(23,43,64,0.20)]">
             <img
               src="/img/Eingangsbereich_Haus.JPG"

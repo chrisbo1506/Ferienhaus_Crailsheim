@@ -61,7 +61,7 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({
             <button
               onClick={goToPrevious}
               className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-90 hover:bg-opacity-100 rounded-full p-2 shadow-lg transition-all duration-200 opacity-0 group-hover:opacity-100"
-              style={{ color: '#325670' }}
+              style={{ color: 'var(--navy)' }}
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="15,18 9,12 15,6"></polyline>
@@ -72,7 +72,7 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({
             <button
               onClick={goToNext}
               className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-90 hover:bg-opacity-100 rounded-full p-2 shadow-lg transition-all duration-200 opacity-0 group-hover:opacity-100"
-              style={{ color: '#325670' }}
+              style={{ color: 'var(--navy)' }}
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="9,18 15,12 9,6"></polyline>
@@ -87,7 +87,7 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({
         <div className="mt-4">
           {/* Bildnummer Anzeige */}
           <div className="text-center mb-3">
-            <span className="text-sm text-gray-600 font-medium">
+            <span className="text-sm text-[var(--text-muted)] font-medium">
               {currentIndex + 1} / {images.length}
             </span>
           </div>
@@ -100,8 +100,8 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({
                 onClick={() => setCurrentIndex(index)}
                 className={`flex-shrink-0 rounded-lg overflow-hidden transition-all duration-200 hover:scale-105 ${
                   index === currentIndex 
-                    ? 'ring-3 ring-[#325670] ring-opacity-70 shadow-lg scale-105' 
-                    : 'ring-1 ring-gray-200 hover:ring-gray-300 hover:shadow-md'
+                    ? 'ring-2 ring-[color:var(--navy)] shadow-lg scale-105' 
+                    : 'ring-1 ring-[color:var(--cream-deep)] hover:ring-[color:var(--ochre)] hover:shadow-md'
                 }`}
               >
                 <img

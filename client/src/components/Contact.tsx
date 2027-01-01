@@ -259,7 +259,7 @@ const Contact: React.FC = () => {
       <div id="top" className="container mx-auto px-4">
         <h2 className="text-3xl font-heading font-bold text-center text-primary mb-8">{t('contactBooking')}</h2>
         
-        <div className="max-w-3xl mx-auto bg-gray-50 rounded-lg shadow-md p-6">
+        <div className="max-w-3xl mx-auto bg-[var(--cream)] rounded-lg shadow-md p-6">
           <p className="mb-6">{t('contactText')}</p>
           
           <form ref={formRef} onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">

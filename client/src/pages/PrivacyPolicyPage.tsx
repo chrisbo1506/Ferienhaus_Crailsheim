@@ -5,22 +5,22 @@ const PrivacyPolicyPage: React.FC = () => {
   const { language } = useLanguage();
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: '#F8F4E8' }}>
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--cream)' }}>
       <main className="flex-grow container mx-auto px-4 py-8">
         <div className="max-w-4xl mx-auto bg-white rounded-lg shadow-md p-6 md:p-8">
-          <h1 className="text-3xl md:text-4xl font-heading font-bold mb-6" style={{ color: '#325670' }}>
+          <h1 className="text-3xl md:text-4xl font-heading font-bold mb-6" style={{ color: 'var(--navy)' }}>
             {language === 'de' ? 'Datenschutzerklärung' : 'Privacy Policy'}
           </h1>
 
           {language === 'de' ? (
             // Deutsche Version
-            <div className="space-y-6 text-gray-700">
+            <div className="space-y-6 text-[var(--text-color)]">
               <p className="font-semibold">
                 Stand: April 2025
               </p>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>1. Verantwortliche Stelle</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>1. Verantwortliche Stelle</h2>
                 <p className="mb-3">
                   Ferienhaus Crailsheim-Roßfeld<br />
                   Claudia Boger<br />
@@ -31,7 +31,7 @@ const PrivacyPolicyPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>2. Erhebung und Verwendung personenbezogener Daten</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>2. Erhebung und Verwendung personenbezogener Daten</h2>
                 <p className="mb-3">
                   Wir erheben personenbezogene Daten, wenn Sie uns diese im Rahmen Ihrer Buchung oder Anfrage mitteilen. Welche Daten erhoben werden, ist aus den entsprechenden Eingabeformularen ersichtlich. Bei der Kontaktaufnahme mit uns (z.B. per Kontaktformular oder E-Mail) werden die Angaben des Nutzers zur Bearbeitung der Kontaktanfrage und deren Abwicklung gespeichert.
                 </p>
@@ -41,7 +41,7 @@ const PrivacyPolicyPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>3. Datenkategorien</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>3. Datenkategorien</h2>
                 <p className="mb-3">
                   Folgende Datenkategorien werden verarbeitet:
                 </p>
@@ -55,7 +55,7 @@ const PrivacyPolicyPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>4. Rechtsgrundlage</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>4. Rechtsgrundlage</h2>
                 <p className="mb-3">
                   Die Verarbeitung der Daten erfolgt auf folgender Rechtsgrundlage:
                 </p>
@@ -67,14 +67,14 @@ const PrivacyPolicyPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>5. Speicherdauer</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>5. Speicherdauer</h2>
                 <p className="mb-3">
                   Die personenbezogenen Daten werden für die Dauer der Geschäftsbeziehung gespeichert, insbesondere solange diese zur Erfüllung des mit Ihnen geschlossenen Vertrages erforderlich sind. Darüber hinaus speichern wir Ihre Daten für die Erfüllung steuerlicher und handelsrechtlicher Pflichten für die gesetzlich vorgeschriebenen Zeiträume, in der Regel für 10 Jahre.
                 </p>
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>6. Ihre Rechte</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>6. Ihre Rechte</h2>
                 <p className="mb-3">
                   Sie haben jederzeit das Recht, unentgeltlich Auskunft über Herkunft, Empfänger und Zweck Ihrer gespeicherten personenbezogenen Daten zu erhalten. Sie haben außerdem ein Recht auf Berichtigung, Sperrung oder Löschung dieser Daten. Hierzu sowie zu weiteren Fragen zum Thema Datenschutz können Sie sich jederzeit unter der in unserem Impressum angegebenen Adresse an uns wenden.
                 </p>
@@ -92,7 +92,7 @@ const PrivacyPolicyPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>7. Weitergabe von Daten</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>7. Weitergabe von Daten</h2>
                 <p className="mb-3">
                   Eine Übermittlung Ihrer persönlichen Daten an Dritte zu anderen als den im Folgenden aufgeführten Zwecken findet nicht statt. Wir geben Ihre persönlichen Daten nur an Dritte weiter, wenn:
                 </p>
@@ -105,7 +105,7 @@ const PrivacyPolicyPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>8. Datensicherheit</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>8. Datensicherheit</h2>
                 <p className="mb-3">
                   Wir verwenden innerhalb des Website-Besuchs das verbreitete SSL-Verfahren (Secure Socket Layer) in Verbindung mit der jeweils höchsten Verschlüsselungsstufe, die von Ihrem Browser unterstützt wird. In der Regel handelt es sich dabei um eine 256 Bit Verschlüsselung. Falls Ihr Browser keine 256-Bit Verschlüsselung unterstützt, greifen wir stattdessen auf 128-Bit v3 Technologie zurück. Ob eine einzelne Seite unseres Internetauftrittes verschlüsselt übertragen wird, erkennen Sie an der geschlossenen Darstellung des Schüssel- beziehungsweise Schloss-Symbols in der unteren Statusleiste Ihres Browsers.
                 </p>
@@ -115,7 +115,7 @@ const PrivacyPolicyPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>9. Cookies</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>9. Cookies</h2>
                 <p className="mb-3">
                   Unsere Website verwendet Cookies. Bei Cookies handelt es sich um kleine Textdateien, die auf Ihrem Rechner abgelegt werden und die Ihr Browser speichert. Die meisten der von uns verwendeten Cookies sind so genannte "Session-Cookies", die nach Ende Ihres Besuchs automatisch gelöscht werden. Andere Cookies bleiben auf Ihrem Endgerät gespeichert bis Sie diese löschen. Diese Cookies ermöglichen es uns, Ihren Browser beim nächsten Besuch wiederzuerkennen.
                 </p>
@@ -125,7 +125,7 @@ const PrivacyPolicyPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>10. Aktualität und Änderung dieser Datenschutzerklärung</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>10. Aktualität und Änderung dieser Datenschutzerklärung</h2>
                 <p className="mb-3">
                   Diese Datenschutzerklärung ist aktuell gültig und hat den Stand April 2025. Aufgrund geänderter gesetzlicher bzw. behördlicher Vorgaben kann es notwendig werden, diese Datenschutzerklärung anzupassen.
                 </p>
@@ -134,13 +134,13 @@ const PrivacyPolicyPage: React.FC = () => {
             </div>
           ) : (
             // Englische Version
-            <div className="space-y-6 text-gray-700">
+            <div className="space-y-6 text-[var(--text-color)]">
               <p className="font-semibold">
                 Last updated: April 2025
               </p>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>1. Responsible Party</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>1. Responsible Party</h2>
                 <p className="mb-3">
                   Ferienhaus Crailsheim-Roßfeld<br />
                   Claudia Boger<br />
@@ -151,7 +151,7 @@ const PrivacyPolicyPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>2. Collection and Use of Personal Data</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>2. Collection and Use of Personal Data</h2>
                 <p className="mb-3">
                   We collect personal data when you provide it to us as part of your booking or inquiry. The data that is collected can be seen from the corresponding input forms. When contacting us (e.g., via contact form or email), the user's information is stored for processing the contact request and its handling.
                 </p>
@@ -161,7 +161,7 @@ const PrivacyPolicyPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>3. Data Categories</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>3. Data Categories</h2>
                 <p className="mb-3">
                   The following data categories are processed:
                 </p>
@@ -175,7 +175,7 @@ const PrivacyPolicyPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>4. Legal Basis</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>4. Legal Basis</h2>
                 <p className="mb-3">
                   The processing of data is based on the following legal grounds:
                 </p>
@@ -187,14 +187,14 @@ const PrivacyPolicyPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>5. Storage Duration</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>5. Storage Duration</h2>
                 <p className="mb-3">
                   Personal data is stored for the duration of the business relationship, especially as long as it is necessary for the fulfillment of the contract concluded with you. In addition, we store your data for the fulfillment of tax and commercial law obligations for the legally prescribed periods, usually for 10 years.
                 </p>
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>6. Your Rights</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>6. Your Rights</h2>
                 <p className="mb-3">
                   You have the right to receive information about the origin, recipient, and purpose of your stored personal data free of charge at any time. You also have a right to correction, blocking, or deletion of this data. For this as well as for further questions on the topic of data protection, you can contact us at any time at the address given in our imprint.
                 </p>
@@ -212,7 +212,7 @@ const PrivacyPolicyPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>7. Data Transfer</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>7. Data Transfer</h2>
                 <p className="mb-3">
                   Your personal data will not be transmitted to third parties for purposes other than those listed below. We will only pass on your personal data to third parties if:
                 </p>
@@ -225,7 +225,7 @@ const PrivacyPolicyPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>8. Data Security</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>8. Data Security</h2>
                 <p className="mb-3">
                   We use the widespread SSL (Secure Socket Layer) procedure in conjunction with the highest level of encryption supported by your browser within the website visit. Usually, this is a 256-bit encryption. If your browser does not support 256-bit encryption, we use 128-bit v3 technology instead. Whether an individual page of our website is encrypted for transmission can be recognized by the closed representation of the key or lock symbol in the lower status bar of your browser.
                 </p>
@@ -235,7 +235,7 @@ const PrivacyPolicyPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>9. Cookies</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>9. Cookies</h2>
                 <p className="mb-3">
                   Our website uses cookies. Cookies are small text files that are stored on your computer and saved by your browser. Most of the cookies we use are so-called "session cookies," which are automatically deleted at the end of your visit. Other cookies remain stored on your device until you delete them. These cookies allow us to recognize your browser on your next visit.
                 </p>
@@ -245,7 +245,7 @@ const PrivacyPolicyPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3" style={{ color: '#325670' }}>10. Currency and Amendment of this Privacy Policy</h2>
+                <h2 className="text-xl font-semibold mb-3" style={{ color: 'var(--navy)' }}>10. Currency and Amendment of this Privacy Policy</h2>
                 <p className="mb-3">
                   This privacy policy is currently valid and has the status of April 2025. Due to changed legal or regulatory requirements, it may be necessary to adapt this privacy policy.
                 </p>

@@ -62,7 +62,7 @@ const ImageSlider: React.FC<ImageSliderProps> = ({ images }) => {
         {/* Bildnummer Indikator */}
         <div 
           className="absolute top-4 right-4 bg-white bg-opacity-75 text-gray-800 px-3 py-1 rounded-full text-sm font-medium"
-          style={{ backgroundColor: 'rgba(255, 255, 255, 0.75)', color: '#463A22' }}
+          style={{ backgroundColor: 'rgba(255, 255, 255, 0.75)', color: 'var(--navy)' }}
         >
           {validIndex + 1} / {images.length}
         </div>
@@ -72,7 +72,7 @@ const ImageSlider: React.FC<ImageSliderProps> = ({ images }) => {
           className="absolute top-1/2 left-4 -translate-y-1/2 p-2 rounded-full bg-white bg-opacity-75 hover:bg-opacity-100 transition-all duration-300 shadow-md z-10" 
           onClick={goToPrevious}
           aria-label="Vorheriges Bild"
-          style={{ color: "#4A4A4A" }}
+          style={{ color: "var(--navy)" }}
         >
           <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -83,7 +83,7 @@ const ImageSlider: React.FC<ImageSliderProps> = ({ images }) => {
           className="absolute top-1/2 right-4 -translate-y-1/2 p-2 rounded-full bg-white bg-opacity-75 hover:bg-opacity-100 transition-all duration-300 shadow-md z-10"
           onClick={goToNext}
           aria-label="Nächstes Bild"
-          style={{ color: "#4A4A4A" }}
+          style={{ color: "var(--navy)" }}
         >
           <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -99,7 +99,7 @@ const ImageSlider: React.FC<ImageSliderProps> = ({ images }) => {
             onClick={() => goToSlide(slideIndex)}
             className={`rounded-full mx-1 transition-all duration-300`}
             style={{ 
-              backgroundColor: validIndex === slideIndex ? '#606C38' : '#D6D3C9',
+              backgroundColor: validIndex === slideIndex ? 'var(--ochre-dark)' : 'var(--cream-deep)',
               width: validIndex === slideIndex ? '12px' : '8px',
               height: '8px'
             }}

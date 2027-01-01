@@ -191,7 +191,7 @@ const Header: React.FC = () => {
             <li>
               <button 
                 onClick={switchLanguage} 
-                className="flex items-center font-medium transition-colors px-3 py-1 rounded-md border hover:bg-gray-100"
+                className="flex items-center font-medium transition-colors px-3 py-1 rounded-md border hover:bg-[var(--cream-deep)]"
                 style={{ 
                   borderColor: 'var(--navy)',
                   color: 'var(--navy)'
@@ -220,7 +220,7 @@ const Header: React.FC = () => {
                     handleOverviewClick(e);
                     setMobileMenuOpen(false);
                   }} 
-                  className="block py-2 px-4 font-medium hover:bg-gray-50 rounded-md transition" 
+                  className="block py-2 px-4 font-medium hover:bg-[var(--cream)] rounded-md transition" 
                   style={{ color: 'var(--navy)' }}
                 >
                   {language === 'de' ? 'Übersicht' : 'Overview'}
@@ -230,7 +230,7 @@ const Header: React.FC = () => {
                 <Link 
                   to="/wohnung1" 
                   onClick={() => setMobileMenuOpen(false)} 
-                  className="block py-2 px-4 font-medium hover:bg-gray-50 rounded-md transition" 
+                  className="block py-2 px-4 font-medium hover:bg-[var(--cream)] rounded-md transition" 
                   style={{ color: 'var(--navy)' }}
                 >
                   {language === 'de' ? 'Wohnung 1' : 'Apartment 1'}
@@ -240,7 +240,7 @@ const Header: React.FC = () => {
                 <Link 
                   to="/wohnung2" 
                   onClick={() => setMobileMenuOpen(false)} 
-                  className="block py-2 px-4 font-medium hover:bg-gray-50 rounded-md transition" 
+                  className="block py-2 px-4 font-medium hover:bg-[var(--cream)] rounded-md transition" 
                   style={{ color: 'var(--navy)' }}
                 >
                   {language === 'de' ? 'Wohnung 2' : 'Apartment 2'}
@@ -253,7 +253,7 @@ const Header: React.FC = () => {
                     handleLocationClick(e);
                     setMobileMenuOpen(false);
                   }} 
-                  className="block py-2 px-4 font-medium hover:bg-gray-50 rounded-md transition" 
+                  className="block py-2 px-4 font-medium hover:bg-[var(--cream)] rounded-md transition" 
                   style={{ color: 'var(--navy)' }}
                 >
                   {language === 'de' ? 'Lage' : 'Location'}
@@ -263,7 +263,7 @@ const Header: React.FC = () => {
                 <Link 
                   to="/kontakt#top" 
                   onClick={() => setMobileMenuOpen(false)} 
-                  className="block py-2 px-4 font-medium hover:bg-gray-50 rounded-md transition" 
+                  className="block py-2 px-4 font-medium hover:bg-[var(--cream)] rounded-md transition" 
                   style={{ color: 'var(--navy)' }}
                 >
                   {language === 'de' ? 'Kontakt' : 'Contact'}
@@ -275,7 +275,7 @@ const Header: React.FC = () => {
                     switchLanguage();
                     setMobileMenuOpen(false);
                   }} 
-                  className="flex items-center py-2 px-4 font-medium w-full text-left rounded-md hover:bg-gray-50 transition"
+                  className="flex items-center py-2 px-4 font-medium w-full text-left rounded-md hover:bg-[var(--cream)] transition"
                   style={{ color: "var(--navy)" }}
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2">
