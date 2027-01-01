@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'wouter';
+import DirectContact from '@/components/DirectContact';
 import Logo from '@/components/Logo';
 import { useLanguage } from '@/contexts/LanguageContext';
 
@@ -28,6 +29,7 @@ const Footer: React.FC = () => {
               fewo.rossfeld@gmail.com
             </a>
           </p>
+          <DirectContact className="mt-4" />
         </div>
         <div>
           <h2 className="mb-2 text-xl">{t('legal')}</h2>

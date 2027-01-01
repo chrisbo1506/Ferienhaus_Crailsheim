@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'wouter';
 import Contact from '@/components/Contact';
+import DirectContact from '@/components/DirectContact';
 import Words from '@/components/Words';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { heroMotion, useMotion } from '@/lib/motion';
@@ -25,6 +26,9 @@ const ContactPage: React.FC = () => {
           <p data-hero-rest="" className="mt-5 text-lg md:text-xl">
             {de ? 'Senden Sie uns eine Anfrage oder buchen Sie direkt' : 'Send us an inquiry or book directly'}
           </p>
+          <div data-hero-rest="">
+            <DirectContact onDark className="mt-6" />
+          </div>
         </div>
       </div>
       <Contact />

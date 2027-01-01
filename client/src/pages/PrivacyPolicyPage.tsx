@@ -128,7 +128,7 @@ const PrivacyPolicyPage: React.FC = () => {
               <section>
                 <h2 className="text-xl font-semibold mb-3">10. Kontakt über WhatsApp</h2>
                 <p className="mb-3">
-                  Auf unserer Kontaktseite finden Sie einen Link zu WhatsApp. Erst wenn Sie ihn antippen, wird eine Verbindung zu WhatsApp aufgebaut. Anbieter ist die WhatsApp Ireland Limited, ein Unternehmen des Meta-Konzerns. Wenn Sie uns dort schreiben, verarbeiten wir Ihre Telefonnummer, Ihren Profilnamen und den Inhalt Ihrer Nachrichten, um Ihre Anfrage zu beantworten.
+                  Auf unserer Website finden Sie einen Link zu WhatsApp. Erst wenn Sie ihn antippen, wird eine Verbindung zu WhatsApp aufgebaut. Anbieter ist die WhatsApp Ireland Limited, ein Unternehmen des Meta-Konzerns. Wenn Sie uns dort schreiben, verarbeiten wir Ihre Telefonnummer, Ihren Profilnamen und den Inhalt Ihrer Nachrichten, um Ihre Anfrage zu beantworten.
                 </p>
                 <p className="mb-3">
                   Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit es um eine Buchung oder Buchungsanfrage geht, sonst unser berechtigtes Interesse an einer einfachen Kommunikation (Art. 6 Abs. 1 lit. f DSGVO). WhatsApp verarbeitet dabei auch eigene Daten, zum Beispiel wer wann mit wem schreibt, und kann Daten in die USA übermitteln. Darauf haben wir keinen Einfluss. Näheres steht in der <a href="https://www.whatsapp.com/legal/privacy-policy-eea?lang=de_DE" target="_blank" rel="noopener noreferrer">Datenschutzrichtlinie von WhatsApp</a>.
@@ -262,7 +262,7 @@ const PrivacyPolicyPage: React.FC = () => {
               <section>
                 <h2 className="text-xl font-semibold mb-3">10. Contact via WhatsApp</h2>
                 <p className="mb-3">
-                  Our contact page contains a link to WhatsApp. A connection to WhatsApp is only established once you tap it. The provider is WhatsApp Ireland Limited, a company of the Meta group. If you write to us there, we process your phone number, your profile name and the content of your messages in order to answer your inquiry.
+                  Our website contains a link to WhatsApp. A connection to WhatsApp is only established once you tap it. The provider is WhatsApp Ireland Limited, a company of the Meta group. If you write to us there, we process your phone number, your profile name and the content of your messages in order to answer your inquiry.
                 </p>
                 <p className="mb-3">
                   The legal basis is Art. 6 Para. 1 lit. b GDPR where a booking or booking inquiry is concerned, otherwise our legitimate interest in simple communication (Art. 6 Para. 1 lit. f GDPR). WhatsApp also processes data of its own, for example who writes to whom and when, and may transfer data to the USA. We have no influence on this. Details can be found in the <a href="https://www.whatsapp.com/legal/privacy-policy-eea" target="_blank" rel="noopener noreferrer">WhatsApp privacy policy</a>.
