@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 export default {
+  future: { hoverOnlyWhenSupported: true },
   darkMode: ["class"],
   content: ["./client/index.html", "./client/src/**/*.{js,jsx,ts,tsx}"],
   theme: {
@@ -11,6 +12,12 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       colors: {
+        leaf: { DEFAULT: "var(--leaf)", soft: "var(--leaf-soft)" },
+        sun: { DEFAULT: "var(--sun)", deep: "var(--sun-deep)" },
+        wheat: "var(--wheat)",
+        moss: "var(--moss)",
+        sage: { DEFAULT: "var(--sage)", deep: "var(--sage-deep)" },
+        ink: { DEFAULT: "var(--ink)", soft: "var(--ink-soft)" },
         background: "var(--background)",
         foreground: "var(--foreground)",
         card: {

@@ -34,7 +34,7 @@ function App() {
     <LanguageProvider>
       <div className="flex flex-col min-h-screen">
         <Header />
-        <main className="flex-grow">
+        <main id="inhalt" tabIndex={-1} className="flex-grow outline-none">
           <Router />
         </main>
         <Footer />

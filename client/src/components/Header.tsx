@@ -1,295 +1,146 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'wouter';
+import { Globe, Menu, X } from 'lucide-react';
+import Logo from '@/components/Logo';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const Header: React.FC = () => {
-  const { t, switchLanguage, language } = useLanguage();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { switchLanguage, language, t } = useLanguage();
+  const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [location] = useLocation();
-  
-  // Funktion für die Navigation zur Startseite (immer ganz nach oben scrollen)
+  const [location, navigate] = useLocation();
+  const de = language === 'de';
+
+  const closeMenu = () => setMenuOpen(false);
+
+  // Übersicht führt immer ganz nach oben auf die Startseite
   const handleOverviewClick = (e: React.MouseEvent) => {
     e.preventDefault();
-    
+    closeMenu();
     if (location === '/') {
-      // Wenn bereits auf der Startseite, zum Anfang scrollen
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
-      // Bei Navigation von anderen Seiten zur Startseite
-      // Flag setzen, dass kein Auto-Scroll zu anderen Bereichen erfolgen soll
-      sessionStorage.setItem('scrollToTop', 'true');
-      window.location.href = '/';
+      navigate('/');
     }
   };
 
-  // Funktion, um zum Location-Bereich zu scrollen
+  // Lage ist ein Abschnitt der Startseite: von anderen Seiten erst dorthin wechseln, dann scrollen
   const handleLocationClick = (e: React.MouseEvent) => {
     e.preventDefault();
-    
-    // Beim Klick speichern wir immer die aktuelle Spracheinstellung
-    // um sicherzustellen, dass sie bei der Navigation erhalten bleibt
-    
-    // Wenn wir nicht auf der Startseite sind, zuerst dorthin navigieren mit Hash
-    if (location !== '/') {
-      sessionStorage.setItem('scrollToLocation', 'true');
-      // Hier setzen wir kein window.location.href direkt, sondern lassen uns 
-      // zur Startseite umleiten und scrollen dann zum Ankerpunkt
-      window.location.href = '/'; 
-      
-      // Setzen wir ein Flag, dass wir zur Location scrollen wollen, nachdem die Seite geladen ist
-      sessionStorage.setItem('scrollToLocationAfterLoad', 'true');
+    closeMenu();
+    if (location === '/') {
+      document.getElementById('location')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else {
-      // Auf der Startseite direkt zum Ankerpunkt scrollen
-      const locationElement = document.getElementById('location');
-      if (locationElement) {
-        locationElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      sessionStorage.setItem('scrollToLocation', 'true');
+      navigate('/');
     }
   };
 
   useEffect(() => {
-    const handleScroll = () => {
-      const offset = window.scrollY;
-      if (offset > 100) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
-  
-  // Dieser Effekt sorgt dafür, dass nach dem Laden der Seite
-  // geprüft wird, ob zu einer bestimmten Position gescrollt werden soll
+
   useEffect(() => {
-    // Wenn wir auf der Startseite sind
-    if (location === '/') {
-      // Prüfen, ob zur Location-Sektion gescrollt werden soll
-      const shouldScrollToLocation = sessionStorage.getItem('scrollToLocationAfterLoad') === 'true';
-      
-      if (shouldScrollToLocation) {
-        // Kurze Verzögerung, damit die Seite vollständig geladen ist
-        const timer = setTimeout(() => {
-          const locationElement = document.getElementById('location');
-          if (locationElement) {
-            locationElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-          // Flag zurücksetzen
-          sessionStorage.removeItem('scrollToLocationAfterLoad');
-        }, 300);
-        
-        return () => clearTimeout(timer);
-      }
-    }
-  }, [location]);
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false);
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
+
+  const items: { label: string; href: string; active: boolean; onClick: (e: React.MouseEvent) => void }[] = [
+    { label: de ? 'Übersicht' : 'Overview', href: '/', active: location === '/', onClick: handleOverviewClick },
+    { label: de ? 'Wohnung 1' : 'Apartment 1', href: '/wohnung1', active: location === '/wohnung1', onClick: closeMenu },
+    { label: de ? 'Wohnung 2' : 'Apartment 2', href: '/wohnung2', active: location === '/wohnung2', onClick: closeMenu },
+    { label: de ? 'Lage' : 'Location', href: '/#location', active: false, onClick: handleLocationClick },
+    { label: de ? 'Kontakt' : 'Contact', href: '/kontakt', active: location === '/kontakt', onClick: closeMenu },
+  ];
 
   return (
-    <header 
-      className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled ? 'py-2 shadow-md' : 'py-4'
-      }`} 
-      style={{ 
-        backgroundColor: 'var(--cream)', 
-        borderBottom: '1px solid var(--cream-deep)'
-      }}
-    >
-      <div className="container mx-auto px-4 flex flex-wrap items-center justify-between">
-        <div className="flex items-center">
-          <Link to="/" className="flex items-center">
-            <span className="text-2xl font-heading font-bold" style={{ 
-              color: 'var(--navy)',
-              background: 'linear-gradient(to right, var(--navy), var(--ochre))',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent'
-            }}>
-              Ferienhaus Crailsheim
-            </span>
+    <header className="sticky top-0 z-50">
+      <div className={`bar ${scrolled || menuOpen ? 'bar-docked' : ''}`} />
+      <div className="wrap flex h-[var(--head)] items-center pt-2 justify-between gap-4">
+        <Link href="/" onClick={handleOverviewClick} className="shrink-0">
+          <Logo wide className="h-10 w-auto lg:h-12" />
+        </Link>
+
+        <nav className="hidden items-center gap-1 lg:flex" aria-label={de ? 'Hauptnavigation' : 'Main navigation'}>
+          {items.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={item.onClick}
+              aria-current={item.active ? 'page' : undefined}
+              className={`relative whitespace-nowrap px-3 py-2.5 font-medium text-leaf after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:rounded-full after:bg-sun-deep after:transition-transform after:duration-200 hover:after:scale-x-100 xl:px-4 ${
+                item.active ? 'after:scale-x-100' : 'after:scale-x-0'
+              }`}
+            >
+              {item.label}
+            </Link>
+          ))}
+          <button
+            type="button"
+            onClick={switchLanguage}
+            className="ml-1 flex min-h-[44px] items-center gap-2 rounded-xl px-3 font-semibold text-leaf transition-colors hover:bg-sage"
+            title={de ? 'Zur englischen Version wechseln' : 'Switch to German version'}
+          >
+            {de ? 'EN' : 'DE'}
+            <Globe size={17} aria-hidden="true" />
+          </button>
+          <Link href="/kontakt" className="btn btn-leaf ml-2 !hidden whitespace-nowrap xl:!inline-flex !px-5">
+            {t('sendInquiry')}
           </Link>
-        </div>
-        
-        {/* Mobile menu button */}
-        <button 
-          className="md:hidden p-2 rounded-md"
-          style={{ color: "var(--navy)" }}
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle menu"
+        </nav>
+
+        <button
+          type="button"
+          className="round-btn -mr-2 text-leaf lg:hidden"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          aria-label={de ? (menuOpen ? 'Menü schließen' : 'Menü öffnen') : menuOpen ? 'Close menu' : 'Open menu'}
         >
-          {mobileMenuOpen ? (
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          ) : (
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
-          )}
+          {menuOpen ? <X size={26} aria-hidden="true" /> : <Menu size={26} aria-hidden="true" />}
         </button>
-        
-        {/* Desktop navigation */}
-        <nav className="hidden md:flex items-center">
-          <ul className="flex space-x-8">
+      </div>
+
+      {menuOpen && (
+        <nav
+          id="mobile-menu"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--head))] overflow-y-auto bg-leaf text-white animate-in fade-in slide-in-from-top-2 duration-200 lg:hidden"
+          aria-label={de ? 'Hauptnavigation' : 'Main navigation'}
+        >
+          <ul className="wrap py-3">
+            {items.map((item) => (
+              <li key={item.href} className="border-b border-white/20">
+                <Link
+                  href={item.href}
+                  onClick={item.onClick}
+                  aria-current={item.active ? 'page' : undefined}
+                  className={`block py-4 text-xl font-semibold ${item.active ? 'underline decoration-2 underline-offset-8' : ''}`}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
             <li>
-              <a 
-                href="/" 
-                onClick={handleOverviewClick}
-                className="font-medium hover:text-primary transition duration-200 relative py-2 group" 
-                style={{ color: 'var(--navy)' }}
-              >
-                {language === 'de' ? 'Übersicht' : 'Overview'}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" style={{ backgroundColor: 'var(--navy)' }}></span>
-              </a>
-            </li>
-            <li>
-              <Link 
-                to="/wohnung1" 
-                className="font-medium hover:text-primary transition duration-200 relative py-2 group" 
-                style={{ color: 'var(--navy)' }}
-              >
-                {language === 'de' ? 'Wohnung 1' : 'Apartment 1'}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" style={{ backgroundColor: 'var(--navy)' }}></span>
-              </Link>
-            </li>
-            <li>
-              <Link 
-                to="/wohnung2" 
-                className="font-medium hover:text-primary transition duration-200 relative py-2 group" 
-                style={{ color: 'var(--navy)' }}
-              >
-                {language === 'de' ? 'Wohnung 2' : 'Apartment 2'}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" style={{ backgroundColor: 'var(--navy)' }}></span>
-              </Link>
-            </li>
-            <li>
-              <a 
-                href="#location" 
-                onClick={handleLocationClick}
-                className="font-medium hover:text-primary transition duration-200 relative py-2 group" 
-                style={{ color: 'var(--navy)' }}
-              >
-                {language === 'de' ? 'Lage' : 'Location'}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" style={{ backgroundColor: 'var(--navy)' }}></span>
-              </a>
-            </li>
-            <li>
-              <Link 
-                to="/kontakt#top" 
-                className="font-medium hover:text-primary transition duration-200 relative py-2 group" 
-                style={{ color: 'var(--navy)' }}
-              >
-                {language === 'de' ? 'Kontakt' : 'Contact'}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" style={{ backgroundColor: 'var(--navy)' }}></span>
-              </Link>
-            </li>
-            <li>
-              <button 
-                onClick={switchLanguage} 
-                className="flex items-center font-medium transition-colors px-3 py-1 rounded-md border hover:bg-gray-100"
-                style={{ 
-                  borderColor: 'var(--navy)',
-                  color: 'var(--navy)'
+              <button
+                type="button"
+                onClick={() => {
+                  switchLanguage();
+                  closeMenu();
                 }}
-                title={language === 'de' ? 'Zur englischen Version wechseln' : 'Switch to German version'}
+                className="flex w-full items-center gap-3 py-4 text-left text-lg font-medium"
               >
-                <span className="mr-1">{language === 'de' ? 'EN' : 'DE'}</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="10"/>
-                  <line x1="2" x2="22" y1="12" y2="12"/>
-                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-                </svg>
+                <Globe size={20} aria-hidden="true" />
+                {de ? 'Englische Version' : 'German Version'}
               </button>
             </li>
           </ul>
         </nav>
-
-        {/* Mobile navigation */}
-        {mobileMenuOpen && (
-          <div className="md:hidden w-full mt-4 bg-white rounded-lg shadow-lg absolute top-full left-0 right-0 border-t p-4" style={{ borderColor: 'var(--cream-deep)' }}>
-            <ul className="flex flex-col space-y-3">
-              <li>
-                <a 
-                  href="/"
-                  onClick={(e) => {
-                    handleOverviewClick(e);
-                    setMobileMenuOpen(false);
-                  }} 
-                  className="block py-2 px-4 font-medium hover:bg-gray-50 rounded-md transition" 
-                  style={{ color: 'var(--navy)' }}
-                >
-                  {language === 'de' ? 'Übersicht' : 'Overview'}
-                </a>
-              </li>
-              <li>
-                <Link 
-                  to="/wohnung1" 
-                  onClick={() => setMobileMenuOpen(false)} 
-                  className="block py-2 px-4 font-medium hover:bg-gray-50 rounded-md transition" 
-                  style={{ color: 'var(--navy)' }}
-                >
-                  {language === 'de' ? 'Wohnung 1' : 'Apartment 1'}
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  to="/wohnung2" 
-                  onClick={() => setMobileMenuOpen(false)} 
-                  className="block py-2 px-4 font-medium hover:bg-gray-50 rounded-md transition" 
-                  style={{ color: 'var(--navy)' }}
-                >
-                  {language === 'de' ? 'Wohnung 2' : 'Apartment 2'}
-                </Link>
-              </li>
-              <li>
-                <a 
-                  href="#location" 
-                  onClick={(e) => {
-                    handleLocationClick(e);
-                    setMobileMenuOpen(false);
-                  }} 
-                  className="block py-2 px-4 font-medium hover:bg-gray-50 rounded-md transition" 
-                  style={{ color: 'var(--navy)' }}
-                >
-                  {language === 'de' ? 'Lage' : 'Location'}
-                </a>
-              </li>
-              <li>
-                <Link 
-                  to="/kontakt#top" 
-                  onClick={() => setMobileMenuOpen(false)} 
-                  className="block py-2 px-4 font-medium hover:bg-gray-50 rounded-md transition" 
-                  style={{ color: 'var(--navy)' }}
-                >
-                  {language === 'de' ? 'Kontakt' : 'Contact'}
-                </Link>
-              </li>
-              <li className="pt-2 border-t" style={{ borderColor: 'var(--cream-deep)' }}>
-                <button 
-                  onClick={() => {
-                    switchLanguage();
-                    setMobileMenuOpen(false);
-                  }} 
-                  className="flex items-center py-2 px-4 font-medium w-full text-left rounded-md hover:bg-gray-50 transition"
-                  style={{ color: "var(--navy)" }}
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2">
-                    <circle cx="12" cy="12" r="10"/>
-                    <line x1="2" x2="22" y1="12" y2="12"/>
-                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-                  </svg>
-                  {language === 'de' ? 'Englische Version' : 'German Version'}
-                </button>
-              </li>
-            </ul>
-          </div>
-        )}
-      </div>
+      )}
     </header>
   );
 };

@@ -1,194 +1,47 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'wouter';
 import ApartmentOne from '@/components/ApartmentOne';
+import { ApartmentHead } from '@/components/apartment/parts';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const ApartmentOnePage: React.FC = () => {
   const { language } = useLanguage();
   const [location] = useLocation();
-  
-  useEffect(() => {
-    // Scroll to top when component mounts or location changes
-    window.scrollTo(0, 0);
-  }, [location]);
-  
-  return (
-    <div className="pb-16">
-      {/* Hero section with enhanced styling */}
-      <div className="py-20 bg-gradient-to-b from-[var(--cream-deep)] to-[var(--cream)] relative overflow-hidden">
-        {/* Decorative elements */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 left-0 w-64 h-64 bg-[var(--ochre-dark)] rounded-full -translate-x-1/2 -translate-y-1/2 blur-3xl"></div>
-          <div className="absolute bottom-0 right-0 w-64 h-64 bg-[var(--ochre-dark)] rounded-full translate-x-1/2 translate-y-1/2 blur-3xl"></div>
-        </div>
-        
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center max-w-4xl mx-auto">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 tracking-tight" 
-                style={{ 
-                  color: 'var(--navy)',
-                  textShadow: '0px 1px 1px rgba(255, 255, 255, 0.5)'
-                }}>
-              {language === 'de' ? 'Wohnung 1' : 'Apartment 1'}
-            </h1>
-            <div className="w-24 h-1 bg-[var(--ochre-dark)] mx-auto mb-6 rounded-full"></div>
-            <p className="text-xl md:text-2xl max-w-3xl mx-auto leading-relaxed" 
-               style={{ color: 'var(--navy)' }}>
-              {language === 'de' 
-                ? 'Voll ausgestattete 4-Zimmer-Wohnung im EG – ideal für Geschäftsreisende und Feriengäste' 
-                : 'Fully equipped 4-room apartment on the ground floor - ideal for business travelers and vacationers'}
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center items-center gap-3">
-              <div className="flex items-center text-[var(--navy)] bg-white bg-opacity-60 px-4 py-2 rounded-full shadow-sm">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2">
-                  <path d="M2 9V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" />
-                  <path d="M2 13v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z" />
-                  <path d="M2 9h20" />
-                </svg>
-                <span className="font-medium">{language === 'de' ? '3 Schlafzimmer' : '3 Bedrooms'}</span>
-              </div>
-              
-              <div className="flex items-center text-[var(--navy)] bg-white bg-opacity-60 px-4 py-2 rounded-full shadow-sm">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2">
-                  <path d="M3 12h4c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2H3c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2z" />
-                  <path d="M21 12h-4c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h4c1.1 0 2 .9 2 2v6c0 1.1-.9 2-2 2z" />
-                  <path d="M19 22v-6a4 4 0 0 0-4-4h-6a4 4 0 0 0-4 4v6" />
-                  <path d="M7 10v1" />
-                  <path d="M17 10v1" />
-                </svg>
-                <span className="font-medium">1 {language === 'de' ? 'Bad' : 'Bath'}</span>
-              </div>
-              
-              <div className="flex items-center text-[var(--navy)] bg-white bg-opacity-60 px-4 py-2 rounded-full shadow-sm">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2">
-                  <path d="M8 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6c0-1.1.9-2 2-2Z" />
-                  <path d="M8 10h12" />
-                  <path d="M12 4v16" />
-                </svg>
-                <span className="font-medium">1 {language === 'de' ? 'Separates WC' : 'Separate Toilet'}</span>
-              </div>
-              
-              <div className="flex items-center text-[var(--navy)] bg-white bg-opacity-60 px-4 py-2 rounded-full shadow-sm">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2">
-                  <path d="M19 9h-5a2 2 0 0 0-2 2v2c0 1.1.9 2 2 2h5" />
-                  <rect width="19" height="12" x="3" y="8" rx="2" />
-                  <path d="M12 8v12" />
-                  <path d="M3 14h12" />
-                </svg>
-                <span className="font-medium">{language === 'de' ? 'Küche mit Essbereich' : 'Kitchen with dining area'}</span>
-              </div>
-              
-              <div className="flex items-center text-[var(--navy)] bg-white bg-opacity-60 px-4 py-2 rounded-full shadow-sm">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2">
-                  <rect width="18" height="12" x="3" y="7" rx="2" />
-                  <path d="M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2" />
-                  <path d="M12 12v3" />
-                  <path d="M8 12h8" />
-                </svg>
-                <span className="font-medium">1 {language === 'de' ? 'Wohnzimmer' : 'Living room'}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      {/* Navigation buttons */}
-      <div className="bg-white py-2 sticky top-[52px] z-40 shadow-sm border-b border-gray-100">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-wrap justify-center md:justify-between items-center gap-2">
-            <div className="flex flex-wrap justify-center items-center gap-2 md:gap-3">
-              <a 
-                href="#checkin" 
-                className="px-3 py-1 rounded-full transition-all text-xs md:text-sm font-medium"
-                style={{ 
-                  backgroundColor: 'var(--cream)', 
-                  color: 'var(--text-muted)',
-                  border: '1px solid var(--cream-deep)',
-                  boxShadow: '0px 1px 2px rgba(0, 0, 0, 0.05)'
-                }}
-              >
-                {language === 'de' ? 'Check-In' : 'Check-In'}
-              </a>
-              <a 
-                href="#bedrooms" 
-                className="px-3 py-1 rounded-full transition-all text-xs md:text-sm font-medium"
-                style={{ 
-                  backgroundColor: 'var(--cream)', 
-                  color: 'var(--text-muted)',
-                  border: '1px solid var(--cream-deep)',
-                  boxShadow: '0px 1px 2px rgba(0, 0, 0, 0.05)'
-                }}
-              >
-                {language === 'de' ? 'Schlafzimmer' : 'Bedrooms'}
-              </a>
-              <a 
-                href="#kitchen" 
-                className="px-3 py-1 rounded-full transition-all text-xs md:text-sm font-medium"
-                style={{ 
-                  backgroundColor: 'var(--cream)', 
-                  color: 'var(--text-muted)',
-                  border: '1px solid var(--cream-deep)',
-                  boxShadow: '0px 1px 2px rgba(0, 0, 0, 0.05)'
-                }}
-              >
-                {language === 'de' ? 'Küche' : 'Kitchen'}
-              </a>
-              <a 
-                href="#livingroom" 
-                className="px-3 py-1 rounded-full transition-all text-xs md:text-sm font-medium"
-                style={{ 
-                  backgroundColor: 'var(--cream)', 
-                  color: 'var(--text-muted)',
-                  border: '1px solid var(--cream-deep)',
-                  boxShadow: '0px 1px 2px rgba(0, 0, 0, 0.05)'
-                }}
-              >
-                {language === 'de' ? 'Wohnzimmer' : 'Living Room'}
-              </a>
-              <a 
-                href="#bathroom" 
-                className="px-3 py-1 rounded-full transition-all text-xs md:text-sm font-medium"
-                style={{ 
-                  backgroundColor: 'var(--cream)', 
-                  color: 'var(--text-muted)',
-                  border: '1px solid var(--cream-deep)',
-                  boxShadow: '0px 1px 2px rgba(0, 0, 0, 0.05)'
-                }}
-              >
-                {language === 'de' ? 'Bad & WC' : 'Bath & WC'}
-              </a>
-            </div>
-            <div className="flex flex-wrap justify-center items-center gap-2 md:gap-3 mt-2 md:mt-0">
-              <a 
-                href="#prices" 
-                className="px-3 py-1 rounded-full transition-all text-xs md:text-sm font-medium"
-                style={{ 
-                  backgroundColor: 'var(--navy)', 
-                  color: 'white',
-                  boxShadow: '0px 1px 3px rgba(0, 0, 0, 0.1)'
-                }}
-              >
-                {language === 'de' ? 'Preise' : 'Prices'}
-              </a>
-              <a 
-                href="#availability" 
-                className="px-3 py-1 rounded-full transition-all text-xs md:text-sm font-medium"
-                style={{ 
-                  backgroundColor: 'var(--navy)', 
-                  color: 'white',
-                  boxShadow: '0px 1px 3px rgba(0, 0, 0, 0.1)'
-                }}
-              >
-                {language === 'de' ? 'Verfügbarkeit' : 'Availability'}
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
+  const de = language === 'de';
 
-      {/* Content section */}
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [location]);
+
+  return (
+    <>
+      <ApartmentHead
+        title={de ? 'Wohnung 1' : 'Apartment 1'}
+        text={
+          de
+            ? 'Voll ausgestattete 4-Zimmer-Wohnung im EG – ideal für Geschäftsreisende und Feriengäste'
+            : 'Fully equipped 4-room apartment on the ground floor - ideal for business travelers and vacationers'
+        }
+        facts={[
+          de ? '3 Schlafzimmer' : '3 Bedrooms',
+          de ? '1 Bad' : '1 Bath',
+          de ? '1 Separates WC' : '1 Separate Toilet',
+          de ? 'Küche mit Essbereich' : 'Kitchen with dining area',
+          de ? '1 Wohnzimmer' : '1 Living room',
+        ]}
+        photo="w1-wohnzimmer-4"
+        photoAlt={de ? 'Wohnzimmer von Wohnung 1' : 'Living room of apartment 1'}
+        photoPosition="22% 60%"
+        rooms={[
+          ['checkin', 'Check-In'],
+          ['bedrooms', de ? 'Schlafzimmer' : 'Bedrooms'],
+          ['kitchen', de ? 'Küche' : 'Kitchen'],
+          ['livingroom', de ? 'Wohnzimmer' : 'Living Room'],
+          ['bathroom', de ? 'Bad & WC' : 'Bath & WC'],
+        ]}
+      />
       <ApartmentOne />
-    </div>
+    </>
   );
 };
 

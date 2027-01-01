@@ -1,78 +1,64 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
+import { X } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { photoUrl, PhotoId } from '@/lib/photos';
 
 interface ImageModalProps {
   isOpen: boolean;
   onClose: () => void;
-  imageSrc: string;
+  imageSrc: PhotoId;
   imageAlt: string;
 }
 
 const ImageModal: React.FC<ImageModalProps> = ({ isOpen, onClose, imageSrc, imageAlt }) => {
-  const [isAnimating, setIsAnimating] = useState(false);
+  const { language } = useLanguage();
+  const closeButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (isOpen) {
-      setIsAnimating(true);
-    } else {
-      const timer = setTimeout(() => {
-        setIsAnimating(false);
-      }, 300);
-      return () => clearTimeout(timer);
-    }
-  }, [isOpen]);
-
-  useEffect(() => {
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose();
-      }
+    if (!isOpen) return;
+    const opener = document.activeElement as HTMLElement | null;
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+      // Der Schließen-Knopf ist das einzige Bedienelement im Dialog
+      if (event.key === 'Tab') event.preventDefault();
     };
-
-    if (isOpen) {
-      document.addEventListener('keydown', handleEscape);
-      document.body.style.overflow = 'hidden';
-    }
+    document.addEventListener('keydown', handleKey);
+    document.body.style.overflow = 'hidden';
+    closeButton.current?.focus({ preventScroll: true });
 
     return () => {
-      document.removeEventListener('keydown', handleEscape);
-      document.body.style.overflow = 'auto';
+      document.removeEventListener('keydown', handleKey);
+      document.body.style.overflow = '';
+      opener?.focus({ preventScroll: true });
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen && !isAnimating) return null;
+  if (!isOpen) return null;
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-80 transition-opacity duration-300 ${
-        isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
-      }`}
+      role="dialog"
+      aria-modal="true"
+      aria-label={imageAlt}
+      className="fixed inset-0 z-[90] flex flex-col items-center justify-center gap-3 bg-[#0f2118]/95 p-4 animate-in fade-in duration-200"
       onClick={onClose}
     >
-      <div className="relative max-w-7xl max-h-[90vh] mx-auto p-4">
-        <button
-          className="absolute top-2 right-2 bg-white bg-opacity-75 rounded-full p-2 hover:bg-opacity-100 transition-all z-10"
-          onClick={(e) => {
-            e.stopPropagation();
-            onClose();
-          }}
-          aria-label="Schließen"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-        <div
-          className="overflow-hidden rounded-lg"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <img
-            src={imageSrc}
-            alt={imageAlt}
-            className="max-h-[85vh] max-w-full object-contain"
-            style={{ margin: '0 auto' }}
-          />
-        </div>
-      </div>
+      <button
+        ref={closeButton}
+        type="button"
+        className="round-btn absolute right-4 top-4 bg-white text-leaf hover:bg-sage"
+        onClick={onClose}
+        aria-label={language === 'de' ? 'Schließen' : 'Close'}
+      >
+        <X size={22} aria-hidden="true" />
+      </button>
+      <img
+        src={photoUrl(imageSrc, 1600)}
+        alt={imageAlt}
+        className="max-h-[82vh] max-w-full rounded-lg object-contain"
+        onClick={(e) => e.stopPropagation()}
+      />
+      <p className="text-white">{imageAlt}</p>
     </div>
   );
 };

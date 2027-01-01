@@ -1,31 +1,30 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'wouter';
 import Contact from '@/components/Contact';
+import Words from '@/components/Words';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { heroMotion, useMotion } from '@/lib/motion';
 
 const ContactPage: React.FC = () => {
   const { language } = useLanguage();
   const [location] = useLocation();
-  
+  const de = language === 'de';
+  const ref = useMotion<HTMLDivElement>(heroMotion);
+
   useEffect(() => {
-    // Scroll to top when component mounts or location changes
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [location]);
-  
+
   return (
-    <div className="pb-16" id="top">
-      <div className="py-16 bg-gradient-to-b from-[var(--cream-deep)] to-[var(--cream)]">
-        <div className="container mx-auto px-4">
-          <div className="text-center">
-            <h1 className="gradient-heading text-4xl md:text-5xl font-bold mb-4">
-              {language === 'de' ? 'Kontakt & Buchung' : 'Contact & Booking'}
-            </h1>
-            <p className="text-xl max-w-3xl mx-auto" style={{ color: 'var(--navy)' }}>
-              {language === 'de' 
-                ? 'Senden Sie uns eine Anfrage oder buchen Sie direkt' 
-                : 'Send us an inquiry or book directly'}
-            </p>
-          </div>
+    <div id="top">
+      <div ref={ref} className="-mt-[var(--head)] bg-leaf text-white">
+        <div className="wrap pb-36 pt-[calc(var(--head)+3rem)] md:pb-44 md:pt-[calc(var(--head)+5rem)]">
+          <h1 className="text-[clamp(2.5rem,1.6rem+3.4vw,5rem)] leading-none text-white">
+            <Words text={de ? 'Kontakt & Buchung' : 'Contact & Booking'} />
+          </h1>
+          <p data-hero-rest="" className="mt-5 text-lg md:text-xl">
+            {de ? 'Senden Sie uns eine Anfrage oder buchen Sie direkt' : 'Send us an inquiry or book directly'}
+          </p>
         </div>
       </div>
       <Contact />
