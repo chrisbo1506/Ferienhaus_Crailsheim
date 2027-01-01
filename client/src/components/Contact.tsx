@@ -1,4 +1,6 @@
 import React, { useState, useRef, FormEvent } from 'react';
+import { Phone } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
 import { suggestMessage } from '@/lib/inquiry';
@@ -264,6 +266,17 @@ const Contact: React.FC = () => {
           <div>
             <h2 className="text-leaf text-[clamp(1.7rem,1rem+2vw,2.75rem)]">{t('contactBooking')}</h2>
             <p className="mt-4 text-lg text-ink-soft">{t('contactText')}</p>
+            <p className="mt-8 font-semibold">{language === 'de' ? 'Lieber direkt sprechen oder schreiben?' : 'Prefer to call or message us?'}</p>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <a href="tel:+4917670161454" className="btn btn-line whitespace-nowrap !px-5 text-leaf">
+                <Phone size={18} aria-hidden="true" className="shrink-0" />
+                +49 176 70161454
+              </a>
+              <a href="https://wa.me/4917670161454" target="_blank" rel="noopener noreferrer" className="btn btn-leaf whitespace-nowrap !px-5">
+                <FaWhatsapp size={20} aria-hidden="true" className="shrink-0" />
+                {language === 'de' ? 'WhatsApp öffnen' : 'Open WhatsApp'}
+              </a>
+            </div>
           </div>
 
           <div>

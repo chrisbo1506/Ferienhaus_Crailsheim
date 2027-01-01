@@ -57,22 +57,27 @@ const Hero: React.FC = () => {
         <div className="stage-shade" />
       </div>
 
-      <div data-copy="" className="wrap relative isolate -mt-5 pb-[clamp(1.25rem,4svh,2.5rem)] md:pb-12 lg:mt-0">
+      <div data-copy="" className="wrap relative isolate [--lap:max(2rem,calc(16svh-2.4rem))] mt-[calc(var(--lap)*-1)] pb-[clamp(1.25rem,4svh,2.5rem)] md:pb-12 lg:mt-0">
+        {/* Am Handy ragt die Überschrift in den Hof. Die Abdunklung beginnt knapp darüber, damit Eingang und Garten hell bleiben. */}
+        <div
+          aria-hidden="true"
+          className="absolute -top-9 left-1/2 -z-10 h-[calc(var(--lap)+2.25rem)] w-screen -translate-x-1/2 bg-[linear-gradient(to_bottom,transparent,rgb(29_59_44/0.6)_2.25rem,rgb(29_59_44/0.8)_65%,var(--leaf))] lg:hidden"
+        />
         {/* Abdunklung wächst mit dem Text, damit er auf jeder Bildschirmhöhe lesbar bleibt */}
         <div
           aria-hidden="true"
           className="absolute bottom-0 left-1/2 -z-10 hidden w-screen -translate-x-1/2 bg-[linear-gradient(to_top,rgb(29_59_44/0.8)_50%,rgb(29_59_44/0.62)_75%,transparent)] lg:-top-28 lg:block"
         />
-        <h1 className="text-[min(7.1vw,3.5rem)] lg:text-[min(4.9vw,4.7rem)] leading-[1.04] tracking-[-0.015em]">
+        <h1 className="text-[min(7.1vw,3.5rem)] leading-[1.12] lg:text-[min(4.9vw,4.7rem)] lg:leading-[1.04] tracking-[-0.015em]">
           <Words text={t('welcome')} />
         </h1>
-        <div className="mt-[clamp(0.8rem,2.2svh,1.5rem)] flex flex-col justify-between gap-[clamp(1rem,2.6svh,1.75rem)] md:mt-6 md:gap-6 xl:flex-row xl:items-end">
+        <div className="mt-[clamp(0.9rem,3.4svh,1.75rem)] flex flex-col justify-between gap-[clamp(1.1rem,4svh,2.25rem)] lg:mt-6 lg:gap-6 xl:flex-row xl:items-end">
           <div>
             <p data-rest="" className="inline-flex items-baseline gap-2.5 rounded-full bg-leaf-soft px-3.5 py-1 text-[0.95rem] font-semibold md:px-5 md:py-2 md:text-lg">
               <span className="whitespace-nowrap font-['Young_Serif',serif] text-lg font-normal text-sun md:text-2xl">{de ? '10 % Rabatt' : '10% off'}</span>
               {de ? 'ab 4 Wochen' : 'from 4 weeks'}
             </p>
-            <p data-rest="" className="mt-[clamp(0.6rem,1.6svh,1rem)] font-semibold text-sun md:mt-4 md:text-2xl">
+            <p data-rest="" className="mt-[clamp(0.7rem,2.7svh,1.4rem)] whitespace-nowrap text-[min(1.125rem,4.7vw)] font-semibold text-sun md:text-2xl lg:mt-4">
               {de ? 'Ankommen. Wohlfühlen. Zuhause sein.' : 'Arrive. Unwind. Feel at home.'}
             </p>
           </div>
