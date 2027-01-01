@@ -2,10 +2,9 @@ import React, { useEffect } from 'react';
 import Hero from '@/components/Hero';
 import Location from '@/components/Location';
 import Reviews from '@/components/Reviews';
-import Chapters from '@/components/home/Chapters';
+import Apartments from '@/components/home/Apartments';
 import Invitation from '@/components/home/Invitation';
 import TerraceScene from '@/components/home/TerraceScene';
-import Welcome from '@/components/home/Welcome';
 
 const Home: React.FC = () => {
   useEffect(() => {
@@ -27,8 +26,7 @@ const Home: React.FC = () => {
   return (
     <>
       <Hero />
-      <Welcome />
-      <Chapters />
+      <Apartments />
       <TerraceScene />
       <Location />
       <Reviews />

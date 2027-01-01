@@ -19,7 +19,7 @@ const Contact: React.FC = () => {
   const { t } = useLanguage();
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
-  
+
   const [formData, setFormData] = useState<FormData>({
     apartment: 'wohnung1',
     name: '',
@@ -29,23 +29,23 @@ const Contact: React.FC = () => {
     arrival: '',
     departure: '',
     message: '',
-    privacy: false
+    privacy: false,
   });
 
   const [formErrors, setFormErrors] = useState<Partial<Record<keyof FormData, string>>>({});
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value, type } = e.target;
-    
+
     if (type === 'checkbox') {
       setFormData({
         ...formData,
-        [name]: (e.target as HTMLInputElement).checked
+        [name]: (e.target as HTMLInputElement).checked,
       });
     } else {
       setFormData({
         ...formData,
-        [name]: value
+        [name]: value,
       });
     }
   };
@@ -80,10 +80,10 @@ const Contact: React.FC = () => {
       // Überprüfe, ob das Anreisedatum in der Vergangenheit liegt
       const today = new Date();
       today.setHours(0, 0, 0, 0); // Setze Zeit auf 00:00:00 für einen fairen Vergleich
-      
+
       const arrivalDate = new Date(formData.arrival);
       arrivalDate.setHours(0, 0, 0, 0);
-      
+
       if (arrivalDate < today) {
         errors.arrival = t('pastDateSelected');
         isValid = false;
@@ -99,27 +99,27 @@ const Contact: React.FC = () => {
     if (formData.arrival && formData.departure) {
       const arrivalDate = new Date(formData.arrival);
       const departureDate = new Date(formData.departure);
-      
+
       if (departureDate <= arrivalDate) {
         errors.departure = t('dateAfterArrival');
         isValid = false;
       }
-      
+
       // Validate minimum stay (2 nights)
       const diffTime = Math.abs(departureDate.getTime() - arrivalDate.getTime());
       const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-      
+
       if (diffDays < 2) {
         errors.departure = t('minStayRequired');
         isValid = false;
       }
-      
+
       // Überprüfe, ob das Abreisedatum in der Vergangenheit liegt
       const today = new Date();
       today.setHours(0, 0, 0, 0); // Setze Zeit auf 00:00:00 für einen fairen Vergleich
-      
+
       departureDate.setHours(0, 0, 0, 0);
-      
+
       if (departureDate < today) {
         errors.departure = t('pastDateSelected');
         isValid = false;
@@ -139,40 +139,39 @@ const Contact: React.FC = () => {
 
   // Prüft, ob die Website auf einer Produktionsumgebung (z.B. Render) läuft
   const isProduction = () => {
-    return window.location.hostname !== 'localhost' && 
-           !window.location.hostname.includes('replit.dev');
+    return window.location.hostname !== 'localhost' && !window.location.hostname.includes('replit.dev');
   };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    
+
     if (validateForm()) {
       setIsSubmitting(true);
-      
+
       try {
         if (isProduction()) {
           // Im Produktionsmodus: Formular direkt an Formspree senden
           const formspreeEndpoint = 'https://formspree.io/f/xzzrzepk'; // Ersetze DEINE_FORMSPREE_ID durch deine eigene ID
-          
+
           const formData = new FormData(formRef.current as HTMLFormElement);
-          
+
           const response = await fetch(formspreeEndpoint, {
             method: 'POST',
             body: formData,
             headers: {
-              'Accept': 'application/json'
-            }
+              Accept: 'application/json',
+            },
           });
-          
+
           const data = await response.json();
-          
+
           if (response.ok) {
             // Erfolgreiche Übermittlung via Formspree
             toast({
               title: t('inquirySent'),
               description: t('emailConfirmation'),
             });
-            
+
             // Formular zurücksetzen
             if (formRef.current) {
               formRef.current.reset();
@@ -185,7 +184,7 @@ const Contact: React.FC = () => {
                 arrival: '',
                 departure: '',
                 message: '',
-                privacy: false
+                privacy: false,
               });
             }
           } else {
@@ -193,22 +192,22 @@ const Contact: React.FC = () => {
             toast({
               title: t('errorOccurred'),
               description: data.error || t('pleaseTryAgain'),
-              variant: 'destructive'
+              variant: 'destructive',
             });
           }
         } else {
           // In der Entwicklungsumgebung: Lokalen API-Endpunkt verwenden
           const response = await apiRequest('POST', '/api/contact', formData);
-          
+
           const data = await response.json();
-          
+
           if (data.success) {
             // Erfolgreiche Übermittlung über lokale API
             toast({
               title: t('inquirySent'),
               description: t('emailConfirmation'),
             });
-            
+
             // Formular zurücksetzen
             if (formRef.current) {
               formRef.current.reset();
@@ -221,7 +220,7 @@ const Contact: React.FC = () => {
                 arrival: '',
                 departure: '',
                 message: '',
-                privacy: false
+                privacy: false,
               });
             }
           } else {
@@ -229,7 +228,7 @@ const Contact: React.FC = () => {
             toast({
               title: t('errorOccurred'),
               description: data.message || t('pleaseTryAgain'),
-              variant: 'destructive'
+              variant: 'destructive',
             });
           }
         }
@@ -238,7 +237,7 @@ const Contact: React.FC = () => {
         toast({
           title: t('errorOccurred'),
           description: t('connectionError'),
-          variant: 'destructive'
+          variant: 'destructive',
         });
       } finally {
         setIsSubmitting(false);
@@ -249,177 +248,193 @@ const Contact: React.FC = () => {
       toast({
         title: t('validationError'),
         description: firstError,
-        variant: 'destructive'
+        variant: 'destructive',
       });
     }
   };
 
   return (
     <section id="kontakt" className="bg-white">
-      <div className="wrap band grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
-        <div>
-          <h2 className="text-[clamp(1.7rem,1rem+2vw,2.75rem)]">{t('contactBooking')}</h2>
-          <p className="mt-4 text-lg text-ink-soft">{t('contactText')}</p>
-        </div>
+      <div className="wrap pb-16 md:pb-28">
+        <div className="card relative -mt-24 grid gap-10 p-6 md:-mt-28 md:p-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
+          <div>
+            <h2 className="text-navy text-[clamp(1.7rem,1rem+2vw,2.75rem)]">{t('contactBooking')}</h2>
+            <p className="mt-4 text-lg text-ink-soft">{t('contactText')}</p>
+          </div>
 
-        <div>
-          <form ref={formRef} onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-6">
-            {/* Verstecktes Feld für Formspree, das die Ziel-E-Mail-Adresse festlegt */}
-            <input type="hidden" name="_replyto" value="fewo.rossfeld@gmail.com" />
-            
-            {/* Verstecktes Feld für Formspree, das die E-Mail-Betreffzeile festlegt */}
-            <input type="hidden" name="_subject" value="Neue Anfrage vom Ferienhaus Crailsheim-Roßfeld" />
-            
-            <div className="md:col-span-2">
-              <label htmlFor="apartment" className="mb-2 block font-semibold">{t('apartmentSelect')}</label>
-              <select 
-                id="apartment" 
-                name="apartment" 
-                value={formData.apartment}
-                onChange={handleChange}
-                className="field"
-              >
-                <option value="wohnung1">{t('apartment1')}</option>
-                <option value="wohnung2">{t('apartment2')} ({t('comingSoon')})</option>
-              </select>
-            </div>
-            
-            <div>
-              <label htmlFor="name" className="mb-2 block font-semibold">
-                {t('name')}{t('required')}
-              </label>
-              <input 
-                type="text" 
-                id="name" 
-                name="name" 
-                value={formData.name}
-                onChange={handleChange}
-                required 
-                className={`field ${formErrors.name ? 'field-error' : ''}`}
-              />
-              {formErrors.name && <p className="mt-1.5 text-base text-[#b3261e]">{formErrors.name}</p>}
-            </div>
-            
-            <div>
-              <label htmlFor="email" className="mb-2 block font-semibold">
-                {t('email')}{t('required')}
-              </label>
-              <input 
-                type="email" 
-                id="email" 
-                name="email" 
-                value={formData.email}
-                onChange={handleChange}
-                required 
-                className={`field ${formErrors.email ? 'field-error' : ''}`}
-              />
-              {formErrors.email && <p className="mt-1.5 text-base text-[#b3261e]">{formErrors.email}</p>}
-            </div>
-            
-            <div>
-              <label htmlFor="phone" className="mb-2 block font-semibold">{t('phone')} ({t('optional')})</label>
-              <input 
-                type="tel" 
-                id="phone" 
-                name="phone" 
-                value={formData.phone}
-                onChange={handleChange}
-                className="field"
-              />
-            </div>
-            
-            <div>
-              <label htmlFor="persons" className="mb-2 block font-semibold">
-                {t('numPersons')}{t('required')}
-              </label>
-              <input 
-                type="number" 
-                id="persons" 
-                name="persons" 
-                min="1" 
-                max="6" 
-                value={formData.persons}
-                onChange={handleChange}
-                required 
-                className={`field ${formErrors.persons ? 'field-error' : ''}`}
-              />
-              <p className="mt-1.5 text-base text-ink-soft">{t('maxPersons')}</p>
-              {formErrors.persons && <p className="mt-1.5 text-base text-[#b3261e]">{formErrors.persons}</p>}
-            </div>
-            
-            <div>
-              <label htmlFor="arrival" className="mb-2 block font-semibold">
-                {t('arrivalDate')}{t('required')}
-              </label>
-              <input 
-                type="date" 
-                id="arrival" 
-                name="arrival" 
-                value={formData.arrival}
-                onChange={handleChange}
-                required 
-                className={`field ${formErrors.arrival ? 'field-error' : ''}`}
-              />
-              {formErrors.arrival && <p className="mt-1.5 text-base text-[#b3261e]">{formErrors.arrival}</p>}
-            </div>
-            
-            <div>
-              <label htmlFor="departure" className="mb-2 block font-semibold">
-                {t('departureDate')}{t('required')}
-              </label>
-              <input 
-                type="date" 
-                id="departure" 
-                name="departure" 
-                value={formData.departure}
-                onChange={handleChange}
-                required 
-                className={`field ${formErrors.departure ? 'field-error' : ''}`}
-              />
-              <p className="mt-1.5 text-base text-ink-soft">{t('minNights')}</p>
-              {formErrors.departure && <p className="mt-1.5 text-base text-[#b3261e]">{formErrors.departure}</p>}
-            </div>
-            
-            <div className="md:col-span-2">
-              <label htmlFor="message" className="mb-2 block font-semibold">{t('message')}</label>
-              <textarea 
-                id="message" 
-                name="message" 
-                rows={4} 
-                value={formData.message}
-                onChange={handleChange}
-                className="field"
-              />
-            </div>
-            
-            <div className="md:col-span-2">
-              <div className="flex items-start gap-3">
-                <input 
-                  type="checkbox" 
-                  id="privacy" 
-                  name="privacy" 
-                  checked={formData.privacy}
-                  onChange={handleChange}
-                  required 
-                  className="mt-1 h-5 w-5 shrink-0 accent-[var(--leaf)]"
-                />
-                <label htmlFor="privacy">
-                  {t('privacy')}{t('required')}
+          <div>
+            <form ref={formRef} onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-6">
+              {/* Verstecktes Feld für Formspree, das die Ziel-E-Mail-Adresse festlegt */}
+              <input type="hidden" name="_replyto" value="fewo.rossfeld@gmail.com" />
+
+              {/* Verstecktes Feld für Formspree, das die E-Mail-Betreffzeile festlegt */}
+              <input type="hidden" name="_subject" value="Neue Anfrage vom Ferienhaus Crailsheim-Roßfeld" />
+
+              <div className="md:col-span-2">
+                <label htmlFor="apartment" className="mb-2 block font-semibold">
+                  {t('apartmentSelect')}
                 </label>
+                <select
+                  id="apartment"
+                  name="apartment"
+                  value={formData.apartment}
+                  onChange={handleChange}
+                  className="field"
+                >
+                  <option value="wohnung1">{t('apartment1')}</option>
+                  <option value="wohnung2">
+                    {t('apartment2')} ({t('comingSoon')})
+                  </option>
+                </select>
               </div>
-              {formErrors.privacy && <p className="mt-1.5 text-base text-[#b3261e]">{formErrors.privacy}</p>}
-            </div>
-            
-            <div className="md:col-span-2">
-              <button 
-                type="submit" 
-                disabled={isSubmitting}
-                className="btn btn-leaf w-full disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:px-10"
-              >
-                {isSubmitting ? t('sending') + '...' : t('send')}
-              </button>
-            </div>
-          </form>
+
+              <div>
+                <label htmlFor="name" className="mb-2 block font-semibold">
+                  {t('name')}
+                  {t('required')}
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                  className={`field ${formErrors.name ? 'field-error' : ''}`}
+                />
+                {formErrors.name && <p className="mt-1.5 text-base text-[#b3261e]">{formErrors.name}</p>}
+              </div>
+
+              <div>
+                <label htmlFor="email" className="mb-2 block font-semibold">
+                  {t('email')}
+                  {t('required')}
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
+                  className={`field ${formErrors.email ? 'field-error' : ''}`}
+                />
+                {formErrors.email && <p className="mt-1.5 text-base text-[#b3261e]">{formErrors.email}</p>}
+              </div>
+
+              <div>
+                <label htmlFor="phone" className="mb-2 block font-semibold">
+                  {t('phone')} ({t('optional')})
+                </label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  className="field"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="persons" className="mb-2 block font-semibold">
+                  {t('numPersons')}
+                  {t('required')}
+                </label>
+                <input
+                  type="number"
+                  id="persons"
+                  name="persons"
+                  min="1"
+                  max="6"
+                  value={formData.persons}
+                  onChange={handleChange}
+                  required
+                  className={`field ${formErrors.persons ? 'field-error' : ''}`}
+                />
+                <p className="mt-1.5 text-base text-ink-soft">{t('maxPersons')}</p>
+                {formErrors.persons && <p className="mt-1.5 text-base text-[#b3261e]">{formErrors.persons}</p>}
+              </div>
+
+              <div>
+                <label htmlFor="arrival" className="mb-2 block font-semibold">
+                  {t('arrivalDate')}
+                  {t('required')}
+                </label>
+                <input
+                  type="date"
+                  id="arrival"
+                  name="arrival"
+                  value={formData.arrival}
+                  onChange={handleChange}
+                  required
+                  className={`field ${formErrors.arrival ? 'field-error' : ''}`}
+                />
+                {formErrors.arrival && <p className="mt-1.5 text-base text-[#b3261e]">{formErrors.arrival}</p>}
+              </div>
+
+              <div>
+                <label htmlFor="departure" className="mb-2 block font-semibold">
+                  {t('departureDate')}
+                  {t('required')}
+                </label>
+                <input
+                  type="date"
+                  id="departure"
+                  name="departure"
+                  value={formData.departure}
+                  onChange={handleChange}
+                  required
+                  className={`field ${formErrors.departure ? 'field-error' : ''}`}
+                />
+                <p className="mt-1.5 text-base text-ink-soft">{t('minNights')}</p>
+                {formErrors.departure && <p className="mt-1.5 text-base text-[#b3261e]">{formErrors.departure}</p>}
+              </div>
+
+              <div className="md:col-span-2">
+                <label htmlFor="message" className="mb-2 block font-semibold">
+                  {t('message')}
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows={4}
+                  value={formData.message}
+                  onChange={handleChange}
+                  className="field"
+                />
+              </div>
+
+              <div className="md:col-span-2">
+                <div className="flex items-start gap-3">
+                  <input
+                    type="checkbox"
+                    id="privacy"
+                    name="privacy"
+                    checked={formData.privacy}
+                    onChange={handleChange}
+                    required
+                    className="mt-1 h-5 w-5 shrink-0 accent-[var(--navy)]"
+                  />
+                  <label htmlFor="privacy">
+                    {t('privacy')}
+                    {t('required')}
+                  </label>
+                </div>
+                {formErrors.privacy && <p className="mt-1.5 text-base text-[#b3261e]">{formErrors.privacy}</p>}
+              </div>
+
+              <div className="md:col-span-2">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="btn btn-navy w-full disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:px-10"
+                >
+                  {isSubmitting ? t('sending') + '...' : t('send')}
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
     </section>

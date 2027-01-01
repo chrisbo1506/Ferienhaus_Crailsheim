@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { BedroomStandard, Booking, Extras, Room, TickList } from '@/components/apartment/parts';
-import type { RoomImage } from '@/components/ImageCarousel';
+import type { RoomImage } from '@/components/Gallery';
 import { Title } from '@/components/Words';
 import ImageModal from '@/components/ImageModal';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -23,15 +23,15 @@ const ApartmentOne: React.FC = () => {
   return (
     <div ref={ref} id="wohnung1">
       <section className="band bg-white">
-        <div className="wrap space-y-24 md:space-y-40">
-          <p className="max-w-[62rem] font-['Young_Serif',serif] text-[clamp(1.35rem,1.05rem+1.5vw,2.25rem)] leading-[1.35]">
+        <div className="wrap space-y-20 md:space-y-28">
+          <p className="max-w-[56rem] text-xl leading-relaxed md:text-2xl md:leading-relaxed">
             {de
               ? 'Wir bieten Ihnen eine großzügige, vollständig möblierte 4-Zimmer-Wohnung im Erdgeschoss in unserem Ferienhaus in Crailsheim-Roßfeld. Die Wohnung wurde mit Blick auf Funktionalität, Komfort und zeitgemäßes Wohnen eingerichtet und eignet sich ideal für Geschäftsreisende, Pendler und Urlauber.'
               : 'We offer you a spacious, fully furnished 4-room apartment on the ground floor in our vacation home in Crailsheim-Roßfeld. The apartment was furnished with functionality, comfort, and contemporary living in mind and is ideal for business travelers, commuters, and vacationers.'}
           </p>
 
           <div>
-            <Title text={de ? 'Wohnungsausstattung im Detail' : 'Apartment details'} className="mb-12" />
+            <Title text={de ? 'Wohnungsausstattung im Detail' : 'Apartment details'} className="mb-10 text-navy" />
             <Room
               id="checkin"
               title={de ? 'Eigenständiger Zugang & flexibler Check-In' : 'Independent access & flexible check-in'}
@@ -48,7 +48,7 @@ const ApartmentOne: React.FC = () => {
                   ? 'Sowohl die Haustür als auch die Wohnungstür sind mit elektronischen Codeschlössern ausgestattet. Das ermöglicht Ihnen einen einfachen und kontaktlosen Zugang.'
                   : 'Both the front door and the apartment door are equipped with electronic code locks. This allows you easy and contactless access.'}
               </p>
-              <dl className="grid grid-cols-2 gap-6 rounded-xl bg-sage p-5">
+              <dl className="grid grid-cols-2 gap-6 rounded-xl bg-mist p-5">
                 <div>
                   <dt>Check-In</dt>
                   <dd className="text-lg font-bold">{de ? 'ab 15:00 Uhr' : 'from 3:00 PM'}</dd>
@@ -62,8 +62,8 @@ const ApartmentOne: React.FC = () => {
             </Room>
           </div>
 
-          <div id="bedrooms" className="space-y-16 md:space-y-28">
-            <Title text={de ? 'Drei individuell gestaltete Schlafzimmer' : 'Three individually designed bedrooms'} />
+          <div id="bedrooms" className="space-y-16 md:space-y-24">
+            <Title text={de ? 'Drei individuell gestaltete Schlafzimmer' : 'Three individually designed bedrooms'} className="text-navy" />
             <Room
               title={de ? 'Braunes Schlafzimmer' : 'Brown Bedroom'}
               images={views(['w1-braunes-zimmer-1', 'w1-braunes-zimmer-2', 'w1-braunes-zimmer-3'], 'Braunes Schlafzimmer', 'Brown Bedroom')}

@@ -11,9 +11,9 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       colors: {
-        leaf: { DEFAULT: "var(--leaf)", soft: "var(--leaf-soft)" },
-        sun: { DEFAULT: "var(--sun)", deep: "var(--sun-deep)" },
-        sage: { DEFAULT: "var(--sage)", deep: "var(--sage-deep)" },
+        navy: { DEFAULT: "var(--navy)", soft: "var(--navy-soft)" },
+        brick: { DEFAULT: "var(--brick)", deep: "var(--brick-deep)" },
+        mist: { DEFAULT: "var(--mist)", deep: "var(--mist-deep)" },
         ink: { DEFAULT: "var(--ink)", soft: "var(--ink-soft)" },
         background: "var(--background)",
         foreground: "var(--foreground)",

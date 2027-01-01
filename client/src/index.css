@@ -1,42 +1,42 @@
-@import '@fontsource/young-serif/400.css';
+@import '@fontsource-variable/source-serif-4/opsz.css';
 @import '@fontsource-variable/figtree/wght.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Farbwelt: Blattgrün, Sonnenblumengelb und helles Salbei, abgenommen aus den Fotos des Hauses. */
+/* Farbwelt aus dem Logo: Navy der Schrift, Ziegelrot des Dachs und ein helles Blaugrau. */
 @layer base {
   :root {
-    --leaf: #20372b;
-    --leaf-soft: #35523f;
-    --sun: #f6b72f;
-    --sun-deep: #e7a310;
-    --sage: #e4ece2;
-    --sage-deep: #c5d3c4;
-    --ink: #1b2620;
-    --ink-soft: #4b5a51;
+    --navy: #0b3752;
+    --navy-soft: #1c4d6c;
+    --brick: #ab3b2c;
+    --brick-deep: #8e2e21;
+    --mist: #e6eef3;
+    --mist-deep: #c6d5de;
+    --ink: #0f2533;
+    --ink-soft: #496070;
 
     /* Tokens der UI-Bausteine */
     --background: #ffffff;
     --foreground: var(--ink);
-    --primary: 149 26% 17%;
+    --primary: 203 76% 18%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 108 21% 91%;
-    --secondary-foreground: 147 17% 13%;
-    --muted: 108 21% 91%;
-    --muted-foreground: 144 9% 32%;
-    --accent: var(--sage);
-    --accent-foreground: 147 17% 13%;
+    --secondary: 203 35% 93%;
+    --secondary-foreground: 203 55% 13%;
+    --muted: 203 35% 93%;
+    --muted-foreground: 204 21% 36%;
+    --accent: var(--mist);
+    --accent-foreground: 203 55% 13%;
     --destructive: 4 68% 42%;
     --destructive-foreground: 0 0% 100%;
     --card: 0 0% 100%;
-    --card-foreground: 147 17% 13%;
+    --card-foreground: 203 55% 13%;
     --popover: 0 0% 100%;
-    --popover-foreground: 147 17% 13%;
-    --border: 116 15% 80%;
-    --input: 144 9% 45%;
-    --ring: 149 26% 17%;
-    --radius: 0.5rem;
+    --popover-foreground: 203 55% 13%;
+    --border: 203 27% 83%;
+    --input: 204 12% 50%;
+    --ring: 203 76% 18%;
+    --radius: 0.75rem;
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   }
 
@@ -46,12 +46,19 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 88px;
+    --head: 72px;
+    scroll-padding-top: calc(var(--head) + 24px);
     -webkit-text-size-adjust: 100%;
   }
 
   html:has(.subnav) {
-    scroll-padding-top: 140px;
+    scroll-padding-top: calc(var(--head) + 76px);
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      --head: 92px;
+    }
   }
 
   body {
@@ -67,9 +74,12 @@
   h1,
   h2,
   h3 {
-    font-family: 'Young Serif', Georgia, serif;
-    font-weight: 400;
+    font-family: 'Source Serif 4 Variable', Georgia, serif;
+    font-weight: 600;
+    font-optical-sizing: auto;
+    letter-spacing: -0.018em;
     line-height: 1.12;
+    color: inherit;
     text-wrap: balance;
   }
 
@@ -90,12 +100,12 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--sun-deep);
+    outline: 3px solid var(--brick);
     outline-offset: 3px;
   }
 
   ::selection {
-    background: var(--sun);
+    background: var(--mist-deep);
     color: var(--ink);
   }
 
@@ -115,15 +125,15 @@
 
 @layer components {
   .wrap {
-    @apply mx-auto w-full max-w-[1360px] px-5 md:px-8;
+    @apply mx-auto w-full max-w-[1320px] px-5 md:px-8;
   }
 
   .band {
-    @apply py-20 md:py-32;
+    @apply py-16 md:py-28;
   }
 
   .btn {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg px-5 py-3 text-center font-semibold leading-tight;
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-6 py-3 text-center font-semibold leading-tight;
     transition: background-color 160ms ease, border-color 160ms ease, transform 160ms var(--ease-out);
   }
 
@@ -131,13 +141,13 @@
     transform: scale(0.98);
   }
 
-  .btn-sun {
-    background: var(--sun);
-    color: var(--ink);
+  .btn-brick {
+    background: var(--brick);
+    color: #fff;
   }
 
-  .btn-leaf {
-    background: var(--leaf);
+  .btn-navy {
+    background: var(--navy);
     color: #fff;
   }
 
@@ -146,12 +156,12 @@
   }
 
   @media (hover: hover) {
-    .btn-sun:hover {
-      background: var(--sun-deep);
+    .btn-brick:hover {
+      background: var(--brick-deep);
     }
 
-    .btn-leaf:hover {
-      background: var(--leaf-soft);
+    .btn-navy:hover {
+      background: var(--navy-soft);
     }
 
     .btn-line:hover {
@@ -174,49 +184,10 @@
     will-change: transform;
   }
 
-  @media (hover: hover) {
-    .zoom {
-      transition: transform 700ms var(--ease-out);
-    }
-
-    .group:hover .zoom {
-      transform: scale(1.03);
-    }
-  }
-
-  /* Startbild unter der durchsichtigen Kopfzeile */
-  .stage {
-    @apply relative -mt-16 overflow-hidden text-white;
-    background: var(--leaf);
-  }
-
-  .stage-shade {
-    @apply pointer-events-none absolute inset-0;
-    background:
-      linear-gradient(to bottom, rgb(20 36 28 / 0.72), rgb(20 36 28 / 0) 11rem),
-      linear-gradient(to top, var(--leaf) 2%, rgb(32 55 43 / 0.88) 26%, rgb(32 55 43 / 0.55) 46%, rgb(32 55 43 / 0) 66%);
-  }
-
-  @media (min-width: 1024px) {
-    .stage-shade {
-      background:
-        linear-gradient(to bottom, rgb(20 36 28 / 0.66), rgb(20 36 28 / 0) 9rem),
-        linear-gradient(to top, var(--leaf) 1%, rgb(32 55 43 / 0.84) 22%, rgb(32 55 43 / 0.4) 38%, rgb(32 55 43 / 0) 54%);
-    }
-  }
-
-  /* Galerie, die auf großen Bildschirmen bis an den rechten Rand läuft */
-  @media (min-width: 1024px) {
-    .bleed-right {
-      margin-right: calc((min(1360px, 100vw) - 100vw) / 2 - 2rem) !important;
-    }
-  }
-
-  /* Wohnungen liegen wie Karten übereinander, sofern der Bildschirm hoch genug ist */
-  @media (min-width: 1024px) and (min-height: 680px) {
-    .stack {
-      @apply sticky top-0 h-[100svh];
-    }
+  /* Helle Karte */
+  .card {
+    @apply rounded-[24px] bg-white;
+    box-shadow: 0 1px 2px rgb(11 55 82 / 0.06), 0 12px 32px -12px rgb(11 55 82 / 0.16);
   }
 
   /* Terrassenszene: Bild wächst beim Scrollen vom Fenster zum ganzen Bildschirm */
@@ -228,14 +199,6 @@
     .scene {
       height: 100svh;
     }
-  }
-
-  /* Hausnummernschild */
-  .plate {
-    @apply inline-grid shrink-0 place-items-center rounded-[5px] font-bold leading-none tabular-nums;
-    background: var(--leaf);
-    color: #fff;
-    box-shadow: inset 0 0 0 2px var(--leaf), inset 0 0 0 3.5px #fff;
   }
 
   .rail {
@@ -265,7 +228,7 @@
   .ticks > li::before {
     content: '';
     @apply absolute left-0 top-[0.6em] h-2 w-2 rounded-full;
-    background: var(--sun);
+    background: var(--brick);
   }
 
   .rows > li {
@@ -274,20 +237,20 @@
 
   .field {
     @apply min-h-[48px] w-full rounded-lg border bg-white px-4 py-2.5 text-base;
-    border-color: #7c8b81;
+    border-color: #7a8f9c;
     transition: border-color 160ms ease, box-shadow 160ms ease;
   }
 
   select.field {
     appearance: none;
-    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%2320372b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1rem center;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%230b3752' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1rem center;
     padding-right: 3rem;
   }
 
   .field:focus {
     outline: none;
-    border-color: var(--leaf);
-    box-shadow: 0 0 0 3px var(--sun);
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px var(--mist-deep);
   }
 
   .field-error {

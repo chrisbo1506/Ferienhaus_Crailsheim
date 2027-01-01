@@ -8,10 +8,8 @@ export const photos = {
   'w2-dachterrasse-1': [1600, 1067],
   'w2-dachterrasse-2': [1600, 1067],
   'w2-eingang': [1067, 1600],
-  // Zuschnitt ohne Nachbargrundstück
-  'haus-aussen': [1145, 1353],
-  // Hof, Garten und Haus. Das Nachbargrundstück ist durch Hecke, Bäume und Himmel ersetzt
-  'haus-garten': [1600, 1135],
+  // Haus freigestellt, Garten und Hof laufen nach links weich aus (durchsichtiger Hintergrund)
+  'haus-freigestellt': [1600, 1529],
   'haus-eingangsbereich-haus': [1200, 1600],
   'w1-eingangsbereich-wohnung': [1600, 1200],
   'w1-flur': [1245, 1600],
@@ -54,7 +52,6 @@ export const photoUrl = (id: PhotoId, size: 800 | 1600 | 2400) =>
 
 /** Breite der 2400er Version, soweit vorhanden */
 export const largeWidths: Partial<Record<PhotoId, number>> = {
-  'haus-garten': 2400,
   'w1-wohnzimmer-4': 2304,
   'w2-dachterrasse-2': 2304,
 };

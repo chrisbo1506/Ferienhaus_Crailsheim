@@ -1,17 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'wouter';
 import { Globe, Menu, X } from 'lucide-react';
+import Logo from '@/components/Logo';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const Header: React.FC = () => {
-  const { switchLanguage, language } = useLanguage();
+  const { switchLanguage, language, t } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [location, navigate] = useLocation();
   const de = language === 'de';
-
-  // Auf Seiten mit großem Startbild liegt die Kopfzeile zuerst durchsichtig auf dem Foto
-  const clear = ['/', '/wohnung1', '/wohnung2', '/kontakt'].includes(location) && !scrolled && !menuOpen;
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -39,13 +36,6 @@ const Header: React.FC = () => {
   };
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false);
     document.addEventListener('keydown', onKey);
@@ -61,17 +51,10 @@ const Header: React.FC = () => {
   ];
 
   return (
-    <header
-      className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
-        clear ? 'border-transparent bg-transparent text-white' : 'border-sage-deep bg-white text-ink'
-      }`}
-    >
-      <div className="wrap flex h-16 items-center justify-between gap-4">
-        <Link href="/" onClick={handleOverviewClick} className="flex items-center gap-3">
-          <span className="plate h-9 w-11 text-lg" aria-hidden="true">
-            48
-          </span>
-          <span className="font-['Young_Serif',serif] text-lg leading-tight sm:text-xl">Ferienhaus Crailsheim</span>
+    <header className="sticky top-0 z-50 border-b border-mist-deep bg-white">
+      <div className="wrap flex h-[calc(var(--head)-1px)] items-center justify-between gap-4">
+        <Link href="/" onClick={handleOverviewClick} className="shrink-0">
+          <Logo wide className="h-[52px] w-auto lg:h-[66px]" />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label={de ? 'Hauptnavigation' : 'Main navigation'}>
@@ -81,8 +64,8 @@ const Header: React.FC = () => {
               href={item.href}
               onClick={item.onClick}
               aria-current={item.active ? 'page' : undefined}
-              className={`rounded-lg px-3.5 py-2.5 font-medium transition-colors ${clear ? 'hover:bg-white/15' : 'hover:bg-sage'} ${
-                item.active ? (clear ? 'bg-white/20' : 'bg-sage') : ''
+              className={`relative whitespace-nowrap px-3 py-2.5 font-medium text-navy after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:rounded-full after:bg-brick after:transition-transform after:duration-200 hover:after:scale-x-100 xl:px-4 ${
+                item.active ? 'after:scale-x-100' : 'after:scale-x-0'
               }`}
             >
               {item.label}
@@ -91,19 +74,20 @@ const Header: React.FC = () => {
           <button
             type="button"
             onClick={switchLanguage}
-            className={`ml-2 flex min-h-[44px] items-center gap-2 rounded-lg border border-current px-3.5 font-semibold transition-colors ${
-              clear ? 'hover:bg-white/15' : 'hover:bg-sage'
-            }`}
+            className="ml-1 flex min-h-[44px] items-center gap-2 rounded-xl px-3 font-semibold text-navy transition-colors hover:bg-mist"
             title={de ? 'Zur englischen Version wechseln' : 'Switch to German version'}
           >
             {de ? 'EN' : 'DE'}
             <Globe size={17} aria-hidden="true" />
           </button>
+          <Link href="/kontakt" className="btn btn-brick ml-2 !hidden whitespace-nowrap xl:!inline-flex !px-5">
+            {t('sendInquiry')}
+          </Link>
         </nav>
 
         <button
           type="button"
-          className="round-btn -mr-2 lg:hidden"
+          className="round-btn -mr-2 text-navy lg:hidden"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
@@ -116,7 +100,7 @@ const Header: React.FC = () => {
       {menuOpen && (
         <nav
           id="mobile-menu"
-          className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto bg-leaf text-white animate-in fade-in slide-in-from-top-2 duration-200 lg:hidden"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--head))] overflow-y-auto bg-navy text-white animate-in fade-in slide-in-from-top-2 duration-200 lg:hidden"
           aria-label={de ? 'Hauptnavigation' : 'Main navigation'}
         >
           <ul className="wrap py-3">
@@ -126,7 +110,7 @@ const Header: React.FC = () => {
                   href={item.href}
                   onClick={item.onClick}
                   aria-current={item.active ? 'page' : undefined}
-                  className={`block py-4 text-xl font-semibold ${item.active ? 'text-sun' : ''}`}
+                  className={`block py-4 text-xl font-semibold ${item.active ? 'underline decoration-2 underline-offset-8' : ''}`}
                 >
                   {item.label}
                 </Link>

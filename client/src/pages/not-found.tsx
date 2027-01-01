@@ -11,7 +11,7 @@ export default function NotFound() {
       <p className="mt-4 text-lg text-ink-soft">
         {de ? 'Vielleicht hat sich die Adresse geändert.' : 'The address may have changed.'}
       </p>
-      <Link href="/" className="btn btn-leaf mt-7">
+      <Link href="/" className="btn btn-navy mt-7">
         {de ? 'Zur Startseite' : 'Go to the home page'}
       </Link>
     </div>

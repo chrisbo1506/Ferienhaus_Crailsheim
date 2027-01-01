@@ -40,13 +40,13 @@ const ImageModal: React.FC<ImageModalProps> = ({ isOpen, onClose, imageSrc, imag
       role="dialog"
       aria-modal="true"
       aria-label={imageAlt}
-      className="fixed inset-0 z-[90] flex flex-col items-center justify-center gap-3 bg-[#0e1712]/95 p-4 animate-in fade-in duration-200"
+      className="fixed inset-0 z-[90] flex flex-col items-center justify-center gap-3 bg-[#06202f]/95 p-4 animate-in fade-in duration-200"
       onClick={onClose}
     >
       <button
         ref={closeButton}
         type="button"
-        className="round-btn absolute right-4 top-4 bg-white text-leaf hover:bg-sage"
+        className="round-btn absolute right-4 top-4 bg-white text-navy hover:bg-mist"
         onClick={onClose}
         aria-label={language === 'de' ? 'Schließen' : 'Close'}
       >

@@ -42,20 +42,6 @@ export const reveal: Build = (root) => {
     });
   });
 
-  root.querySelectorAll<HTMLElement>('[data-open]').forEach((frame) => {
-    gsap.fromTo(
-      frame,
-      { clipPath: 'inset(14% 9% 14% 9% round 12px)' },
-      {
-        clipPath: 'inset(0% 0% 0% 0% round 12px)',
-        duration: 1.1,
-        ease: 'power3.out',
-        clearProps: 'clipPath',
-        scrollTrigger: { trigger: frame, start: 'top 85%', once: true },
-      },
-    );
-  });
-
   // Das Bild ist höher als sein Rahmen und gleitet beim Scrollen darin
   root.querySelectorAll<HTMLElement>('[data-drift]').forEach((img) => {
     gsap.fromTo(
@@ -70,19 +56,17 @@ export const reveal: Build = (root) => {
   });
 };
 
-/** Startbild: setzt sich beim Laden und bleibt beim Wegscrollen leicht zurück */
+/** Kopfbereich der Unterseiten: Foto setzt sich, Titel und Text kommen nach */
 export const heroMotion: Build = (root) => {
   const photo = root.querySelector('[data-hero-photo]');
-  const words = root.querySelectorAll('h1 .word > span');
-  const rest = root.querySelectorAll('[data-hero-rest]');
-
-  gsap.from(photo, { scale: 1.1, duration: 2, ease: 'power3.out' });
-  gsap.from(words, { yPercent: 115, duration: 1.1, ease: 'power4.out', stagger: 0.07, delay: 0.15 });
-  gsap.from(rest, { autoAlpha: 0, y: 18, duration: 0.7, ease: 'power3.out', stagger: 0.08, delay: 0.55 });
-
-  gsap.to(root.querySelector('[data-hero-depth]'), {
-    yPercent: 14,
-    ease: 'none',
-    scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: true },
+  if (photo) gsap.from(photo, { scale: 1.1, duration: 1.6, ease: 'power3.out' });
+  gsap.from(root.querySelectorAll('h1 .word > span'), { yPercent: 115, duration: 0.9, ease: 'power4.out', stagger: 0.07 });
+  gsap.from(root.querySelectorAll('[data-hero-rest]'), {
+    autoAlpha: 0,
+    y: 16,
+    duration: 0.6,
+    ease: 'power3.out',
+    stagger: 0.08,
+    delay: 0.35,
   });
 };

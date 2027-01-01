@@ -62,13 +62,13 @@ const Location: React.FC = () => {
 
   return (
     <div ref={ref} className="overflow-x-clip">
-      <section className="bg-sage" id="location">
-        <div className="wrap band">
+      <section className="bg-mist" id="location">
+        <div className="wrap pb-12 pt-16 md:pb-16 md:pt-28">
           <div className="grid gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
             <div className="lg:sticky lg:top-28 lg:self-start">
               <Title
                 text={t('locationEnvironment')}
-                className="text-[clamp(2.3rem,1rem+5vw,5.25rem)] leading-[1.02] tracking-[-0.015em]"
+                className="text-navy"
               />
               <p className="mt-6 max-w-[34rem] text-lg md:text-xl">{t('perfectLocation')}</p>
               <p className="mt-5 max-w-[34rem]">{t('locationDescription')}</p>
@@ -87,7 +87,7 @@ const Location: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-16 grid gap-10 border-t-2 border-leaf pt-8 md:grid-cols-[2fr_1fr_1fr] md:gap-12 lg:mt-24">
+          <div className="mt-16 grid gap-10 card p-6 md:p-9 md:grid-cols-[2fr_1fr_1fr] md:gap-12 lg:mt-24">
             {more.map(({ icon: Icon, title, places }) => (
               <div key={title}>
                 <h4 className="mb-3 flex items-center gap-2.5 font-bold">
@@ -106,13 +106,13 @@ const Location: React.FC = () => {
           </div>
         </div>
 
-        <div className="relative">
+        <div className="wrap relative pb-16 md:pb-28">
           <Embed
             src={`https://maps.google.com/maps?width=100%25&height=250&hl=${language}&q=Im+Schanzbuck+48,+74564+Crailsheim&t=&z=13&ie=UTF8&iwloc=B&output=embed`}
             title="Location Map"
-            className="h-[380px] lg:h-[560px]"
+            className="h-[360px] rounded-t-[24px] lg:h-[540px] lg:rounded-[24px]"
           />
-          <div className="bg-leaf p-6 text-white md:p-8 lg:absolute lg:bottom-10 lg:right-[max(2rem,calc((100vw-1360px)/2+2rem))] lg:w-[25rem] lg:rounded-xl">
+          <div className="rounded-b-[24px] bg-navy p-6 text-white md:p-8 lg:absolute lg:bottom-36 lg:right-16 lg:w-[25rem] lg:rounded-[20px]">
             <h3>{t('address')}</h3>
             <p className="mt-3 text-lg">
               Im Schanzbuck 48
@@ -127,13 +127,13 @@ const Location: React.FC = () => {
       <section id="availability" className="band bg-white">
         <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
           <div>
-            <Title text={de ? 'Verfügbarkeit prüfen' : 'Check Availability'} />
+            <Title text={de ? 'Verfügbarkeit prüfen' : 'Check Availability'} className="text-navy" />
             <p className="mt-5 text-lg text-ink-soft">
               {de
                 ? 'Überprüfen Sie hier die Verfügbarkeit unserer Ferienwohnung'
                 : 'Check the availability of our vacation apartment here'}
             </p>
-            <Link href="/kontakt" className="btn btn-leaf mt-7">
+            <Link href="/kontakt" className="btn btn-navy mt-7">
               {de ? 'Jetzt anfragen & buchen' : 'Inquire & Book Now'}
             </Link>
           </div>

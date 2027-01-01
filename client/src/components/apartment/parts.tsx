@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'wouter';
+import { Check } from 'lucide-react';
 import AvailabilityCalendar from '@/components/AvailabilityCalendar';
-import ImageCarousel, { RoomImage } from '@/components/ImageCarousel';
+import Gallery, { RoomImage } from '@/components/Gallery';
 import Photo from '@/components/Photo';
 import Words, { Title } from '@/components/Words';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -23,52 +24,65 @@ interface ApartmentHeadProps {
 
 /** Kopfbereich einer Wohnungsseite mit der mitlaufenden Abschnittsnavigation */
 export const ApartmentHead: React.FC<ApartmentHeadProps> = ({ title, text, facts, photo, photoAlt, photoPosition, rooms }) => {
-  const { language } = useLanguage();
+  const { t, language } = useLanguage();
   const de = language === 'de';
   const ref = useMotion<HTMLDivElement>(heroMotion);
-  const chip = 'flex min-h-[40px] shrink-0 items-center whitespace-nowrap rounded-lg px-3.5 font-medium transition-colors';
+  const chip = 'flex min-h-[40px] shrink-0 items-center whitespace-nowrap rounded-xl px-3.5 font-medium transition-colors';
 
   return (
     <>
-      <div ref={ref} className="stage flex h-[92svh] min-h-[600px] flex-col justify-end">
-        <div data-hero-depth="" className="absolute inset-0">
-          <div data-hero-photo="" className="h-full w-full">
-            <Photo
-              id={photo}
-              alt={photoAlt}
-              sizes="max(100vw, 138svh)"
-              className="h-full w-full object-cover"
-              style={{ objectPosition: photoPosition }}
-              eager
-            />
+      <div ref={ref} className="bg-[linear-gradient(100deg,#f4f8fa,var(--mist)_60%,#d3e1ea)]">
+        <div className="wrap grid items-center gap-9 py-8 md:py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14 lg:py-16">
+          <div>
+            <h1 className="text-[clamp(3rem,1.9rem+4.4vw,6rem)] leading-none text-navy">
+              <Words text={title} />
+            </h1>
+            <p data-hero-rest="" className="mt-5 max-w-[32rem] text-lg md:text-xl">
+              {text}
+            </p>
+            <ul data-hero-rest="" className="mt-6 flex flex-wrap gap-2.5">
+              {facts.map((fact) => (
+                <li key={fact} className="flex items-center gap-2 rounded-xl bg-white px-3.5 py-2 text-base font-medium text-navy">
+                  <Check size={17} strokeWidth={2.75} className="text-brick" aria-hidden="true" />
+                  {fact}
+                </li>
+              ))}
+            </ul>
+            <div data-hero-rest="" className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <Link href="/kontakt" className="btn btn-brick">
+                {t('sendInquiry')}
+              </Link>
+              <span>
+                <span className="font-['Source_Serif_4_Variable',serif] text-4xl font-semibold text-navy">€98</span> /{' '}
+                {de ? 'Nacht' : 'night'}
+              </span>
+            </div>
           </div>
-        </div>
-        <div className="stage-shade" />
-        <div className="wrap relative pb-8 md:pb-10">
-          <h1 className="text-[clamp(3.6rem,1rem+12.5vw,13rem)] leading-[0.95] tracking-[-0.025em]">
-            <Words text={title} />
-          </h1>
-          <p data-hero-rest="" className="mt-4 max-w-[42rem] lg:mt-9 text-lg md:text-xl">
-            {text}
-          </p>
-          <ul data-hero-rest="" className="mt-6 flex flex-wrap gap-x-6 gap-y-1 border-t border-white/40 pt-4 font-medium md:gap-x-10 md:text-lg">
-            {facts.map((fact) => (
-              <li key={fact}>{fact}</li>
-            ))}
-          </ul>
+          <div className="aspect-[4/3] overflow-hidden rounded-[24px] lg:aspect-[7/6] lg:max-h-[68svh] lg:w-full">
+            <div data-hero-photo="" className="h-full w-full">
+              <Photo
+                id={photo}
+                alt={photoAlt}
+                sizes="(min-width: 1024px) 760px, 100vw"
+                className="h-full w-full object-cover"
+                style={{ objectPosition: photoPosition }}
+                eager
+              />
+            </div>
+          </div>
         </div>
       </div>
 
-      <nav className="subnav sticky top-16 z-40 border-b border-sage-deep bg-white" aria-label={de ? 'Abschnitte' : 'Sections'}>
+      <nav className="subnav sticky top-[var(--head)] z-40 border-b border-mist-deep bg-white" aria-label={de ? 'Abschnitte' : 'Sections'}>
         <div className="wrap flex gap-1.5 overflow-x-auto py-1.5 [scrollbar-width:none]">
-          <a href="#prices" className={`${chip} bg-leaf text-white hover:bg-leaf-soft lg:order-2 lg:ml-auto`}>
+          <a href="#prices" className={`${chip} bg-navy text-white hover:bg-navy-soft lg:order-2 lg:ml-auto`}>
             {de ? 'Preise' : 'Prices'}
           </a>
-          <a href="#availability" className={`${chip} bg-leaf text-white hover:bg-leaf-soft lg:order-2`}>
+          <a href="#availability" className={`${chip} bg-navy text-white hover:bg-navy-soft lg:order-2`}>
             {de ? 'Verfügbarkeit' : 'Availability'}
           </a>
           {rooms.map(([id, label]) => (
-            <a key={id} href={`#${id}`} className={`${chip} text-ink hover:bg-sage`}>
+            <a key={id} href={`#${id}`} className={`${chip} text-ink hover:bg-mist`}>
               {label}
             </a>
           ))}
@@ -78,7 +92,7 @@ export const ApartmentHead: React.FC<ApartmentHeadProps> = ({ title, text, facts
   );
 };
 
-/** Text links, Bilder rechts. Auf dem Handy untereinander. */
+/** Bilder links, Text rechts. Auf dem Handy untereinander. */
 export const Room: React.FC<{
   id?: string;
   title?: string;
@@ -86,12 +100,12 @@ export const Room: React.FC<{
   onImageClick: OpenImage;
   children: React.ReactNode;
 }> = ({ id, title, images = [], onImageClick, children }) => (
-  <div id={id} className="grid grid-cols-1 gap-7 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
-    <div className="space-y-5 lg:sticky lg:top-40 lg:self-start">
-      {title && <Title as="h3" text={title} className="text-[clamp(1.6rem,0.6rem+1.6vw,2.25rem)]" />}
+  <div id={id} className="grid grid-cols-1 gap-7 lg:grid-cols-[minmax(0,8fr)_minmax(0,5fr)] lg:gap-16">
+    <div className="space-y-5 lg:sticky lg:top-44 lg:order-2 lg:self-start">
+      {title && <Title as="h3" text={title} className="text-[clamp(1.6rem,0.7rem+1.7vw,2.4rem)]" />}
       {children}
     </div>
-    <ImageCarousel images={images} onImageClick={onImageClick} className="min-w-0" />
+    <Gallery images={images} onImageClick={onImageClick} sizes="(min-width: 1024px) 780px, 92vw" />
   </div>
 );
 
@@ -110,7 +124,7 @@ export const BedroomStandard: React.FC = () => {
   const { language } = useLanguage();
   const de = language === 'de';
   return (
-    <div className="grid gap-3 rounded-xl bg-sage p-6 md:p-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-14">
+    <div className="grid gap-3 rounded-[24px] bg-mist p-6 md:p-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-14">
       <h3>{de ? 'Standardausstattung aller Schlafzimmer' : 'Standard features of all bedrooms'}</h3>
       <p>
         {de
@@ -135,7 +149,7 @@ export const Extras: React.FC<ExtrasProps> = ({ internet, outdoor, smoking, ward
   const de = language === 'de';
 
   return (
-    <section className="band bg-sage">
+    <section className="band bg-mist">
       <div className="wrap">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-14">
           <div className="space-y-4">
@@ -162,7 +176,7 @@ export const Extras: React.FC<ExtrasProps> = ({ internet, outdoor, smoking, ward
           </div>
         </div>
 
-        <div className="mt-14 grid gap-8 border-t border-sage-deep pt-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-14">
+        <div className="mt-14 grid gap-8 border-t border-mist-deep pt-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-14">
           <div className="space-y-4">
             <h2>{de ? 'Komplette Ausstattung – Alles, was Sie brauchen' : 'Complete equipment - Everything you need'}</h2>
             <p>
@@ -215,11 +229,11 @@ export const Booking: React.FC<{ rows: [label: string, value: string][] }> = ({ 
     <>
       <section id="prices" className="band bg-white">
         <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-14">
-          <div>
+          <div className="self-start rounded-[24px] bg-navy p-7 text-white md:p-9">
             <Title text={t('pricing')} />
             <p className="mt-6 font-medium">{t('basePrice')}</p>
             <p>
-              <span className="font-['Young_Serif',serif] text-[clamp(5rem,3rem+7vw,9rem)] leading-none">€98</span>
+              <span className="font-['Source_Serif_4_Variable',serif] text-[clamp(4.5rem,3.5rem+3vw,7rem)] font-semibold leading-none">€98</span>
               <span className="text-lg">{t('perNight')}</span>
             </p>
             <p>{t('twoPeople')}</p>
@@ -238,7 +252,7 @@ export const Booking: React.FC<{ rows: [label: string, value: string][] }> = ({ 
             <div className="mt-10 grid gap-10 md:grid-cols-2">
               <div>
                 <h3>{t('discounts')}</h3>
-                <p className="mt-3 flex justify-between gap-4 rounded-lg bg-sun px-4 py-3">
+                <p className="mt-3 flex justify-between gap-4 rounded-xl bg-mist px-4 text-navy py-3">
                   <span>{t('fourWeeks')}</span>
                   <span className="font-bold">10% {t('discount')}</span>
                 </p>
@@ -272,12 +286,12 @@ export const Booking: React.FC<{ rows: [label: string, value: string][] }> = ({ 
         <AvailabilityCalendar />
       </section>
 
-      <section className="bg-sun">
-        <div className="wrap flex flex-col items-start justify-between gap-6 py-12 md:flex-row md:items-center">
+      <section className="wrap pb-16 md:pb-24">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-[24px] bg-brick p-7 text-white md:p-10 md:flex-row md:items-center">
           <p className="text-lg">
             {de ? 'Adresse: Im Schanzbuck 48, 74564 Crailsheim-Roßfeld' : 'Address: Im Schanzbuck 48, 74564 Crailsheim-Roßfeld'}
           </p>
-          <Link href="/kontakt" className="btn btn-leaf">
+          <Link href="/kontakt" className="btn bg-white text-brick-deep hover:bg-mist">
             {de
               ? 'Jetzt anfragen & buchen – wir freuen uns auf Ihren Besuch!'
               : 'Inquire & book now - we look forward to your visit!'}
