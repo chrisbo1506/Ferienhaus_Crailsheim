@@ -1,14 +1,18 @@
 import React, { useCallback, useState } from 'react';
 import { BedroomStandard, Booking, Extras, Room, TickList } from '@/components/apartment/parts';
 import type { RoomImage } from '@/components/ImageCarousel';
+import { Title } from '@/components/Words';
 import ImageModal from '@/components/ImageModal';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { reveal, useMotion } from '@/lib/motion';
 import type { PhotoId } from '@/lib/photos';
 
 const ApartmentOne: React.FC = () => {
   const { t, language } = useLanguage();
   const de = language === 'de';
   const [selected, setSelected] = useState<RoomImage | null>(null);
+
+  const ref = useMotion<HTMLDivElement>(reveal, [language]);
 
   const openImage = (src: PhotoId, alt: string) => setSelected({ src, alt });
   const closeImage = useCallback(() => setSelected(null), []);
@@ -17,17 +21,17 @@ const ApartmentOne: React.FC = () => {
     ids.map((src, i) => ({ src, alt: de ? `${nameDe} Ansicht ${i + 1}` : `${nameEn} View ${i + 1}` }));
 
   return (
-    <div id="wohnung1">
+    <div ref={ref} id="wohnung1">
       <section className="band bg-white">
-        <div className="wrap space-y-20 md:space-y-28">
-          <p className="max-w-[52rem] text-xl leading-relaxed">
+        <div className="wrap space-y-24 md:space-y-40">
+          <p className="max-w-[62rem] font-['Young_Serif',serif] text-[clamp(1.35rem,1.05rem+1.5vw,2.25rem)] leading-[1.35]">
             {de
               ? 'Wir bieten Ihnen eine großzügige, vollständig möblierte 4-Zimmer-Wohnung im Erdgeschoss in unserem Ferienhaus in Crailsheim-Roßfeld. Die Wohnung wurde mit Blick auf Funktionalität, Komfort und zeitgemäßes Wohnen eingerichtet und eignet sich ideal für Geschäftsreisende, Pendler und Urlauber.'
               : 'We offer you a spacious, fully furnished 4-room apartment on the ground floor in our vacation home in Crailsheim-Roßfeld. The apartment was furnished with functionality, comfort, and contemporary living in mind and is ideal for business travelers, commuters, and vacationers.'}
           </p>
 
           <div>
-            <h2 className="mb-10">{de ? 'Wohnungsausstattung im Detail' : 'Apartment details'}</h2>
+            <Title text={de ? 'Wohnungsausstattung im Detail' : 'Apartment details'} className="mb-12" />
             <Room
               id="checkin"
               title={de ? 'Eigenständiger Zugang & flexibler Check-In' : 'Independent access & flexible check-in'}
@@ -58,8 +62,8 @@ const ApartmentOne: React.FC = () => {
             </Room>
           </div>
 
-          <div id="bedrooms" className="space-y-14">
-            <h2>{de ? 'Drei individuell gestaltete Schlafzimmer' : 'Three individually designed bedrooms'}</h2>
+          <div id="bedrooms" className="space-y-16 md:space-y-28">
+            <Title text={de ? 'Drei individuell gestaltete Schlafzimmer' : 'Three individually designed bedrooms'} />
             <Room
               title={de ? 'Braunes Schlafzimmer' : 'Brown Bedroom'}
               images={views(['w1-braunes-zimmer-1', 'w1-braunes-zimmer-2', 'w1-braunes-zimmer-3'], 'Braunes Schlafzimmer', 'Brown Bedroom')}

@@ -1,5 +1,4 @@
 import React, { useState, useRef, FormEvent } from 'react';
-import Photo from '@/components/Photo';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
@@ -259,14 +258,8 @@ const Contact: React.FC = () => {
     <section id="kontakt" className="bg-white">
       <div className="wrap band grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
         <div>
-          <h2>{t('contactBooking')}</h2>
+          <h2 className="text-[clamp(1.7rem,1rem+2vw,2.75rem)]">{t('contactBooking')}</h2>
           <p className="mt-4 text-lg text-ink-soft">{t('contactText')}</p>
-          <Photo
-            id="w2-eingang"
-            alt=""
-            sizes="400px"
-            className="mt-8 hidden aspect-[4/5] w-full rounded-xl object-cover lg:block"
-          />
         </div>
 
         <div>

@@ -1,45 +1,52 @@
 import React from 'react';
 import { Link } from 'wouter';
 import Photo from '@/components/Photo';
+import Words from '@/components/Words';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { heroMotion, useMotion } from '@/lib/motion';
 
 const Hero: React.FC = () => {
   const { t, language } = useLanguage();
   const de = language === 'de';
+  const ref = useMotion<HTMLElement>(heroMotion);
 
   return (
-    <section id="uebersicht" className="bg-leaf text-white lg:grid lg:min-h-[min(calc(100svh-4rem),760px)] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-      <div className="relative h-[46svh] min-h-[300px] lg:order-2 lg:h-auto">
-        <Photo
-          id="haus-aussen"
-          alt={
-            de
-              ? 'Außenansicht des Ferienhauses in Crailsheim-Roßfeld mit Eingang und Sitzplatz'
-              : 'Exterior view of the holiday home in Crailsheim-Rossfeld with entrance and seating'
-          }
-          sizes="(min-width: 1024px) 55vw, 100vw"
-          className="absolute inset-0 h-full w-full object-cover object-[50%_70%]"
-          eager
-        />
+    <section ref={ref} id="uebersicht" className="stage flex h-[100svh] min-h-[640px] flex-col justify-end">
+      <div data-hero-depth="" className="absolute inset-0">
+        <div data-hero-photo="" className="h-full w-full">
+          <Photo
+            id="haus-garten"
+            alt={
+              de
+                ? 'Ferienhaus in Crailsheim-Roßfeld mit Hof, Garten, Eingang und Sitzplatz'
+                : 'Holiday home in Crailsheim-Rossfeld with courtyard, garden, entrance and seating'
+            }
+            sizes="max(100vw, 142svh)"
+            className="h-full w-full object-cover object-[76%_50%] lg:object-[50%_32%]"
+            eager
+          />
+        </div>
       </div>
+      <div className="stage-shade" />
 
-      <div className="flex items-center px-5 py-10 md:px-8 lg:py-14 lg:pl-[max(2rem,calc((100vw-1240px)/2+2rem))] lg:pr-10">
-        <div className="max-w-[34rem]">
-          <p className="mb-4 font-medium text-sun">
+      <div className="wrap relative pb-8 md:pb-12">
+        <h1 className="text-[clamp(2.3rem,1rem+4.3vw,4.9rem)] leading-[1.04] tracking-[-0.015em]">
+          <Words text={t('welcome')} />
+        </h1>
+        <div className="mt-5 flex flex-col justify-between gap-6 md:mt-8 lg:flex-row lg:items-end">
+          <p data-hero-rest="" className="text-lg font-medium text-sun md:text-2xl">
             {de ? 'Ankommen. Wohlfühlen. Zuhause sein.' : 'Arrive. Unwind. Feel at home.'}
           </p>
-          <h1 className="lg:text-[clamp(2.1rem,3.1vw,2.9rem)]">{t('welcome')}</h1>
-          <p className="mt-5 text-lg text-white/90">{t('welcomeText')}</p>
-          <div className="mt-8 grid grid-cols-2 gap-3">
-            <Link href="/kontakt" className="btn btn-sun col-span-2">
-              {t('sendInquiry')}
-            </Link>
-            <Link href="/wohnung1" className="btn btn-line !px-3">
-              {t('discoverApartment1')}
-            </Link>
-            <Link href="/wohnung2" className="btn btn-line !px-3">
-              {de ? 'Wohnung 2 entdecken' : 'Discover Apartment 2'}
-            </Link>
+          <div data-hero-rest="" className="grid grid-cols-2 gap-3 lg:flex">
+          <Link href="/kontakt" className="btn btn-sun col-span-2 min-h-[56px] px-7 text-lg lg:order-3">
+            {t('sendInquiry')}
+          </Link>
+          <Link href="/wohnung1" className="btn btn-line !px-2 lg:!px-5">
+            {t('discoverApartment1')}
+          </Link>
+          <Link href="/wohnung2" className="btn btn-line !px-2 lg:!px-5">
+            {de ? 'Wohnung 2 entdecken' : 'Discover Apartment 2'}
+          </Link>
           </div>
         </div>
       </div>

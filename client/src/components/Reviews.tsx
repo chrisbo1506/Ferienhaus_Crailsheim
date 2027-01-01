@@ -10,8 +10,8 @@ const Reviews: React.FC = () => {
   const de = language === 'de';
 
   return (
-    <section id="reviews" className="band bg-white">
-      <div className="wrap grid gap-8 lg:grid-cols-2 lg:gap-16">
+    <section id="reviews" className="bg-white pb-20 md:pb-32">
+      <div className="wrap grid gap-8 border-t border-sage-deep pt-16 md:pt-24 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
         <div>
           <h2>{de ? 'Bewertungen' : 'Reviews'}</h2>
           <p className="mt-4 text-lg text-ink-soft">

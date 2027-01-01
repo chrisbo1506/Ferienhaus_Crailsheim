@@ -25,7 +25,7 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({ images, onImageClick, cla
 
   return (
     <div className={className}>
-      <div ref={ref} onScroll={onScroll} className="rail -mx-5 scroll-px-5 gap-3 px-5 md:mx-0 md:scroll-px-0 md:rounded-xl md:px-0">
+      <div ref={ref} onScroll={onScroll} className="rail -mx-5 scroll-px-5 gap-3 px-5 bleed-right md:ml-0 md:scroll-px-0 md:pl-0 lg:gap-5">
         {images.map((image) => {
           const [width, height] = photos[image.src];
           return (
@@ -33,11 +33,11 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({ images, onImageClick, cla
               type="button"
               key={image.src}
               onClick={() => onImageClick(image.src, image.alt)}
-              className="h-[300px] max-w-[84vw] shrink-0 cursor-zoom-in overflow-hidden rounded-xl bg-sage md:h-[440px] md:max-w-full"
+              className="group h-[min(112vw,430px)] max-w-[84vw] shrink-0 cursor-zoom-in overflow-hidden rounded-xl bg-sage md:h-[min(68svh,620px)] md:max-w-full"
               style={{ aspectRatio: `${width} / ${height}` }}
               aria-label={`${image.alt}, ${de ? 'vergrößern' : 'enlarge'}`}
             >
-              <Photo id={image.src} alt="" sizes="(min-width: 768px) 660px, 84vw" className="h-full w-full object-cover" />
+              <Photo id={image.src} alt="" sizes="(min-width: 768px) 900px, 84vw" className="zoom h-full w-full object-cover" />
             </button>
           );
         })}

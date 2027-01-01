@@ -8,7 +8,7 @@ const Footer: React.FC = () => {
 
   return (
     <footer className="bg-leaf text-white">
-      <div className="wrap grid gap-10 py-14 md:grid-cols-[2fr_1.5fr_1fr]">
+      <div className="wrap grid gap-10 pb-10 pt-16 md:pt-24 md:grid-cols-[2fr_1.5fr_1fr]">
         <div className="flex gap-4">
           <span className="plate h-12 w-14 text-2xl" aria-hidden="true">
             48
@@ -39,6 +39,12 @@ const Footer: React.FC = () => {
           </ul>
         </div>
       </div>
+      <p
+        aria-hidden="true"
+        className="select-none overflow-hidden whitespace-nowrap text-center font-['Young_Serif',serif] text-[10.7vw] leading-[1.35] tracking-[-0.02em] text-sun"
+      >
+        Im Schanzbuck 48
+      </p>
       <div className="wrap">
         <p className="border-t border-white/20 py-5 text-sm text-white/80">{t('copyright')}</p>
       </div>

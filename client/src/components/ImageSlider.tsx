@@ -7,22 +7,24 @@ import type { PhotoId } from '@/lib/photos';
 
 interface ImageSliderProps {
   images: { src: PhotoId; alt: string }[];
+  /** Füllt die Höhe des umgebenden Rahmens statt im Format 4:3 zu stehen */
+  fill?: boolean;
 }
 
-const ImageSlider: React.FC<ImageSliderProps> = ({ images }) => {
+const ImageSlider: React.FC<ImageSliderProps> = ({ images, fill }) => {
   const { language } = useLanguage();
   const de = language === 'de';
   const { ref, index, goTo, onScroll } = useRail(images.length);
 
   return (
-    <div className="relative overflow-hidden rounded-xl bg-sage">
-      <div ref={ref} onScroll={onScroll} className="rail">
+    <div className={`relative overflow-hidden bg-sage ${fill ? 'h-full' : 'rounded-xl'}`}>
+      <div ref={ref} onScroll={onScroll} className={`rail ${fill ? 'h-full' : ''}`}>
         {images.map((image) => (
-          <div key={image.src} className="aspect-[4/3] w-full shrink-0">
+          <div key={image.src} className={`w-full shrink-0 ${fill ? 'h-full' : 'aspect-[4/3]'}`}>
             <Photo
               id={image.src}
               alt={image.alt}
-              sizes="(min-width: 1024px) 700px, 100vw"
+              sizes="(min-width: 1024px) max(60vw, 150svh), 110vw"
               className="h-full w-full object-cover"
             />
           </div>

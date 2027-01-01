@@ -1,14 +1,19 @@
 import React, { useCallback, useState } from 'react';
 import { BedroomStandard, Booking, Extras, Room, TickList } from '@/components/apartment/parts';
 import type { RoomImage } from '@/components/ImageCarousel';
+import Photo from '@/components/Photo';
+import { Title } from '@/components/Words';
 import ImageModal from '@/components/ImageModal';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { reveal, useMotion } from '@/lib/motion';
 import type { PhotoId } from '@/lib/photos';
 
 const ApartmentTwo: React.FC = () => {
   const { t, language } = useLanguage();
   const de = language === 'de';
   const [selected, setSelected] = useState<RoomImage | null>(null);
+
+  const ref = useMotion<HTMLDivElement>(reveal, [language]);
 
   const openImage = (src: PhotoId, alt: string) => setSelected({ src, alt });
   const closeImage = useCallback(() => setSelected(null), []);
@@ -17,17 +22,17 @@ const ApartmentTwo: React.FC = () => {
     ids.map((src, i) => ({ src, alt: de ? `${nameDe} Ansicht ${i + 1}` : `${nameEn} View ${i + 1}` }));
 
   return (
-    <div id="wohnung2">
+    <div ref={ref} id="wohnung2">
       <section className="band bg-white">
-        <div className="wrap space-y-20 md:space-y-28">
-          <p className="max-w-[52rem] text-xl leading-relaxed">
+        <div className="wrap space-y-24 md:space-y-40">
+          <p className="max-w-[62rem] font-['Young_Serif',serif] text-[clamp(1.35rem,1.05rem+1.5vw,2.25rem)] leading-[1.35]">
             {de
               ? 'Wir bieten Ihnen eine gemütliche, vollständig möblierte 3-Zimmer-Wohnung im Obergeschoss in unserem Ferienhaus in Crailsheim-Roßfeld. Die Wohnung wurde mit Blick auf Komfort und zeitgemäßes Wohnen eingerichtet und eignet sich ideal für Paare, kleine Gruppen und Feriengäste.'
               : 'We offer you a cozy, fully furnished 3-room apartment on the upper floor in our vacation home in Crailsheim-Roßfeld. The apartment was furnished with comfort and contemporary living in mind and is ideal for couples, small groups, and vacationers.'}
           </p>
 
           <div>
-            <h2 className="mb-10">{de ? 'Wohnungsausstattung im Detail' : 'Apartment details'}</h2>
+            <Title text={de ? 'Wohnungsausstattung im Detail' : 'Apartment details'} className="mb-12" />
             <Room
               id="checkin"
               title={de ? 'Sicherer Eingangsbereich' : 'Secure entrance area'}
@@ -42,8 +47,8 @@ const ApartmentTwo: React.FC = () => {
             </Room>
           </div>
 
-          <div id="bedrooms" className="space-y-14">
-            <h2>{de ? 'Zwei komfortable Schlafzimmer' : 'Two comfortable bedrooms'}</h2>
+          <div id="bedrooms" className="space-y-16 md:space-y-28">
+            <Title text={de ? 'Zwei komfortable Schlafzimmer' : 'Two comfortable bedrooms'} />
             <Room
               title={de ? 'Großes Schlafzimmer (Hauptschlafzimmer)' : 'Large Bedroom (Master Bedroom)'}
               images={[
@@ -156,13 +161,22 @@ const ApartmentTwo: React.FC = () => {
         </div>
       </section>
 
-      <section id="roofterrace" className="band bg-leaf text-white [&_.round-btn]:text-leaf [&_.text-ink-soft]:text-white">
+      <section id="roofterrace" className="band bg-leaf text-white [&_.round-btn]:text-leaf [&_.text-ink-soft]:text-white !pt-0">
+        <div className="relative mb-16 h-[62vw] max-h-[86svh] overflow-hidden md:mb-24">
+          <Photo
+            id="w2-dachterrasse-1"
+            alt=""
+            sizes="max(100vw, 130svh)"
+            className="h-full w-full scale-[1.18] object-cover"
+            drift
+          />
+        </div>
         <div className="wrap">
           <Room
-            images={views(['w2-dachterrasse-1', 'w2-dachterrasse-2'], 'Dachterrasse', 'Roof Terrace')}
+            images={views(['w2-dachterrasse-2', 'w2-dachterrasse-1'], 'Dachterrasse', 'Roof Terrace')}
             onImageClick={openImage}
           >
-            <h2>{de ? 'Große Dachterrasse mit Überdachung' : 'Large covered roof terrace'}</h2>
+            <Title text={de ? 'Große Dachterrasse mit Überdachung' : 'Large covered roof terrace'} />
             <p>
               {de
                 ? 'Das Highlight der Wohnung ist die große Dachterrasse mit teilweiser Überdachung. Von hier aus haben Sie einen wunderschönen Ausblick und können sowohl sonnige als auch schattige Plätze genießen.'

@@ -1,4 +1,4 @@
-// Webversionen der Fotos aus /img, erzeugt in zwei Größen (längste Seite 800 und 1600 px).
+// Webversionen der Fotos aus /img, erzeugt in zwei Größen (längste Seite 800 und 1600 px, Titelbilder zusätzlich 2400 px).
 // Wert: Breite und Höhe der großen Version.
 export const photos = {
   'w1-bad-1': [1205, 1600],
@@ -10,6 +10,8 @@ export const photos = {
   'w2-eingang': [1067, 1600],
   // Zuschnitt ohne Nachbargrundstück
   'haus-aussen': [1145, 1353],
+  // Hof, Garten und Haus. Das Nachbargrundstück ist durch Hecke, Bäume und Himmel ersetzt
+  'haus-garten': [1600, 1135],
   'haus-eingangsbereich-haus': [1200, 1600],
   'w1-eingangsbereich-wohnung': [1600, 1200],
   'w1-flur': [1245, 1600],
@@ -47,5 +49,12 @@ export const photos = {
 
 export type PhotoId = keyof typeof photos;
 
-export const photoUrl = (id: PhotoId, size: 800 | 1600) =>
+export const photoUrl = (id: PhotoId, size: 800 | 1600 | 2400) =>
   `${import.meta.env.BASE_URL}img/web/${id}-${size}.webp`;
+
+/** Breite der 2400er Version, soweit vorhanden */
+export const largeWidths: Partial<Record<PhotoId, number>> = {
+  'haus-garten': 2400,
+  'w1-wohnzimmer-4': 2304,
+  'w2-dachterrasse-2': 2304,
+};

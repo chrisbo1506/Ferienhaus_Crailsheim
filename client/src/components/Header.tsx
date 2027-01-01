@@ -6,8 +6,12 @@ import { useLanguage } from '@/contexts/LanguageContext';
 const Header: React.FC = () => {
   const { switchLanguage, language } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [location, navigate] = useLocation();
   const de = language === 'de';
+
+  // Auf Seiten mit großem Startbild liegt die Kopfzeile zuerst durchsichtig auf dem Foto
+  const clear = ['/', '/wohnung1', '/wohnung2', '/kontakt'].includes(location) && !scrolled && !menuOpen;
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -35,6 +39,13 @@ const Header: React.FC = () => {
   };
 
   useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false);
     document.addEventListener('keydown', onKey);
@@ -50,13 +61,17 @@ const Header: React.FC = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-sage-deep bg-white">
+    <header
+      className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
+        clear ? 'border-transparent bg-transparent text-white' : 'border-sage-deep bg-white text-ink'
+      }`}
+    >
       <div className="wrap flex h-16 items-center justify-between gap-4">
         <Link href="/" onClick={handleOverviewClick} className="flex items-center gap-3">
           <span className="plate h-9 w-11 text-lg" aria-hidden="true">
             48
           </span>
-          <span className="font-['Young_Serif',serif] text-lg leading-tight text-leaf sm:text-xl">Ferienhaus Crailsheim</span>
+          <span className="font-['Young_Serif',serif] text-lg leading-tight sm:text-xl">Ferienhaus Crailsheim</span>
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label={de ? 'Hauptnavigation' : 'Main navigation'}>
@@ -66,8 +81,8 @@ const Header: React.FC = () => {
               href={item.href}
               onClick={item.onClick}
               aria-current={item.active ? 'page' : undefined}
-              className={`rounded-lg px-3.5 py-2.5 font-medium transition-colors hover:bg-sage ${
-                item.active ? 'bg-sage text-leaf' : 'text-ink'
+              className={`rounded-lg px-3.5 py-2.5 font-medium transition-colors ${clear ? 'hover:bg-white/15' : 'hover:bg-sage'} ${
+                item.active ? (clear ? 'bg-white/20' : 'bg-sage') : ''
               }`}
             >
               {item.label}
@@ -76,7 +91,9 @@ const Header: React.FC = () => {
           <button
             type="button"
             onClick={switchLanguage}
-            className="ml-2 flex min-h-[44px] items-center gap-2 rounded-lg border border-leaf px-3.5 font-semibold text-leaf transition-colors hover:bg-sage"
+            className={`ml-2 flex min-h-[44px] items-center gap-2 rounded-lg border border-current px-3.5 font-semibold transition-colors ${
+              clear ? 'hover:bg-white/15' : 'hover:bg-sage'
+            }`}
             title={de ? 'Zur englischen Version wechseln' : 'Switch to German version'}
           >
             {de ? 'EN' : 'DE'}
@@ -86,7 +103,7 @@ const Header: React.FC = () => {
 
         <button
           type="button"
-          className="round-btn -mr-2 text-leaf lg:hidden"
+          className="round-btn -mr-2 lg:hidden"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"

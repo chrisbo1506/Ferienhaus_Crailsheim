@@ -3,7 +3,9 @@ import { Link } from 'wouter';
 import AvailabilityCalendar from '@/components/AvailabilityCalendar';
 import ImageCarousel, { RoomImage } from '@/components/ImageCarousel';
 import Photo from '@/components/Photo';
+import Words, { Title } from '@/components/Words';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { heroMotion, useMotion } from '@/lib/motion';
 import type { PhotoId } from '@/lib/photos';
 
 export type OpenImage = (src: PhotoId, alt: string) => void;
@@ -23,33 +25,37 @@ interface ApartmentHeadProps {
 export const ApartmentHead: React.FC<ApartmentHeadProps> = ({ title, text, facts, photo, photoAlt, photoPosition, rooms }) => {
   const { language } = useLanguage();
   const de = language === 'de';
+  const ref = useMotion<HTMLDivElement>(heroMotion);
   const chip = 'flex min-h-[40px] shrink-0 items-center whitespace-nowrap rounded-lg px-3.5 font-medium transition-colors';
 
   return (
     <>
-      <div className="bg-leaf text-white lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-        <div className="relative h-[34svh] min-h-[240px] lg:order-2 lg:h-auto lg:min-h-[520px]">
-          <Photo
-            id={photo}
-            alt={photoAlt}
-            sizes="(min-width: 1024px) 55vw, 100vw"
-            className="absolute inset-0 h-full w-full object-cover"
-            style={{ objectPosition: photoPosition }}
-            eager
-          />
-        </div>
-        <div className="flex items-center px-5 py-10 md:px-8 lg:py-14 lg:pl-[max(2rem,calc((100vw-1240px)/2+2rem))] lg:pr-12">
-          <div className="max-w-[34rem]">
-            <h1>{title}</h1>
-            <p className="mt-4 text-lg text-white/90">{text}</p>
-            <ul className="ticks mt-7 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
-              {facts.map((fact) => (
-                <li key={fact} className="font-medium">
-                  {fact}
-                </li>
-              ))}
-            </ul>
+      <div ref={ref} className="stage flex h-[92svh] min-h-[600px] flex-col justify-end">
+        <div data-hero-depth="" className="absolute inset-0">
+          <div data-hero-photo="" className="h-full w-full">
+            <Photo
+              id={photo}
+              alt={photoAlt}
+              sizes="max(100vw, 138svh)"
+              className="h-full w-full object-cover"
+              style={{ objectPosition: photoPosition }}
+              eager
+            />
           </div>
+        </div>
+        <div className="stage-shade" />
+        <div className="wrap relative pb-8 md:pb-10">
+          <h1 className="text-[clamp(3.6rem,1rem+12.5vw,13rem)] leading-[0.95] tracking-[-0.025em]">
+            <Words text={title} />
+          </h1>
+          <p data-hero-rest="" className="mt-4 max-w-[42rem] lg:mt-9 text-lg md:text-xl">
+            {text}
+          </p>
+          <ul data-hero-rest="" className="mt-6 flex flex-wrap gap-x-6 gap-y-1 border-t border-white/40 pt-4 font-medium md:gap-x-10 md:text-lg">
+            {facts.map((fact) => (
+              <li key={fact}>{fact}</li>
+            ))}
+          </ul>
         </div>
       </div>
 
@@ -80,12 +86,12 @@ export const Room: React.FC<{
   onImageClick: OpenImage;
   children: React.ReactNode;
 }> = ({ id, title, images = [], onImageClick, children }) => (
-  <div id={id} className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-14">
-    <div className="space-y-4">
-      {title && <h3>{title}</h3>}
+  <div id={id} className="grid grid-cols-1 gap-7 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+    <div className="space-y-5 lg:sticky lg:top-40 lg:self-start">
+      {title && <Title as="h3" text={title} className="text-[clamp(1.6rem,0.6rem+1.6vw,2.25rem)]" />}
       {children}
     </div>
-    <ImageCarousel images={images} onImageClick={onImageClick} />
+    <ImageCarousel images={images} onImageClick={onImageClick} className="min-w-0" />
   </div>
 );
 
@@ -210,10 +216,10 @@ export const Booking: React.FC<{ rows: [label: string, value: string][] }> = ({ 
       <section id="prices" className="band bg-white">
         <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-14">
           <div>
-            <h2>{t('pricing')}</h2>
+            <Title text={t('pricing')} />
             <p className="mt-6 font-medium">{t('basePrice')}</p>
             <p>
-              <span className="font-['Young_Serif',serif] text-6xl leading-tight">€98</span>
+              <span className="font-['Young_Serif',serif] text-[clamp(5rem,3rem+7vw,9rem)] leading-none">€98</span>
               <span className="text-lg">{t('perNight')}</span>
             </p>
             <p>{t('twoPeople')}</p>
@@ -262,7 +268,7 @@ export const Booking: React.FC<{ rows: [label: string, value: string][] }> = ({ 
       </section>
 
       <section id="availability" className="wrap pb-16 md:pb-24">
-        <h2 className="mb-8">{t('availability')}</h2>
+        <Title text={t('availability')} className="mb-8" />
         <AvailabilityCalendar />
       </section>
 

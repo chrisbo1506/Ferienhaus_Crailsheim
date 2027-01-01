@@ -1,116 +1,146 @@
 import React from 'react';
 import { Link } from 'wouter';
-import { Bus, Dumbbell, Ticket, ShoppingBasket, UtensilsCrossed, LucideIcon } from 'lucide-react';
+import { Bus, Dumbbell, LucideIcon, ShoppingBasket, Ticket, UtensilsCrossed } from 'lucide-react';
 import AvailabilityCalendar from '@/components/AvailabilityCalendar';
 import Embed from '@/components/Embed';
+import Route, { Stop } from '@/components/home/Route';
+import { Title } from '@/components/Words';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { reveal, useMotion } from '@/lib/motion';
 
 const Location: React.FC = () => {
   const { t, language } = useLanguage();
   const de = language === 'de';
+  const ref = useMotion<HTMLDivElement>(reveal, [language]);
 
-  const groups: { icon: LucideIcon; title: string; places: [name: string, distance?: string][] }[] = [
+  // Nach Entfernung sortiert. Die Symbole stehen für die Gruppen Einkaufen, Freizeit, Sport und Nahverkehr.
+  const stops: Stop[] = [
+    { distance: '100 m', places: [{ name: t('busStop'), icon: Bus }] },
+    { distance: '0,25 km', places: [{ name: 'Bäckerei Hessenauer', icon: ShoppingBasket }] },
+    { distance: '0,4 km', places: [{ name: 'Bel Vital', icon: Dumbbell }] },
+    { distance: '0,6 km', places: [{ name: 'Kaufland', icon: ShoppingBasket }] },
     {
-      icon: ShoppingBasket,
-      title: t('shopping'),
-      places: [['Aldi Süd', '0,8 km'], ['Kaufland', '0,6 km'], ['Bäckerei Hessenauer', '0,25 km'], [t('moreShops')]],
-    },
-    {
-      icon: Ticket,
-      title: t('leisure'),
+      distance: '0,8 km',
       places: [
-        ['Saunalandschaft Parc Vital', '2,1 km'],
-        ['Freibad Crailsheim', '2,1 km'],
-        [t('cinemaCity'), '3,3 km'],
-        [t('beatBowl'), '6,6 km'],
+        { name: 'Aldi Süd', icon: ShoppingBasket },
+        { name: t('fitnessStudio1'), icon: Dumbbell },
       ],
     },
     {
+      distance: '2,1 km',
+      places: [
+        { name: 'Saunalandschaft Parc Vital', icon: Ticket },
+        { name: 'Freibad Crailsheim', icon: Ticket },
+      ],
+    },
+    { distance: '3,3 km', places: [{ name: t('cinemaCity'), icon: Ticket }] },
+    { distance: '6,6 km', places: [{ name: t('beatBowl'), icon: Ticket }] },
+  ];
+
+  const legend: [LucideIcon, string][] = [
+    [ShoppingBasket, t('shopping')],
+    [Ticket, t('leisure')],
+    [Dumbbell, t('sports')],
+    [Bus, t('publicTransport')],
+  ];
+
+  const more: { icon: LucideIcon; title: string; places: string[] }[] = [
+    {
       icon: UtensilsCrossed,
       title: t('gastronomy'),
-      places: [[t('localRestaurants')], [t('pizzeria')], [t('sushiRestaurant')], [t('kebabHouse')], ["McDonald's"], ['Subway']],
+      places: [t('localRestaurants'), t('pizzeria'), t('sushiRestaurant'), t('kebabHouse'), "McDonald's", 'Subway'],
     },
-    { icon: Dumbbell, title: t('sports'), places: [[t('fitnessStudio1'), '0,8 km'], ['Bel Vital', '0,4 km']] },
+    { icon: ShoppingBasket, title: t('shopping'), places: [t('moreShops')] },
     {
       icon: Bus,
       title: t('publicTransport'),
       places: [
-        [t('busStop'), '100 m'],
-        [
-          de ? 'Bahnhof Crailsheim' : 'Crailsheim train station',
-          de ? 'unter 10 Min. mit dem Bus' : 'less than 10 min by bus',
-        ],
+        de ? 'Bahnhof Crailsheim: unter 10 Min. mit dem Bus' : 'Crailsheim train station: less than 10 min by bus',
       ],
     },
   ];
 
   return (
-    <>
+    <div ref={ref} className="overflow-x-clip">
       <section className="bg-sage" id="location">
         <div className="wrap band">
-          <div className="grid gap-4 lg:grid-cols-2 lg:gap-16">
-            <h2>{t('locationEnvironment')}</h2>
-            <p className="text-lg">{t('perfectLocation')}</p>
-          </div>
-
-          <div className="mt-10 overflow-hidden rounded-xl bg-white lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-            <div className="p-6 md:p-8">
-              <h3>{t('address')}</h3>
-              <p className="mt-3 text-lg">
-                Im Schanzbuck 48
-                <br />
-                74564 Crailsheim-Roßfeld
-              </p>
-              <p className="mt-4 text-base text-ink-soft">{t('clickMap')}</p>
+          <div className="grid gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <Title
+                text={t('locationEnvironment')}
+                className="text-[clamp(2.3rem,1rem+5vw,5.25rem)] leading-[1.02] tracking-[-0.015em]"
+              />
+              <p className="mt-6 max-w-[34rem] text-lg md:text-xl">{t('perfectLocation')}</p>
+              <p className="mt-5 max-w-[34rem]">{t('locationDescription')}</p>
             </div>
-            <Embed
-              src={`https://maps.google.com/maps?width=100%25&height=250&hl=${language}&q=Im+Schanzbuck+48,+74564+Crailsheim&t=&z=13&ie=UTF8&iwloc=B&output=embed`}
-              title="Location Map"
-              className="h-[300px] lg:h-[380px]"
-            />
+            <div>
+              <h3 className="mb-4">{t('nearby')}</h3>
+              <ul className="mb-9 flex flex-wrap gap-x-6 gap-y-2 text-base text-ink-soft">
+                {legend.map(([Icon, label]) => (
+                  <li key={label} className="flex items-center gap-2">
+                    <Icon size={18} aria-hidden="true" />
+                    {label}
+                  </li>
+                ))}
+              </ul>
+              <Route stops={stops} />
+            </div>
           </div>
 
-          <h3 className="mt-14">{t('nearby')}</h3>
-          <div className="mt-6 gap-x-12 md:columns-2 lg:columns-3">
-            {groups.map(({ icon: Icon, title, places }) => (
-              <div key={title} className="mb-9 break-inside-avoid">
-                <h4 className="flex items-center gap-2.5 border-b-2 border-leaf pb-2.5 font-bold">
+          <div className="mt-16 grid gap-10 border-t-2 border-leaf pt-8 md:grid-cols-[2fr_1fr_1fr] md:gap-12 lg:mt-24">
+            {more.map(({ icon: Icon, title, places }) => (
+              <div key={title}>
+                <h4 className="mb-3 flex items-center gap-2.5 font-bold">
                   <Icon size={20} aria-hidden="true" />
                   {title}
                 </h4>
-                <ul>
-                  {places.map(([name, distance]) => (
-                    <li key={name} className="flex justify-between gap-4 border-b border-sage-deep py-2">
-                      <span>{name}</span>
-                      {distance && <span className="text-right text-ink-soft">{distance}</span>}
+                <ul className={places.length > 1 ? 'gap-x-8 sm:columns-2' : ''}>
+                  {places.map((place) => (
+                    <li key={place} className="py-1">
+                      {place}
                     </li>
                   ))}
                 </ul>
               </div>
             ))}
           </div>
+        </div>
 
-          <p className="mt-4 max-w-[46rem] text-lg">{t('locationDescription')}</p>
+        <div className="relative">
+          <Embed
+            src={`https://maps.google.com/maps?width=100%25&height=250&hl=${language}&q=Im+Schanzbuck+48,+74564+Crailsheim&t=&z=13&ie=UTF8&iwloc=B&output=embed`}
+            title="Location Map"
+            className="h-[380px] lg:h-[560px]"
+          />
+          <div className="bg-leaf p-6 text-white md:p-8 lg:absolute lg:bottom-10 lg:right-[max(2rem,calc((100vw-1360px)/2+2rem))] lg:w-[25rem] lg:rounded-xl">
+            <h3>{t('address')}</h3>
+            <p className="mt-3 text-lg">
+              Im Schanzbuck 48
+              <br />
+              74564 Crailsheim-Roßfeld
+            </p>
+            <p className="mt-4 text-base text-white/85">{t('clickMap')}</p>
+          </div>
         </div>
       </section>
 
       <section id="availability" className="band bg-white">
-        <div className="wrap">
-          <div className="mb-8 grid gap-4 lg:grid-cols-2 lg:gap-16">
-            <h2>{de ? 'Verfügbarkeit prüfen' : 'Check Availability'}</h2>
-            <p className="text-lg text-ink-soft">
+        <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
+          <div>
+            <Title text={de ? 'Verfügbarkeit prüfen' : 'Check Availability'} />
+            <p className="mt-5 text-lg text-ink-soft">
               {de
                 ? 'Überprüfen Sie hier die Verfügbarkeit unserer Ferienwohnung'
                 : 'Check the availability of our vacation apartment here'}
             </p>
+            <Link href="/kontakt" className="btn btn-leaf mt-7">
+              {de ? 'Jetzt anfragen & buchen' : 'Inquire & Book Now'}
+            </Link>
           </div>
           <AvailabilityCalendar />
-          <Link href="/kontakt" className="btn btn-leaf mt-6">
-            {de ? 'Jetzt anfragen & buchen' : 'Inquire & Book Now'}
-          </Link>
         </div>
       </section>
-    </>
+    </div>
   );
 };
 

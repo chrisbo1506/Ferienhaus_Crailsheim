@@ -31,7 +31,7 @@ const ApartmentOnePage: React.FC = () => {
         ]}
         photo="w1-wohnzimmer-4"
         photoAlt={de ? 'Wohnzimmer von Wohnung 1' : 'Living room of apartment 1'}
-        photoPosition="50% 60%"
+        photoPosition="22% 60%"
         rooms={[
           ['checkin', 'Check-In'],
           ['bedrooms', de ? 'Schlafzimmer' : 'Bedrooms'],
