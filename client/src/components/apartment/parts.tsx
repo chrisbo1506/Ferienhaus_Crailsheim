@@ -30,8 +30,8 @@ export const ApartmentHead: React.FC<ApartmentHeadProps> = ({ title, text, facts
 
   return (
     <>
-      <div ref={ref} className="stage -mt-[var(--head)] flex min-h-[94svh] flex-col lg:min-h-[max(94svh,640px)] lg:justify-end">
-        <div className="relative min-h-[260px] flex-1 overflow-hidden lg:absolute lg:inset-0">
+      <div ref={ref} className="stage flex min-h-[calc(94svh-var(--head))] flex-col rounded-t-[24px] lg:-mt-[var(--head)] lg:rounded-none lg:min-h-[max(94svh,640px)] lg:justify-end">
+        <div className="relative min-h-[200px] flex-1 overflow-hidden lg:absolute lg:inset-0">
         <div data-hero-depth="" className="absolute inset-0">
           <div data-hero-photo="" className="h-full w-full">
             <Photo

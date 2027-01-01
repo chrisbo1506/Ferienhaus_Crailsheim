@@ -26,7 +26,7 @@ const Home: React.FC = () => {
 
   return (
     <>
-      <div className="relative -mt-[var(--head)]">
+      <div className="relative lg:-mt-[var(--head)]">
         <Hero />
         <Welcome />
       </div>

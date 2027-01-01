@@ -61,7 +61,7 @@ const Header: React.FC = () => {
   return (
     <header className="sticky top-0 z-50">
       <div className={`bar ${scrolled || menuOpen ? 'bar-docked' : ''}`} />
-      <div className="wrap flex h-[var(--head)] items-center pt-2 justify-between gap-4">
+      <div className="wrap flex h-[var(--head)] items-center justify-between lg:pt-2 gap-4">
         <Link href="/" onClick={handleOverviewClick} className="shrink-0">
           <Logo wide className="h-10 w-auto lg:h-12" />
         </Link>
