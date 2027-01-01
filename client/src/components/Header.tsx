@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'wouter';
-import { Globe, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import Logo from '@/components/Logo';
 import { useLanguage } from '@/contexts/LanguageContext';
 
@@ -46,8 +46,16 @@ const Header: React.FC = () => {
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false);
+    // Am Computer gibt es das Menü nicht, beim Drehen oder Vergrößern deshalb schließen
+    const wide = window.matchMedia('(min-width: 1024px)');
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    wide.addEventListener('change', closeMenu);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      wide.removeEventListener('change', closeMenu);
+      document.body.style.overflow = '';
+    };
   }, [menuOpen]);
 
   const items: { label: string; href: string; active: boolean; onClick: (e: React.MouseEvent) => void }[] = [
@@ -57,6 +65,20 @@ const Header: React.FC = () => {
     { label: de ? 'Lage' : 'Location', href: '/#location', active: false, onClick: handleLocationClick },
     { label: de ? 'Kontakt' : 'Contact', href: '/kontakt', active: location === '/kontakt', onClick: closeMenu },
   ];
+
+  const languageSwitch = (
+    <button
+      type="button"
+      onClick={switchLanguage}
+      className="flex min-h-[44px] items-center gap-1.5 rounded-xl px-2.5 text-[0.9375rem] text-leaf transition-colors hover:bg-sage lg:ml-1"
+      aria-label={de ? 'Switch to English' : 'Auf Deutsch umschalten'}
+      lang={de ? 'en' : 'de'}
+    >
+      <span className={de ? 'font-bold' : 'font-medium opacity-70'}>DE</span>
+      <span aria-hidden="true" className="h-3.5 w-px bg-current opacity-40" />
+      <span className={de ? 'font-medium opacity-70' : 'font-bold'}>EN</span>
+    </button>
+  );
 
   return (
     <header className="sticky top-0 z-50">
@@ -80,36 +102,31 @@ const Header: React.FC = () => {
               {item.label}
             </Link>
           ))}
-          <button
-            type="button"
-            onClick={switchLanguage}
-            className="ml-1 flex min-h-[44px] items-center gap-2 rounded-xl px-3 font-semibold text-leaf transition-colors hover:bg-sage"
-            title={de ? 'Zur englischen Version wechseln' : 'Switch to German version'}
-          >
-            {de ? 'EN' : 'DE'}
-            <Globe size={17} aria-hidden="true" />
-          </button>
+          {languageSwitch}
           <Link href="/kontakt" className="btn btn-leaf ml-2 !hidden whitespace-nowrap xl:!inline-flex !px-5">
             {t('sendInquiry')}
           </Link>
         </nav>
 
-        <button
-          type="button"
-          className="round-btn -mr-2 text-leaf lg:hidden"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-          aria-label={de ? (menuOpen ? 'Menü schließen' : 'Menü öffnen') : menuOpen ? 'Close menu' : 'Open menu'}
-        >
-          {menuOpen ? <X size={26} aria-hidden="true" /> : <Menu size={26} aria-hidden="true" />}
-        </button>
+        <div className="flex items-center gap-1 lg:hidden">
+          {languageSwitch}
+          <button
+            type="button"
+            className="round-btn -mr-2 text-leaf"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={de ? (menuOpen ? 'Menü schließen' : 'Menü öffnen') : menuOpen ? 'Close menu' : 'Open menu'}
+          >
+            {menuOpen ? <X size={26} aria-hidden="true" /> : <Menu size={26} aria-hidden="true" />}
+          </button>
+        </div>
       </div>
 
       {menuOpen && (
         <nav
           id="mobile-menu"
-          className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--head))] overflow-y-auto bg-leaf text-white animate-in fade-in slide-in-from-top-2 duration-200 lg:hidden"
+          className="absolute inset-x-0 top-full h-[calc(100dvh-var(--head))] overflow-y-auto overscroll-contain bg-leaf text-white animate-in fade-in slide-in-from-top-2 duration-200 lg:hidden"
           aria-label={de ? 'Hauptnavigation' : 'Main navigation'}
         >
           <ul className="wrap py-3">
@@ -125,19 +142,6 @@ const Header: React.FC = () => {
                 </Link>
               </li>
             ))}
-            <li>
-              <button
-                type="button"
-                onClick={() => {
-                  switchLanguage();
-                  closeMenu();
-                }}
-                className="flex w-full items-center gap-3 py-4 text-left text-lg font-medium"
-              >
-                <Globe size={20} aria-hidden="true" />
-                {de ? 'Englische Version' : 'German Version'}
-              </button>
-            </li>
           </ul>
         </nav>
       )}
