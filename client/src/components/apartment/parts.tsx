@@ -30,8 +30,9 @@ export const ApartmentHead: React.FC<ApartmentHeadProps> = ({ title, text, facts
 
   return (
     <>
-      <div ref={ref} className="stage -mt-[var(--head)] flex h-[94svh] min-h-[640px] flex-col justify-end">
-        <div data-hero-depth="" className="absolute inset-x-0 top-0 h-[62%] lg:h-full">
+      <div ref={ref} className="stage -mt-[var(--head)] flex min-h-[94svh] flex-col lg:min-h-[max(94svh,640px)] lg:justify-end">
+        <div className="relative min-h-[260px] flex-1 overflow-hidden lg:absolute lg:inset-0">
+        <div data-hero-depth="" className="absolute inset-0">
           <div data-hero-photo="" className="h-full w-full">
             <Photo
               id={photo}
@@ -44,7 +45,8 @@ export const ApartmentHead: React.FC<ApartmentHeadProps> = ({ title, text, facts
           </div>
         </div>
         <div className="stage-shade" />
-        <div className="wrap relative pb-8 md:pb-10">
+        </div>
+        <div className="wrap relative -mt-10 pb-7 md:pb-10 lg:mt-0">
           <h1 className="text-[clamp(3.4rem,1rem+10.5vw,11rem)] leading-[0.95] tracking-[-0.025em]">
             <Words text={title} />
           </h1>

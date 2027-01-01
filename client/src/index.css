@@ -209,7 +209,7 @@
 
   /* Große Überschrift der Kapitel */
   .display {
-    font-size: clamp(2.3rem, 1rem + 5.2vw, 6rem);
+    font-size: clamp(1.9rem, 0.85rem + 5.5vw, 6rem);
     line-height: 1.03;
     letter-spacing: -0.015em;
   }
@@ -222,7 +222,7 @@
 
   .stage-shade {
     @apply pointer-events-none absolute inset-0;
-    background: linear-gradient(to top, var(--leaf) 39%, rgb(29 59 44 / 0.86) 46%, rgb(29 59 44 / 0.4) 54%, rgb(29 59 44 / 0) 64%);
+    background: linear-gradient(to top, var(--leaf), rgb(29 59 44 / 0.72) 12%, rgb(29 59 44 / 0.25) 24%, rgb(29 59 44 / 0) 36%);
   }
 
   @media (min-width: 1024px) {

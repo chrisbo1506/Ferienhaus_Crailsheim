@@ -30,9 +30,10 @@ const Hero: React.FC = () => {
   });
 
   return (
-    <section ref={ref} id="uebersicht" className="stage !sticky top-0 flex h-[100svh] min-h-[620px] flex-col justify-end">
-      <div data-window="" className="absolute inset-0 overflow-hidden">
-        <div data-depth="" className="h-[62%] w-full lg:h-full">
+    <section ref={ref} id="uebersicht" className="stage flex min-h-[100svh] flex-col lg:min-h-[max(100svh,620px)] lg:justify-end [@media(min-height:590px)]:!sticky [@media(min-height:590px)]:top-0">
+      {/* Am Handy steht das Foto über dem Text und bekommt den Platz, den er übrig lässt. So bleibt das Haus immer frei. */}
+      <div data-window="" className="relative min-h-[250px] flex-1 overflow-hidden lg:absolute lg:inset-0">
+        <div data-depth="" className="absolute inset-0">
           <div data-photo="" className="h-full w-full">
             <Photo
               id="haus-titel"
@@ -50,33 +51,33 @@ const Hero: React.FC = () => {
         <div className="stage-shade" />
       </div>
 
-      <div data-copy="" className="wrap relative isolate pb-8 md:pb-12">
+      <div data-copy="" className="wrap relative isolate -mt-5 pb-5 md:pb-12 lg:mt-0">
         {/* Abdunklung wächst mit dem Text, damit er auf jeder Bildschirmhöhe lesbar bleibt */}
         <div
           aria-hidden="true"
-          className="absolute -top-20 bottom-0 left-1/2 -z-10 w-screen -translate-x-1/2 bg-[linear-gradient(to_top,rgb(29_59_44/0.8)_50%,rgb(29_59_44/0.62)_75%,transparent)] lg:-top-28"
+          className="absolute bottom-0 left-1/2 -z-10 hidden w-screen -translate-x-1/2 bg-[linear-gradient(to_top,rgb(29_59_44/0.8)_50%,rgb(29_59_44/0.62)_75%,transparent)] lg:-top-28 lg:block"
         />
-        <h1 className="text-[min(8.5vw,3.75rem)] lg:text-[min(4.9vw,4.7rem)] leading-[1.04] tracking-[-0.015em]">
+        <h1 className="text-[min(7.7vw,3.75rem)] lg:text-[min(4.9vw,4.7rem)] leading-[1.04] tracking-[-0.015em]">
           <Words text={t('welcome')} />
         </h1>
-        <div className="mt-4 flex flex-col justify-between gap-5 md:mt-6 md:gap-6 xl:flex-row xl:items-end">
+        <div className="mt-3.5 flex flex-col justify-between gap-4 md:mt-6 md:gap-6 xl:flex-row xl:items-end">
           <div>
             <p data-rest="" className="inline-flex items-baseline gap-2.5 rounded-full bg-leaf-soft px-4 py-1.5 font-semibold md:px-5 md:py-2 md:text-lg">
               <span className="whitespace-nowrap font-['Young_Serif',serif] text-xl font-normal text-sun md:text-2xl">{de ? '10 % Rabatt' : '10% off'}</span>
               {de ? 'ab 4 Wochen' : 'from 4 weeks'}
             </p>
-            <p data-rest="" className="mt-4 text-lg font-semibold text-sun md:text-2xl">
+            <p data-rest="" className="mt-2.5 text-lg font-semibold md:mt-4 text-sun md:text-2xl">
               {de ? 'Ankommen. Wohlfühlen. Zuhause sein.' : 'Arrive. Unwind. Feel at home.'}
             </p>
           </div>
-          <div data-rest="" className="grid grid-cols-2 gap-3 lg:flex">
-            <Link href="/kontakt" className="btn btn-sun col-span-2 min-h-[56px] px-8 text-lg">
+          <div data-rest="" className="grid grid-cols-2 gap-2.5 lg:flex lg:gap-3">
+            <Link href="/kontakt" className="btn btn-sun col-span-2 min-h-[52px] lg:min-h-[56px] px-8 text-lg">
               {t('sendInquiry')}
             </Link>
-            <Link href="/wohnung1" className="btn btn-line !px-2 lg:!px-5">
+            <Link href="/wohnung1" className="btn btn-line whitespace-nowrap !px-1 text-[clamp(0.8rem,3.75vw,1rem)] lg:!px-5">
               {t('discoverApartment1')}
             </Link>
-            <Link href="/wohnung2" className="btn btn-line !px-2 lg:!px-5">
+            <Link href="/wohnung2" className="btn btn-line whitespace-nowrap !px-1 text-[clamp(0.8rem,3.75vw,1rem)] lg:!px-5">
               {de ? 'Wohnung 2 entdecken' : 'Discover Apartment 2'}
             </Link>
           </div>
