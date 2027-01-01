@@ -2,10 +2,9 @@ import React from 'react';
 import { FaGoogle } from 'react-icons/fa';
 import { useLanguage } from '@/contexts/LanguageContext';
 
-// Vorläufig: Google-Maps-Suche nach der Adresse. Sobald die Links aus dem Google-Unternehmensprofil da sind,
-// hier eintragen (Profil ansehen: https://g.page/r/…, Bewertung schreiben: https://g.page/r/…/review).
-const googleProfileUrl =
-  'https://www.google.com/maps/search/?api=1&query=Ferienhaus%20Im%20Schanzbuck%2048%2C%2074564%20Crailsheim';
+// Teilen-Link zum Google-Eintrag, von Christian geschickt
+const googleProfileUrl = 'https://share.google/moO4FD5dD1mhAgDfO';
+// Vorläufig derselbe Link. Der Link zum Verfassen (https://g.page/r/…/review) kommt hierher, sobald er da ist.
 const googleReviewUrl = googleProfileUrl;
 
 const Reviews: React.FC = () => {
