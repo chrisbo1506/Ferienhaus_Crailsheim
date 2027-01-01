@@ -16,7 +16,7 @@ const ImprintPage: React.FC = () => {
             // Deutsche Version
             <div className="space-y-6 text-ink">
               <section>
-                <h2 className="text-xl font-semibold mb-3">Angaben gemäß § 5 TMG</h2>
+                <h2 className="text-xl font-semibold mb-3">Angaben gemäß § 5 DDG</h2>
                 <p className="mb-3">
                   Claudia Boger<br />
                   Im Schanzbuck 48<br />
@@ -33,7 +33,7 @@ const ImprintPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3">Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h2>
+                <h2 className="text-xl font-semibold mb-3">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
                 <p className="mb-3">
                   Claudia Boger<br />
                   Im Schanzbuck 48<br />
@@ -44,7 +44,7 @@ const ImprintPage: React.FC = () => {
               <section>
                 <h2 className="text-xl font-semibold mb-3">Haftung für Inhalte</h2>
                 <p className="mb-3">
-                  Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
+                  Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach Art. 8 des Digital Services Act (Verordnung (EU) 2022/2065) sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
                 </p>
                 <p className="mb-3">
                   Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.
@@ -79,7 +79,7 @@ const ImprintPage: React.FC = () => {
             // Englische Version
             <div className="space-y-6 text-ink">
               <section>
-                <h2 className="text-xl font-semibold mb-3">Information according to § 5 TMG</h2>
+                <h2 className="text-xl font-semibold mb-3">Information according to § 5 DDG</h2>
                 <p className="mb-3">
                   Claudia Boger<br />
                   Im Schanzbuck 48<br />
@@ -96,7 +96,7 @@ const ImprintPage: React.FC = () => {
               </section>
               
               <section>
-                <h2 className="text-xl font-semibold mb-3">Responsible for content according to § 55 Abs. 2 RStV</h2>
+                <h2 className="text-xl font-semibold mb-3">Responsible for content according to § 18 Abs. 2 MStV</h2>
                 <p className="mb-3">
                   Claudia Boger<br />
                   Im Schanzbuck 48<br />
@@ -107,7 +107,7 @@ const ImprintPage: React.FC = () => {
               <section>
                 <h2 className="text-xl font-semibold mb-3">Liability for Content</h2>
                 <p className="mb-3">
-                  As a service provider, we are responsible for our own content on these pages in accordance with § 7 paragraph 1 of the TMG (German Telemedia Act). According to §§ 8 to 10 TMG, however, we as service providers are not obligated to monitor transmitted or stored third-party information or to research circumstances that indicate illegal activity.
+                  As a service provider, we are responsible for our own content on these pages in accordance with general law. According to Art. 8 of the Digital Services Act (Regulation (EU) 2022/2065), however, we as service providers are not obligated to monitor transmitted or stored third-party information or to research circumstances that indicate illegal activity.
                 </p>
                 <p className="mb-3">
                   Obligations to remove or block the use of information under general law remain unaffected. However, liability in this regard is only possible from the time of knowledge of a specific legal violation. Upon becoming aware of such legal violations, we will remove this content immediately.
