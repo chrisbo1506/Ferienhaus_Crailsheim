@@ -69,11 +69,13 @@ const Gallery: React.FC<GalleryProps> = ({ images, onImageClick, ratio, sizes, c
                   id={image.src}
                   alt={onImageClick ? '' : image.alt}
                   sizes={sizes}
-                  className="relative h-full w-full object-contain"
+                  className="absolute inset-0 h-full w-full object-contain"
                 />
               </>
             );
-            const slide = 'relative block h-full w-full shrink-0 snap-always overflow-hidden';
+            // Foto und Vorschau liegen absolut im Rahmen. Mit Prozenthöhen im Fluss wurde das Foto in Safari höher als der
+            // Rahmen und ließ sich darin verschieben.
+            const slide = 'relative block w-full shrink-0 snap-always overflow-hidden';
             return onImageClick ? (
               <button
                 type="button"

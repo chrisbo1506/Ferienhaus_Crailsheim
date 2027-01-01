@@ -21,8 +21,8 @@ const Apartments: React.FC = () => {
   const de = language === 'de';
 
   const ref = useMotion<HTMLElement>(
-    (root, desktop) => {
-      reveal(root, desktop);
+    (root, desktop, mouse) => {
+      reveal(root, desktop, mouse);
       root.querySelectorAll('[data-plate]').forEach((plate) => {
         gsap.from(plate, {
           rotation: -14,
@@ -33,7 +33,7 @@ const Apartments: React.FC = () => {
           scrollTrigger: { trigger: plate, start: 'top 90%', once: true },
         });
       });
-      if (!desktop) return;
+      if (!mouse) return;
       // Bild gleitet vom Rand herein, während das Kapitel hochfährt
       root.querySelectorAll('[data-media]').forEach((media, i) => {
         gsap.from(media, {

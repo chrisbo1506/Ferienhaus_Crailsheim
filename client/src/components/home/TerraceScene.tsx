@@ -4,19 +4,20 @@ import Photo from '@/components/Photo';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { gsap, useMotion } from '@/lib/motion';
 
-/** Abend auf der Dachterrasse: Das Foto wächst beim Scrollen vom Fenster auf den ganzen Bildschirm */
+/** Abend auf der Dachterrasse: Das Foto wächst mit Maus beim Scrollen auf den ganzen Bildschirm, auf Touch-Geräten steht es ganz und ruhig da */
 const TerraceScene: React.FC = () => {
   const { language } = useLanguage();
   const de = language === 'de';
 
-  const ref = useMotion<HTMLElement>((root, desktop) => {
+  const ref = useMotion<HTMLElement>((root, _desktop, mouse) => {
+    if (!mouse) return;
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: { trigger: root, start: 'top 35%', end: 'bottom bottom', scrub: true },
     });
     tl.fromTo(
       root.querySelector('[data-window]'),
-      { clipPath: desktop ? 'inset(16% 32% 30% 32% round 28px)' : 'inset(18% 16% 40% 16% round 28px)' },
+      { clipPath: 'inset(16% 32% 30% 32% round 28px)' },
       { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 0.68 },
       0,
     )
@@ -27,19 +28,19 @@ const TerraceScene: React.FC = () => {
 
   return (
     <section ref={ref} className="scene relative bg-leaf text-white">
-      <div className="sticky top-0 flex h-[100svh] flex-col justify-end overflow-hidden">
-        <div data-window="" className="absolute inset-0">
+      <div className="flex flex-col gap-8 py-12 md:py-16 mouse:sticky mouse:top-0 mouse:h-[100svh] mouse:justify-end mouse:gap-0 mouse:overflow-hidden mouse:py-0">
+        <div data-window="" className="wrap relative mouse:absolute mouse:inset-0 mouse:max-w-none mouse:p-0">
           <div data-zoom="" className="h-full w-full">
             <Photo
               id="w2-dachterrasse-2"
               alt={de ? 'Gedeckter Tisch auf der Dachterrasse bei Sonnenuntergang' : 'Table on the roof terrace at sunset'}
               sizes="max(100vw, 150svh)"
-              className="h-full w-full object-cover object-[28%_50%] lg:object-[50%_40%]"
+              className="mx-auto h-auto max-h-[80svh] w-auto max-w-full rounded-[20px] mouse:h-full mouse:max-h-none mouse:w-full mouse:rounded-none mouse:object-cover mouse:object-[50%_40%]"
             />
           </div>
-          <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(14_20_16/0.88),rgb(14_20_16/0.35)_45%,transparent_70%)]" />
+          <div className="absolute inset-0 hidden mouse:block bg-[linear-gradient(to_top,rgb(14_20_16/0.88),rgb(14_20_16/0.35)_45%,transparent_70%)]" />
         </div>
-        <div className="wrap relative pb-10 md:pb-14">
+        <div className="wrap relative mouse:pb-14">
           <h2 className="max-w-[16ch] display">
             {de ? 'Große Dachterrasse mit Überdachung' : 'Large covered roof terrace'}
           </h2>

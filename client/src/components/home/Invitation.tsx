@@ -11,7 +11,7 @@ const Invitation: React.FC = () => {
   const ref = useMotion<HTMLElement>(reveal, [language]);
 
   return (
-    <section ref={ref} className="overflow-hidden bg-leaf text-white lg:grid lg:min-h-[92svh] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+    <section ref={ref} className="overflow-hidden bg-leaf text-white md:grid mouse:min-h-[92svh] md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
       <div className="flex flex-col justify-between gap-12 px-5 py-16 md:px-8 md:py-24 lg:pl-[max(2rem,calc((100vw-1360px)/2+2rem))] lg:pr-14">
         <Title
           text={de ? 'Bereit für einen angenehmen Aufenthalt?' : 'Ready for a comfortable stay?'}
@@ -28,12 +28,12 @@ const Invitation: React.FC = () => {
           </Link>
         </div>
       </div>
-      <div className="relative h-[110vw] max-h-[620px] overflow-hidden lg:h-auto lg:max-h-none">
+      <div className="relative overflow-hidden md:my-12 md:mr-8 md:self-center md:rounded-[20px] mouse:m-0 mouse:self-auto mouse:rounded-none">
         <Photo
           id="w1-wohnzimmer-3"
           alt={de ? 'Sonnenblumen im Wohnzimmer von Wohnung 1' : 'Sunflowers in the living room of apartment 1'}
           sizes="(min-width: 1024px) 45vw, 100vw"
-          className="absolute inset-0 h-full w-full origin-right scale-[1.18] object-cover object-[100%_20%]"
+          className="h-auto w-full mouse:absolute mouse:inset-0 mouse:h-full mouse:origin-right mouse:scale-[1.18] mouse:object-cover mouse:object-[100%_20%]"
           drift
         />
       </div>

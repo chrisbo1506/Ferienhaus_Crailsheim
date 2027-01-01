@@ -6,6 +6,8 @@ export default {
   content: ["./client/index.html", "./client/src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
+      // Großer Bildschirm mit Maus: nur dort wandern Bilder beim Scrollen, auf Touch-Geräten bleiben sie ganz und ruhig
+      screens: { mouse: { raw: '(min-width: 1024px) and (pointer: fine)' } },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",

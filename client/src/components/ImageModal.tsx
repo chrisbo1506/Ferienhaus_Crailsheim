@@ -55,7 +55,7 @@ const ImageModal: React.FC<ImageModalProps> = ({ isOpen, onClose, imageSrc, imag
       <img
         src={photoUrl(imageSrc, 1600)}
         alt={imageAlt}
-        className="max-h-[82vh] max-w-full rounded-lg object-contain"
+        className="max-h-[82svh] max-w-full rounded-lg object-contain"
         onClick={(e) => e.stopPropagation()}
       />
       <p className="text-white">{imageAlt}</p>

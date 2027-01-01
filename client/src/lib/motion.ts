@@ -9,7 +9,7 @@ document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
 export { gsap };
 
-type Build = (root: HTMLElement, desktop: boolean) => void;
+type Build = (root: HTMLElement, desktop: boolean, mouse: boolean) => void;
 
 /**
  * Bewegung für einen Abschnitt. Läuft nur ohne "Bewegung reduzieren" und räumt beim Seiten- oder
@@ -22,9 +22,9 @@ export function useMotion<T extends HTMLElement>(build: Build, deps: unknown[] =
     const root = ref.current;
     if (!root) return;
     const mm = gsap.matchMedia(root);
-    mm.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width: 1024px)' }, (context) => {
-      const { motion, desktop } = context.conditions as { motion: boolean; desktop: boolean };
-      if (motion) build(root, desktop);
+    mm.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width: 1024px)', mouse: '(min-width: 1024px) and (pointer: fine)' }, (context) => {
+      const { motion, desktop, mouse } = context.conditions as Record<'motion' | 'desktop' | 'mouse', boolean>;
+      if (motion) build(root, desktop, mouse);
     });
     return () => mm.revert();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -34,7 +34,7 @@ export function useMotion<T extends HTMLElement>(build: Build, deps: unknown[] =
 }
 
 /** Gemeinsame Bausteine: Überschriften, Bilder und Tiefenwirkung, gesteuert über data-Attribute */
-export const reveal: Build = (root) => {
+export const reveal: Build = (root, _desktop, mouse) => {
   root.querySelectorAll<HTMLElement>('[data-title]').forEach((title) => {
     gsap.from(title.querySelectorAll('.word > span'), {
       yPercent: 115,
@@ -60,7 +60,8 @@ export const reveal: Build = (root) => {
     );
   });
 
-  // Das Bild ist höher als sein Rahmen und gleitet beim Scrollen darin
+  // Mit Maus: Das Bild ist höher als sein Rahmen und gleitet beim Scrollen darin
+  if (!mouse) return;
   root.querySelectorAll<HTMLElement>('[data-drift]').forEach((img) => {
     gsap.fromTo(
       img,
@@ -75,7 +76,7 @@ export const reveal: Build = (root) => {
 };
 
 /** Kopfbereich der Unterseiten: Foto setzt sich, Titel und Text kommen nach */
-export const heroMotion: Build = (root) => {
+export const heroMotion: Build = (root, _desktop, mouse) => {
   const photo = root.querySelector('[data-hero-photo]');
   if (photo) gsap.from(photo, { scale: 1.1, duration: 1.6, ease: 'power3.out' });
   gsap.from(root.querySelectorAll('h1 .word > span'), { yPercent: 115, duration: 0.9, ease: 'power4.out', stagger: 0.07 });
@@ -88,7 +89,7 @@ export const heroMotion: Build = (root) => {
     delay: 0.35,
   });
   const depth = root.querySelector('[data-hero-depth]');
-  if (depth) {
+  if (depth && mouse) {
     gsap.to(depth, { yPercent: 12, ease: 'none', scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: true } });
   }
 };

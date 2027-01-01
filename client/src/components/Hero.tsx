@@ -13,7 +13,7 @@ const Hero: React.FC = () => {
   const { t, language } = useLanguage();
   const de = language === 'de';
 
-  const ref = useMotion<HTMLElement>((root, desktop) => {
+  const ref = useMotion<HTMLElement>((root, desktop, mouse) => {
     gsap
       .timeline({ defaults: { ease: 'power4.out' } })
       .fromTo(
@@ -30,7 +30,7 @@ const Hero: React.FC = () => {
       defaults: { ease: 'none' },
       scrollTrigger: { start: 0, end: () => window.innerHeight, scrub: true, invalidateOnRefresh: true },
     });
-    scroll.to(root.querySelector('[data-depth]'), desktop ? { scale: 1.1, yPercent: -4 } : { yPercent: 14 }, 0);
+    if (mouse) scroll.to(root.querySelector('[data-depth]'), { scale: 1.1, yPercent: -4 }, 0);
     // Der Text zieht mit dem nächsten Abschnitt nach oben, sonst würde dieser die Knöpfe verdecken
     if (desktop) scroll.to(root.querySelector('[data-copy]'), { y: () => -window.innerHeight }, 0);
   });

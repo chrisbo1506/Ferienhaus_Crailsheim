@@ -18,8 +18,8 @@ const Welcome: React.FC = () => {
   ];
 
   const ref = useMotion<HTMLElement>(
-    (root, desktop) => {
-      reveal(root, desktop);
+    (root, desktop, mouse) => {
+      reveal(root, desktop, mouse);
       const copy = root.querySelector('[data-copy]');
       gsap.fromTo(
         root.querySelectorAll('[data-copy] span'),
