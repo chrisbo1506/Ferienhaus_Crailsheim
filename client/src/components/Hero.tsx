@@ -54,21 +54,21 @@ const Hero: React.FC = () => {
             />
           </div>
         </div>
-        <div className="stage-shade" />
+        <div className="stage-shade hidden lg:block" />
       </div>
 
-      <div data-copy="" className="wrap relative isolate [--lap:max(2rem,calc(16svh-2.4rem))] mt-[calc(var(--lap)*-1)] pb-[clamp(1.25rem,4svh,2.5rem)] md:pb-12 lg:mt-0">
-        {/* Am Handy ragt die Überschrift in den Hof. Die Abdunklung beginnt knapp darüber, damit Eingang und Garten hell bleiben. */}
+      <div data-copy="" className="wrap relative isolate [--lap:calc(min(7.1vw,3.5rem)*3.4)] landscape:[--lap:2.3rem] mt-[calc(var(--lap)*-1)] pb-[clamp(1.25rem,4svh,2.5rem)] md:pb-12 lg:mt-0">
+        {/* Am Handy steht die Überschrift (drei Zeilen) auf dem Hof. Das Foto blendet über ihre Höhe aus, volles Grün beginnt erst darunter. */}
         <div
           aria-hidden="true"
-          className="absolute -top-9 left-1/2 -z-10 h-[calc(var(--lap)+2.25rem)] w-screen -translate-x-1/2 bg-[linear-gradient(to_bottom,transparent,rgb(29_59_44/0.6)_2.25rem,rgb(29_59_44/0.8)_65%,var(--leaf))] lg:hidden"
+          className="absolute -top-6 left-1/2 -z-10 h-[calc(var(--lap)+1.5rem)] w-screen -translate-x-1/2 bg-[linear-gradient(to_bottom,transparent,rgb(29_59_44/0.36)_1.5rem,rgb(29_59_44/0.48)_48%,rgb(29_59_44/0.64)_74%,rgb(29_59_44/0.9)_92%,var(--leaf))] lg:hidden"
         />
         {/* Abdunklung wächst mit dem Text, damit er auf jeder Bildschirmhöhe lesbar bleibt */}
         <div
           aria-hidden="true"
           className="absolute bottom-0 left-1/2 -z-10 hidden w-screen -translate-x-1/2 bg-[linear-gradient(to_top,rgb(29_59_44/0.8)_50%,rgb(29_59_44/0.62)_75%,transparent)] lg:-top-28 lg:block"
         />
-        <h1 className="text-[min(7.1vw,3.5rem)] leading-[1.12] lg:text-[min(4.9vw,4.7rem)] lg:leading-[1.04] tracking-[-0.015em]">
+        <h1 className="[text-shadow:0_1px_8px_rgb(20_40_30/0.5)] lg:[text-shadow:none] text-[min(7.1vw,3.5rem)] leading-[1.12] lg:text-[min(4.9vw,4.7rem)] lg:leading-[1.04] tracking-[-0.015em]">
           <Words text={t('welcome')} />
         </h1>
         <div className="mt-[clamp(0.9rem,3.4svh,1.75rem)] flex flex-col justify-between gap-[clamp(1.1rem,4svh,2.25rem)] lg:mt-6 lg:gap-6 xl:flex-row xl:items-end">

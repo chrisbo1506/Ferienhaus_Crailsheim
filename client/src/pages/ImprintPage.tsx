@@ -27,6 +27,7 @@ const ImprintPage: React.FC = () => {
               <section>
                 <h2 className="text-xl font-semibold mb-3">Kontakt</h2>
                 <p className="mb-3">
+                  Telefon: <a href="tel:+4917670161454">+49 176 70161454</a><br />
                   E-Mail: fewo.rossfeld@gmail.com
                 </p>
               </section>
@@ -89,6 +90,7 @@ const ImprintPage: React.FC = () => {
               <section>
                 <h2 className="text-xl font-semibold mb-3">Contact</h2>
                 <p className="mb-3">
+                  Phone: <a href="tel:+4917670161454">+49 176 70161454</a><br />
                   Email: fewo.rossfeld@gmail.com
                 </p>
               </section>
