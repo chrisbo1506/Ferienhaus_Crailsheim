@@ -103,8 +103,6 @@ export const translations: Record<Language, TranslationMap> = {
     availability: "Verfügbarkeit",
 
     // Apartment 2
-    comingSoon: "Demnächst verfügbar",
-    comingSoonDesc: "Unsere zweite Wohnung befindet sich derzeit im Aufbau und wird in Kürze für Buchungen verfügbar sein.",
     inquireInterest: "Bei Interesse anfragen",
 
     // Contact
@@ -244,8 +242,6 @@ export const translations: Record<Language, TranslationMap> = {
     availability: "Availability",
 
     // Apartment 2
-    comingSoon: "Coming soon",
-    comingSoonDesc: "Our second apartment is currently under construction and will be available for bookings soon.",
     inquireInterest: "Inquire if interested",
 
     // Contact

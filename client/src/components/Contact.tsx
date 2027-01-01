@@ -277,9 +277,7 @@ const Contact: React.FC = () => {
                   className="field"
                 >
                   <option value="wohnung1">{t('apartment1')}</option>
-                  <option value="wohnung2">
-                    {t('apartment2')} ({t('comingSoon')})
-                  </option>
+                  <option value="wohnung2">{t('apartment2')}</option>
                 </select>
               </div>
 
